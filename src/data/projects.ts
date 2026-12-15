@@ -614,11 +614,12 @@ export const projects: Project[] = [
     track: "side",
     summary:
       "A node-based editor for writing, checking and testing branching interactive stories.",
-    // Read in the public source (dba5fac): src/lib/graphToStoryConverter.ts, storyExporter.ts and the
-    // generate-story route. A node with no way out is a warning there, not an error.
+    // Read in the source (dba5fac): src/lib/graphToStoryConverter.ts, storyExporter.ts and the
+    // generate-story route. A node with no way out is a warning there, not an error. The repository is
+    // private since December 2026: no link to it.
     caseStudy: {
       kind: "Side project",
-      links: [{ label: "Source repository", href: "https://github.com/NathanKneT/NarrativeForge-nextjs" }],
+      links: [],
       role: "I designed the application, the visual editor, the graph validation and the way projects are saved.",
       points: [
         {
@@ -627,7 +628,7 @@ export const projects: Project[] = [
           body: "Writers build a story as a graph of nodes and choices. To test or export it, the editor converts the graph and checks it on the way. A story with no start, two starts or a choice that leads nowhere stops there. A dead end or an unreachable node comes back as a warning.",
         },
       ],
-      actions: [{ label: "View source", href: "https://github.com/NathanKneT/NarrativeForge-nextjs" }],
+      actions: [],
     },
     role: "Designed the application architecture, visual editor, graph validation and persistence model",
     stack: ["TypeScript", "Next.js", "React Flow", "OpenAI"],
@@ -641,7 +642,6 @@ export const projects: Project[] = [
       height: 1256,
       alt: "NarrativeForge React Flow editor showing a branching story graph",
     },
-    sourceUrl: "https://github.com/NathanKneT/NarrativeForge-nextjs",
     year: "2023–2025",
   },
 ]

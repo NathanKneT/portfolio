@@ -183,11 +183,6 @@ export const ChecksFigure = ({ title }: { title: string }) => (
         formats from <code className={styles.inlineCode}>src/lib/storyExporter.ts</code>.
       </>
     }
-    source={{
-      label: "src/lib/graphToStoryConverter.ts",
-      // The repository's default branch is master.
-      href: "https://github.com/NathanKneT/NarrativeForge-nextjs/blob/master/src/lib/graphToStoryConverter.ts",
-    }}
   >
     <p className={styles.draft}>
       <span className={styles.draftChip}>An optional draft from gpt-4o-mini, behind a Next.js route</span>
