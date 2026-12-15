@@ -96,6 +96,7 @@ export const roles: Role[] = [
       "PostgreSQL",
       "Temporal",
       "Docker",
+      "OpenTofu",
       "pytest",
       "Cypress",
       "GitHub Actions",
@@ -397,6 +398,8 @@ export const skillGroups: SkillGroup[] = [
       { name: "Azure", usedIn: ["capgemini"] },
       { name: "Docker", usedIn: ["rokken", "capgemini", "duskonvita"] },
       { name: "Terraform", usedIn: ["capgemini"] },
+      // Confirmed by the owner (2026-12-15): AWS provisioning at Rokken.
+      { name: "OpenTofu", usedIn: ["rokken"] },
       { name: "GitHub Actions", usedIn: ["rokken"] },
       { name: "Jenkins", usedIn: ["cawita"] },
       { name: "CI/CD", usedIn: ["rokken", "capgemini", "cawita"] },
