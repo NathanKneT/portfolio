@@ -21,8 +21,8 @@ const LandingPage = () => (
         <HeroAutomaton />
         <h1 id="landing-title">Nathan Rihet</h1>
         <p className="hero-copy">
-          Full Stack Engineer at Rokken, Osaka. Computer-vision products at
-          work; real-time 3D and VR on the side.
+          Full Stack Engineer at Rokken in Osaka. On my own time I go further
+          down the stack, into rendering and VR.
         </p>
         <div className="button-row">
           <Link className="button button-primary" to={engineeringPath}>
