@@ -8,6 +8,7 @@
 
 import { getProject } from "./projects"
 import type { ProjectSlug } from "./projects"
+import { stats } from "./stats"
 
 export type RoleId = "rokken" | "freelance" | "capgemini" | "cawita"
 
@@ -296,22 +297,35 @@ export const education = [
   },
 ]
 
-// Facts for the home page's proof strip. Each one is a line of the resume above.
-export const proofPoints = [
+// Facts for the home page's proof strip, each with its public source when there is one. Counts come
+// from the fetched stats (src/data/stats.ts), never typed by hand. Approved by the owner (2026-12-15).
+const count = (n: number) => n.toLocaleString("en-US")
+
+export type ProofPoint = { value: string; label: string; href?: string }
+
+export const proofPoints: ProofPoint[] = [
   {
-    // roles: Cawita Technologies, first full-stack role, Sep 2022.
-    value: "Since 2022",
-    label: "full-stack development, starting at Cawita Technologies",
+    // capgemini highlight above: the Flask to FastAPI migration. Internal work, nothing public to link.
+    value: "500 → 200 ms",
+    label: "p95 latency after I moved Capgemini services from Flask to FastAPI",
   },
   {
-    // teaching: Université Côte d’Azur, Dec 2024 — Jan 2025.
-    value: "7 workshops",
-    label: "designed and taught to 20+ Master’s students",
+    // Every file of every GitHub release.
+    value: `${count(stats.github.DuskOnVita.downloads)} downloads`,
+    label: "of DuskOnVita, my open-source C++ renderer for PS Vita",
+    href: "https://github.com/NathanKneT/DuskOnVita/releases",
   },
   {
-    // RTHT-3D repository README: 343K views on the public demo. Chosen by the owner (2026-11-20).
-    value: "343K views",
-    label: "on my real-time hand-tracking demo (RTHT-3D)",
+    // Thunderstore (every version) plus every GitHub release file.
+    value: `${count(stats.thunderstore.VRTRAKILL.downloads + stats.github.VRTRAKILL.downloads)} downloads`,
+    label: "VRTRAKILL (VR for ULTRAKILL) on Thunderstore and GitHub",
+    href: stats.thunderstore.VRTRAKILL.url,
+  },
+  {
+    // CompoundVR's own tier and wording, checked 2026-12-15.
+    value: "Tier A",
+    label: "Cloudpunk VRevival, rated Recommended on CompoundVR",
+    href: "https://compoundvr.com/games/cloudpunk",
   },
 ]
 

@@ -1,4 +1,4 @@
-/* Proof strip: three facts under the hero, under a strong rule (design-phase.md §11). */
+/* Proof strip: four facts under the hero, under a strong rule (design-phase.md §11). */
 
 .strip {
   padding-bottom: 88px;
@@ -12,7 +12,7 @@
 
 .list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
   gap: 0 24px;
   margin: 0;
   padding: 0;
@@ -42,6 +42,18 @@
   line-height: 1.3125rem;
 }
 
+/* A label that is its source: underlined like the site's other text links. */
+.source {
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+}
+
+.source:hover {
+  color: var(--text);
+  text-decoration-color: currentColor;
+}
+
 @media (max-width: 719px) {
   .strip {
     padding-bottom: 40px;
@@ -58,7 +70,7 @@
   }
 }
 
-/* Opening (§11): rule 600 ms from 300 ms, facts 450 ms from 500, 620 and 740 ms.
+/* Opening (§11): rule 600 ms from 300 ms, facts 450 ms from 500, 620, 740 and 860 ms.
    The page loads with these already running; nothing waits on a script. */
 @media (prefers-reduced-motion: no-preference) {
   .rule {
@@ -75,6 +87,10 @@
 
   .item:nth-child(3) {
     animation-delay: 740ms;
+  }
+
+  .item:nth-child(4) {
+    animation-delay: 860ms;
   }
 }
 
