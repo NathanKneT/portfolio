@@ -8,4 +8,4 @@ export const notesFeedPath = "/notes/rss.xml"
 // the description for the RSS channel: change both).
 export const notesTitle = "Notes"
 export const notesDescription =
-  "Longer write-ups on my side projects, with what I measured and what I dropped along the way."
+  "Longer write-ups on my side projects, with what I measured and what I dropped."

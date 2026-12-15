@@ -23,7 +23,7 @@ const NOTES_MIN_PUBLISHED = 2
 const NOTES_FEED = {
   path: "notes/rss.xml",
   title: "Notes by Nathan Rihet",
-  description: "Longer write-ups on my side projects, with what I measured and what I dropped along the way.",
+  description: "Longer write-ups on my side projects, with what I measured and what I dropped.",
 }
 
 const xml = (value) =>
