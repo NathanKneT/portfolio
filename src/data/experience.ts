@@ -121,7 +121,7 @@ export const roles: Role[] = [
     highlights: [
       {
         topic: "Client work",
-        text: "Delivered client web applications, covering requirements, custom APIs, authentication, dashboards and deployment.",
+        text: "Built and deployed web applications for clients, with their own APIs and authentication.",
       },
       {
         topic: "DocsRetriever",
@@ -148,7 +148,7 @@ export const roles: Role[] = [
       },
       {
         topic: "Migration",
-        text: "Migrated backend services from Flask to FastAPI, reducing p95 latency from 500 ms to 200 ms.",
+        text: "Migrated backend services from Flask to FastAPI. The p95 latency dropped from 500 ms to 200 ms.",
       },
       {
         topic: "Retrieval and delivery",
@@ -316,7 +316,7 @@ export const proofPoints: ProofPoint[] = [
   {
     // Every file of every GitHub release.
     value: `${count(stats.github.DuskOnVita.downloads)} downloads`,
-    label: "of DuskOnVita, my open-source C++ renderer for PS Vita",
+    label: "of DuskOnVita, my PS Vita port, on GitHub",
     href: "https://github.com/NathanKneT/DuskOnVita/releases",
   },
   {

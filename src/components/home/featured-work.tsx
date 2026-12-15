@@ -58,7 +58,7 @@ const homeCase: Partial<Record<ProjectSlug, (project: Project) => HomeCase>> = {
     more: "Read how the renderer was profiled on the console",
   }),
   "cloudpunk-vrevival": (project) => ({
-    line: "Cockpit flown with your hands, first person on foot, with bindings for the main SteamVR headsets.",
+    line: "You fly the HOVA with both hands on its wheel, with bindings for the main SteamVR headsets.",
     figure: { value: resultValue(project, "regression scenarios"), label: "regression scenarios" },
   }),
   vrtrakill: () => ({

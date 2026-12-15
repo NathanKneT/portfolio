@@ -398,9 +398,7 @@ const EngineeringPage = ({ location }: PageProps) => {
                 className={`${page.section}${shownSide.length > 0 ? ` ${styles.continued}` : ""}`}
                 aria-labelledby="latest-heading"
               >
-                <SectionHead id="latest-heading" title="Latest side project">
-                  <p>{SELECTED}</p>
-                </SectionHead>
+                <SectionHead id="latest-heading" title="Latest side project" />
                 <Spotlight project={latest} />
               </section>
             )}
@@ -410,6 +408,7 @@ const EngineeringPage = ({ location }: PageProps) => {
                 <h2 id="side-heading" className={styles.sideTitle}>
                   Side projects
                 </h2>
+                <p className={styles.sideLede}>{SELECTED}</p>
                 <Rows projects={shownSide} />
               </section>
             )}

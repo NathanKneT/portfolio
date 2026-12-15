@@ -526,6 +526,13 @@
   letter-spacing: -0.025em;
 }
 
+.sideLede {
+  max-width: 64ch;
+  margin: 8px 0 0;
+  color: var(--text-2);
+}
+
+.sideLede + .rows,
 .sideTitle + .rows {
   margin-top: 24px;
 }

@@ -25,6 +25,13 @@
   text-transform: uppercase;
 }
 
+/* A file path keeps its own case. */
+.label code {
+  font: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
 /* ---- Flow: steps in a row joined by chevrons ---- */
 
 .flow {

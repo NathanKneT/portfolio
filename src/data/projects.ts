@@ -151,7 +151,7 @@ export const projects: Project[] = [
     title: "Conversational Agents Course",
     track: "work",
     summary:
-      "Seven practical workshops on building, deploying and evaluating conversational agents.",
+      "Seven workshops on conversational agents that I taught to Master’s students at Université Côte d’Azur.",
     // 7 workshops and 20+ students come from the resume. The title of point 1 stays neutral until the
     // owner confirms that the seven workshops build one application.
     caseStudy: {
@@ -163,7 +163,7 @@ export const projects: Project[] = [
       points: [
         {
           figure: "workshops",
-          title: "Seven workshops, from a first API call to an evaluated agent.",
+          title: "The course ran for seven workshops over two months.",
           body: "I designed and taught seven practical workshops to more than 20 Master’s students at Université Côte d’Azur. The last one was a group project.",
         },
         {
@@ -206,9 +206,9 @@ export const projects: Project[] = [
     title: "Cloudpunk VRevival",
     track: "side",
     summary:
-      "A VR mod for Cloudpunk with a cockpit you fly with your hands, first person on foot and PS VR2 support.",
+      "A VR mod for Cloudpunk. You fly the HOVA with your hands on its wheel and walk the city in first person.",
     spotlight: [
-      "Cloudpunk is a Unity 2018 IL2CPP game that never shipped with VR. A BepInEx 6 preloader patch turns on the engine’s OpenVR support, then the mod drives the game’s own cameras from the headset, moves the UI onto a floating panel and feeds a virtual gamepad into the game’s input system. On top of that: a cockpit you fly with your hands, first person on foot, and PS VR2 adaptive triggers and eye select.",
+      "Cloudpunk is a Unity 2018 IL2CPP game that never shipped with VR. A BepInEx 6 preloader patch turns on the engine’s OpenVR support, then the mod drives the game’s own cameras from the headset, moves the UI onto a floating panel and feeds a virtual gamepad into the game’s input system.",
       "I test each change in the headset. An in-game test harness also replays scripted scenarios on SteamVR’s null headset driver, so I can check a change without putting the headset on.",
     ],
     // Checked against the mod's source on 2026-11-20: Patcher/GlobalGameManagersPatch.cs, VR/CameraDriver.cs,
@@ -253,7 +253,7 @@ export const projects: Project[] = [
     stack: ["C#", "Unity (IL2CPP)", "BepInEx", "Harmony", "OpenVR"],
     status: "active",
     result:
-      `Version ${latestVersion("CloudpunkVRevival")} is out on GitHub. Cloudpunk plays in VR through SteamVR, with a cockpit you fly with your hands, first person on foot, and PS VR2 adaptive triggers and eye select through the PSVR2 Toolkit. It is tested on one Steam build of the game. The test harness is public, with 55 regression scenarios plus probes and filming tools.`,
+      `Version ${latestVersion("CloudpunkVRevival")} is out on GitHub. Cloudpunk plays in VR through SteamVR. On PS VR2 it also uses the adaptive triggers and eye select, through the PSVR2 Toolkit. It is tested on one Steam build of the game. The test harness is public, with 55 regression scenarios plus probes and filming tools.`,
     results: [
       {
         value: latestVersion("CloudpunkVRevival"),
@@ -792,7 +792,7 @@ export const projects: Project[] = [
       {
         value: "343K",
         label: "views of the public demo, as recorded in the repository README",
-        sourceUrl: "https://github.com/NathanKneT/RTHT-3D#readme",
+        sourceUrl: "https://www.instagram.com/reel/DJLriUMSSpy/",
       },
       {
         value: "2 hands",

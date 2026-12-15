@@ -18,7 +18,7 @@ const DuskOnVitaPage = () => (
     project={project}
     lead={{
       media: <Picture image={images.caseDuskonvitaOrdon} alt={leadAlt} sizes={LEAD_SIZES} priority />,
-      caption: "Version 0.9.0 in Ordon, on a real PS Vita 1000.",
+      caption: "In Ordon, on a real PS Vita 1000.",
     }}
     figures={{
       frame: <FrameFigure title={titleOf("frame")} />,

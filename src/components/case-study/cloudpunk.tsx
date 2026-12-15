@@ -128,7 +128,7 @@ export const WheelFigure = ({ title }: { title: string }) => (
         </div>
       </div>
       <div className={styles.wheelLines}>
-        <FigureLabel>tests/steps/36-wheel.txt, five of its lines</FigureLabel>
+        <FigureLabel><code>tests/steps/36-wheel.txt</code>, five of its lines</FigureLabel>
         <CodeLines lines={wheelLines} marked={[2]} />
       </div>
     </div>
