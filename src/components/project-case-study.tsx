@@ -3,6 +3,7 @@ import { Link } from "gatsby"
 import Layout from "@lekoarts/gatsby-theme-jodie/src/components/layout"
 import type { CaseStudy, Project } from "../data/projects"
 import { caseStudyLabel, engineeringPath, nextCaseStudy, projectPath } from "../data/projects"
+import { formatDay } from "../data/stats"
 import { caseThumbnails as thumbnails } from "../data/project-pictures"
 import Picture from "./picture"
 import ResultStrip from "./result-strip"
@@ -162,6 +163,27 @@ const ProjectCaseStudy = ({ project, lead, figures, resultFigure }: ProjectCaseS
         ) : (
           // No result to state (the course, NarrativeForge): the buttons alone.
           study.actions.length > 0 && <div className={styles.section}>{actions(study, true)}</div>
+        )}
+
+        {project.coverage && project.coverage.length > 0 && (
+          // What other people made of the project, dated, each linked to the page itself.
+          <section className={`${styles.section} ${styles.coverage}`} aria-labelledby="coverage-title">
+            <h2 className={styles.coverageTitle} id="coverage-title">
+              Mentions and contributions
+            </h2>
+            <ul className={styles.coverageList}>
+              {project.coverage.map((item) => (
+                <li key={item.href}>
+                  <ExtLink href={item.href} small>
+                    {item.label}
+                  </ExtLink>
+                  <span className={styles.coverageDate}>
+                    {item.asOf ? `as of ${formatDay(item.date)}` : formatDay(item.date)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
         )}
 
         <nav className={styles.next} aria-label="Case study navigation">

@@ -43,6 +43,11 @@ const jobs = [
   { id: "caseKororoPoster", source: "static/evidence/kororo-loop-poster.jpg", out: "evidence/kororo-loop-still", widths: [320, 680] },
   { id: "caseRthtPoster", source: "static/evidence/rtht-3d-demo-poster.jpg", out: "evidence/rtht-3d-demo", widths: [320, 960] },
   { id: "caseVrtrakillLoopPoster", source: "static/evidence/vrtrakill-streamer-loop-poster.jpg", out: "evidence/vrtrakill-streamer-loop", widths: [320, 960] },
+  // SULFUR VR and psvr2-handtrack: first frames of the loops made from the repositories' GIFs
+  // (docs/media/dual-pistols.gif, docs/media/rosary.gif; docs/demo.gif), at the GIFs' own size.
+  { id: "caseSulfurPistolsPoster", source: "static/evidence/sulfur-vr-pistols-loop-poster.jpg", out: "evidence/sulfur-vr-pistols-poster", widths: [320, 540] },
+  { id: "caseSulfurRosaryPoster", source: "static/evidence/sulfur-vr-rosary-loop-poster.jpg", out: "evidence/sulfur-vr-rosary-poster", widths: [320, 540] },
+  { id: "caseHandtrackPoster", source: "static/evidence/psvr2-handtrack-demo-loop-poster.jpg", out: "evidence/psvr2-handtrack-demo-poster", widths: [320, 640] },
   // The About page's portrait, square as it is (static/pdp.jpg stays for the structured data):
   // 320 px wide beside the title, 240 px on a phone.
   { id: "aboutPortrait", source: "static/pdp.jpg", out: "about/portrait", widths: [240, 480, 640] },

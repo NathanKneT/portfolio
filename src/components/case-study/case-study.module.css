@@ -332,6 +332,46 @@
   border-color: var(--accent);
 }
 
+/* ---- From other people: dated public proof, one line each (Project.coverage) ---- */
+
+.coverage {
+  padding: 56px 0 64px;
+}
+
+.coverageTitle {
+  margin: 0;
+  color: var(--text);
+  font-size: var(--fs-h3);
+  font-weight: var(--weight-heading);
+  line-height: var(--lh-h3);
+  letter-spacing: var(--ls-h3);
+}
+
+.coverageList {
+  max-width: 820px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.coverageList li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 24px;
+  border-top: 1px solid var(--line);
+}
+
+.coverageDate {
+  color: var(--muted);
+  font-size: var(--fs-caption);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--lh-caption);
+  white-space: nowrap;
+}
+
 /* ---- Next case study ---- */
 
 .next {
@@ -441,6 +481,14 @@
   .section,
   .next {
     padding: 44px 0 48px;
+  }
+
+  .coverage {
+    padding: 36px 0 40px;
+  }
+
+  .coverageList li {
+    padding-bottom: 8px;
   }
 
   .overview,
