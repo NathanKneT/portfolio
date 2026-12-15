@@ -20,7 +20,7 @@ export const resumeParts = {
 }
 
 export const resumeProfile =
-  "Full Stack Engineer working with TypeScript, React, Next.js, Python and FastAPI. My recent work includes computer-vision applications, GPU job scheduling and background workflows, with earlier experience in enterprise generative AI and freelance web development."
+  "Full Stack Engineer at Rokken in Osaka. I build client web applications in TypeScript, Next.js, Python and FastAPI on PostgreSQL and AWS. Before that I built enterprise generative AI applications at Capgemini. On my own time I write rendering code in C++ and VR mods in C#."
 
 // Side projects on the resume: the three on the home page, in its order, then Kororo last for the web stack.
 // VRTRAKILL's bullets: its case study in projects.ts (problem, streamer view, the 18 test hooks).
@@ -31,10 +31,10 @@ export const selectedProjects: Array<{
 }> = [
   {
     slug: "duskonvita",
-    subtitle: "Unofficial PS Vita port of Twilight Princess",
+    subtitle: "Native PS Vita port of a decompiled GameCube game",
     bullets: [
       "Wrote the Vita side of a native port of the decompiled game: a renderer that turns GameCube GX commands into GXM draws, plus audio, input and memory.",
-      "Took the Hyrule Field bridge from 18.3 to 29.1 FPS on the console, with fast paths checked against the original code in a verify mode and every run logged in a public file.",
+      "Raised an open-field scene from 18.3 to 29.1 FPS on the console. Fast paths are checked against the original code in a verify mode, and every run is logged in a public file.",
     ],
   },
   {
