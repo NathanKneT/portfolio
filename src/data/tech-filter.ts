@@ -2,14 +2,14 @@
 // ledger links each technology here (techFilterPath in projects.ts).
 //
 // An entry of the page uses a technology when its own stack names it, when the stack of its case study
-// does, or when the skills list (experience.ts) says the technology was used where the entry was done.
+// (or of the project it names) does, or when the skills list (experience.ts) says the technology was used where the entry was done.
 // Either way the entry shows it: a technology the stack does not name is added to the end of that
 // entry's stack line, so no entry is ever on the page without its reason. What the page cannot show
 // is said in words, never hidden.
 
 import { careerOrder, findSkill, getRole, roles, skillDisplayName, skillGroups, teaching, techKey } from "./experience"
 import type { CareerEntryId, ContextId, OrgMarkSource, Role, RoleId } from "./experience"
-import { getProject, latestSideProject, projects } from "./projects"
+import { getProject, isArchived, latestSideProject, projects } from "./projects"
 import type { Project, ProjectSlug } from "./projects"
 import { resumeText } from "./resume"
 import { resumePdfText } from "./resume-pdf.generated"
@@ -30,7 +30,7 @@ export type ExperienceEntry = {
   // One or two of its resume bullets, word for word.
   bullets: string[]
   stack: string[]
-  // Its case studies.
+  // Its projects: their case studies, linked where there is one (an archived project has none).
   projects: ProjectSlug[]
 }
 
@@ -79,13 +79,15 @@ const experienceEntry = (id: CareerEntryId): ExperienceEntry => {
 }
 
 // What the engineering page shows, in its order: every role and the teaching post, newest first
-// (careerOrder, as on the home page), then the side projects.
+// (careerOrder, as on the home page), then the side projects, then the archive (retired work, one line
+// each).
 export const engineeringSections = () => {
   const latest = latestSideProject()
   return {
     experience: careerOrder.map(experienceEntry),
     latest,
-    side: projects.filter((project) => project.track === "side" && project.slug !== latest.slug),
+    side: projects.filter((project) => project.track === "side" && project.slug !== latest.slug && !isArchived(project)),
+    archive: projects.filter(isArchived),
   }
 }
 
@@ -116,9 +118,19 @@ const projectEntry = (project: Project): FilterEntry => ({
   ],
 })
 
+// An archive line: its stack is the one the line prints, and the project's full stack still counts
+// (Keycloak finds DocsRetriever, and the page adds it to the end of the line).
+const archiveEntry = (project: Project): FilterEntry => ({
+  id: project.slug,
+  contexts: [project.slug],
+  stack: project.archive?.stack ?? [],
+  linked: project.stack,
+  text: [project.title, project.archive?.text ?? ""],
+})
+
 const entries = (): FilterEntry[] => {
-  const { experience, latest, side } = engineeringSections()
-  return [...experience.map(roleEntry), ...[latest, ...side].map(projectEntry)]
+  const { experience, latest, side, archive } = engineeringSections()
+  return [...experience.map(roleEntry), ...[latest, ...side].map(projectEntry), ...archive.map(archiveEntry)]
 }
 
 const ENTRIES = entries()

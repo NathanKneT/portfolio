@@ -3,6 +3,7 @@ import { Link } from "gatsby"
 import Layout from "@lekoarts/gatsby-theme-jodie/src/components/layout"
 import type { CaseStudy, Project } from "../data/projects"
 import { caseStudyLabel, engineeringPath, nextCaseStudy, projectPath } from "../data/projects"
+import { formatDay } from "../data/stats"
 import { caseThumbnails as thumbnails } from "../data/project-pictures"
 import Picture from "./picture"
 import ResultStrip from "./result-strip"
@@ -60,20 +61,19 @@ const ProjectCaseStudy = ({ project, lead, figures, resultFigure }: ProjectCaseS
 
   const next = nextCaseStudy(project)
   const thumbnail = thumbnails[next.slug]
-  const count = study.points.length
   const roleIsLead = !study.problem
 
   const facts = (
     <div className={styles.facts}>
       <div>
-        <p className={styles.eyebrow}>{roleIsLead ? "My part" : "Problem"}</p>
+        <p className={styles.factLabel}>{roleIsLead ? "My part" : "Problem"}</p>
         {study.problem && <p className={styles.question}>{study.problem}</p>}
         <p className={roleIsLead ? styles.question : styles.role}>{study.role}</p>
         {!lead && <p className={styles.stack}>{project.stack.join(" · ")}</p>}
       </div>
       {study.constraints && (
         <div>
-          <h2 className={styles.eyebrow} id="constraints-title">
+          <h2 className={styles.factLabel} id="constraints-title">
             Constraints
           </h2>
           <ul className={styles.constraints} aria-labelledby="constraints-title">
@@ -141,7 +141,7 @@ const ProjectCaseStudy = ({ project, lead, figures, resultFigure }: ProjectCaseS
 
         {study.points.map((point, index) => (
           <section className={styles.section} aria-labelledby={`point-${index + 1}`} key={point.figure}>
-            <p className={styles.eyebrow}>{count > 1 ? `Critical point ${index + 1} of ${count}` : "Critical point"}</p>
+            {/* No label over a point: its title says what it is ("Critical point 1 of 3" read as a template). */}
             <h2 className={styles.pointTitle} id={`point-${index + 1}`}>
               {point.title}
             </h2>
@@ -152,7 +152,6 @@ const ProjectCaseStudy = ({ project, lead, figures, resultFigure }: ProjectCaseS
 
         {study.result ? (
           <section className={styles.section} aria-labelledby="outcome-title">
-            <p className={styles.eyebrow}>Result</p>
             <h2 className={styles.pointTitle} id="outcome-title">
               {study.result.title}
             </h2>
@@ -161,8 +160,29 @@ const ProjectCaseStudy = ({ project, lead, figures, resultFigure }: ProjectCaseS
             {actions(study, false)}
           </section>
         ) : (
-          // No result to state (the course, NarrativeForge): the buttons alone.
+          // No result to state (the course): the buttons alone.
           study.actions.length > 0 && <div className={styles.section}>{actions(study, true)}</div>
+        )}
+
+        {project.coverage && project.coverage.length > 0 && (
+          // What other people made of the project, dated, each linked to the page itself.
+          <section className={`${styles.section} ${styles.coverage}`} aria-labelledby="coverage-title">
+            <h2 className={styles.coverageTitle} id="coverage-title">
+              Mentions and contributions
+            </h2>
+            <ul className={styles.coverageList}>
+              {project.coverage.map((item) => (
+                <li key={item.href}>
+                  <ExtLink href={item.href} small>
+                    {item.label}
+                  </ExtLink>
+                  <span className={styles.coverageDate}>
+                    {item.asOf ? `as of ${formatDay(item.date)}` : formatDay(item.date)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
         )}
 
         <nav className={styles.next} aria-label="Case study navigation">

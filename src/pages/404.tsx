@@ -9,7 +9,7 @@ import * as page from "../components/page/page.module.css"
 const NotFound = (_props: PageProps) => (
   <Layout>
     <div className={`portfolio-page ${page.page} ${page.message}`}>
-      <PageHeader eyebrow="404" title="Page not found">
+      <PageHeader title="Page not found">
         <p className={page.lede}>
           <Link className="text-link" to="/">
             Return home

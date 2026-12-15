@@ -1,15 +1,16 @@
 import type { GatsbyConfig, PluginRef } from "gatsby"
 import "dotenv/config"
+import { existsSync } from "fs"
 
 const shouldAnalyseBundle = process.env.ANALYSE_BUNDLE
 
 const config: GatsbyConfig = {
   siteMetadata: {
     siteTitle: `Nathan Rihet`,
-    siteTitleAlt: `Nathan Rihet — Full Stack Engineer in Osaka`,
-    siteHeadline: `Full Stack Engineer and photographer based in Osaka`,
+    siteTitleAlt: `Nathan Rihet, Full Stack Engineer in Osaka`,
+    siteHeadline: `Full Stack Engineer at Rokken in Osaka`,
     siteUrl: `https://nathanglhf.com`,
-    siteDescription: `Nathan Rihet is a Full Stack Engineer and photographer based in Osaka. Explore selected work in TypeScript, Next.js, Python, FastAPI, applied AI and photography.`,
+    siteDescription: `Nathan Rihet is a Full Stack Engineer at Rokken in Osaka. He builds web applications in TypeScript, Next.js, Python and FastAPI, and on his own time works on real-time rendering and VR.`,
     siteImage: `/social-card.png`,
     siteImageWidth: 1200,
     siteImageHeight: 630,
@@ -28,8 +29,8 @@ const config: GatsbyConfig = {
         sharp: false,
         navigation: [
           { name: `Engineering`, slug: `/engineering` },
-          { name: `Photography`, slug: `/photography` },
           { name: `About`, slug: `/biography` },
+          { name: `Photography`, slug: `/photography` },
           { name: `Resume`, slug: `/resume` },
           { name: `Contact`, slug: `/contact` },
           {
@@ -44,6 +45,13 @@ const config: GatsbyConfig = {
           },
         ],
       },
+    },
+    // The notes (content/notes/<slug>/index.mdx, see gatsby-node.js): sourced only when the folder
+    // exists, as gatsby-source-filesystem stops the build on a missing path. With no published note
+    // the folder is not in the repo at all.
+    existsSync(`${__dirname}/content/notes`) && {
+      resolve: `gatsby-source-filesystem`,
+      options: { name: `notes`, path: `${__dirname}/content/notes` },
     },
     // The photographs of the series and their list (the theme's queries): AVIF, then WebP, then the
     // JPEG (design-phase.md §14). AVIF at 60, above the 48 to 52 of scripts/build-images.mjs: these
@@ -77,9 +85,9 @@ const config: GatsbyConfig = {
     {
       resolve: `gatsby-plugin-manifest`,
       options: {
-        name: `Nathan Rihet — Engineering & Photography`,
+        name: `Nathan Rihet, Full Stack Engineer`,
         short_name: `Nathan Rihet`,
-        description: `Full Stack engineering and photography portfolio based in Osaka.`,
+        description: `Portfolio of Nathan Rihet, Full Stack Engineer in Osaka.`,
         start_url: `/`,
         background_color: `#0e0c0a`,
         theme_color: `#0e0c0a`,

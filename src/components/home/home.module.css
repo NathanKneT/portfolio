@@ -6,6 +6,14 @@
   padding-bottom: 0 !important;
 }
 
+/* On a phone the hero starts right under the menu bar: every pixel above the name pushes the
+   buttons and the proof strip down (global.css, "Hero automaton"). */
+@media (max-width: 800px) {
+  .page.page {
+    padding-top: 1rem !important;
+  }
+}
+
 /* The proof strip under the hero draws its own rule: the hero's border would double it. */
 .hero:global(.landing-hero) {
   border-bottom: 0;
@@ -25,7 +33,7 @@
 
 .head :global(.section-head) > :global(.text-link) {
   min-height: 44px;
-  font-size: 0.9375rem;
+  font-size: var(--fs-body);
   font-weight: 600;
   line-height: 1.25rem;
 }
@@ -35,13 +43,6 @@
   margin-left: 6px;
   content: "\2192";
   content: "\2192" / "";
-}
-
-/* The career title is the largest on the page: 48 / 52 px (32 / 35 on a phone). */
-.headLarge :global(.section-head-title) {
-  font-size: clamp(2rem, 1.6479rem + 1.5023vw, 3rem);
-  line-height: clamp(2.1875rem, 1.8134rem + 1.5962vw, 3.25rem);
-  letter-spacing: var(--ls-h1-home);
 }
 
 @media (max-width: 719px) {

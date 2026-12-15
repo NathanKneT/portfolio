@@ -1,4 +1,4 @@
-/* Contact block (design-phase.md §6 ContactBlock, §3 "H2 contact"). */
+/* Contact block (design-phase.md §6 ContactBlock): the question at the H2 size of the home page. */
 
 .contact.contact {
   padding: 104px 0 112px;
@@ -6,11 +6,11 @@
 
 .title {
   max-width: 760px;
-  margin: 12px 0 0;
+  margin: 0;
   color: var(--text);
-  font-size: var(--fs-h2-contact);
+  font-size: var(--fs-h2);
   font-weight: var(--weight-heading);
-  line-height: var(--lh-h2-contact);
+  line-height: var(--lh-h2);
   letter-spacing: var(--ls-heading);
   text-wrap: balance;
 }
@@ -23,19 +23,9 @@
   gap: 12px 28px;
 }
 
-.button:global(.button) {
-  min-height: 48px;
-  padding: 0 24px;
-  font-size: 0.9375rem;
-  font-weight: 650;
-  line-height: 1.25rem;
-}
-
+/* The address at the lede size (copy-email.tsx; "Copy email" in global.css). */
 .email {
-  display: inline-flex;
-  min-height: 44px;
-  align-items: center;
-  font-size: var(--fs-body);
+  font-size: var(--fs-lede);
 }
 
 @media (max-width: 719px) {

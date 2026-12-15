@@ -27,7 +27,6 @@ const jobs = [
   // Case studies: the lead images that were over budget as they were (149, 255 and 198 KB).
   { id: "caseDuskonvitaOrdon", source: "static/evidence/duskonvita-ordon.jpg", out: "evidence/duskonvita-ordon", widths: [480, 960, 1440] },
   // A screenshot of an interface: full colour resolution, so thin coloured text stays sharp.
-  { id: "caseNarrativeEditor", source: "static/evidence/narrative-forge-editor.png", out: "evidence/narrative-forge-editor", widths: [480, 960, 1440], avif: { quality: 60, chromaSubsampling: "4:4:4" } },
   { id: "caseCourseTeaching", source: "static/evidence/conversational-agents-teaching.jpg", out: "evidence/conversational-agents-teaching", widths: [480, 960, 1440] },
   // Case study pages (work package 3). Lead image of VRTRAKILL, then the pictures beside the figures.
   { id: "caseVrtrakillShotgun", source: "static/evidence/vrtrakill-shotgun.jpg", out: "evidence/vrtrakill-shotgun", widths: [480, 960] },
@@ -43,6 +42,11 @@ const jobs = [
   { id: "caseKororoPoster", source: "static/evidence/kororo-loop-poster.jpg", out: "evidence/kororo-loop-still", widths: [320, 680] },
   { id: "caseRthtPoster", source: "static/evidence/rtht-3d-demo-poster.jpg", out: "evidence/rtht-3d-demo", widths: [320, 960] },
   { id: "caseVrtrakillLoopPoster", source: "static/evidence/vrtrakill-streamer-loop-poster.jpg", out: "evidence/vrtrakill-streamer-loop", widths: [320, 960] },
+  // SULFUR VR and psvr2-handtrack: first frames of the loops made from the repositories' GIFs
+  // (docs/media/dual-pistols.gif, docs/media/rosary.gif; docs/demo.gif), at the GIFs' own size.
+  { id: "caseSulfurPistolsPoster", source: "static/evidence/sulfur-vr-pistols-loop-poster.jpg", out: "evidence/sulfur-vr-pistols-poster", widths: [320, 540] },
+  { id: "caseSulfurRosaryPoster", source: "static/evidence/sulfur-vr-rosary-loop-poster.jpg", out: "evidence/sulfur-vr-rosary-poster", widths: [320, 540] },
+  { id: "caseHandtrackPoster", source: "static/evidence/psvr2-handtrack-demo-loop-poster.jpg", out: "evidence/psvr2-handtrack-demo-poster", widths: [320, 640] },
   // The About page's portrait, square as it is (static/pdp.jpg stays for the structured data):
   // 320 px wide beside the title, 240 px on a phone.
   { id: "aboutPortrait", source: "static/pdp.jpg", out: "about/portrait", widths: [240, 480, 640] },

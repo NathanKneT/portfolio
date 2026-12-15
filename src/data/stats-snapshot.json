@@ -1,0 +1,77 @@
+{
+  "fetchedAt": "2026-12-15T06:23:49.435Z",
+  "github": {
+    "DuskOnVita": {
+      "stars": 34,
+      "downloads": 756,
+      "latestRelease": {
+        "tag": "v0.9.1",
+        "version": "0.9.1",
+        "publishedAt": "2026-11-28T02:15:09Z",
+        "url": "https://github.com/NathanKneT/DuskOnVita/releases/tag/v0.9.1"
+      }
+    },
+    "CloudpunkVRevival": {
+      "stars": 29,
+      "downloads": 163,
+      "latestRelease": {
+        "tag": "v0.4.0",
+        "version": "0.4.0",
+        "publishedAt": "2026-12-15T04:17:57Z",
+        "url": "https://github.com/NathanKneT/CloudpunkVRevival/releases/tag/v0.4.0"
+      }
+    },
+    "VRTRAKILL": {
+      "stars": 4,
+      "downloads": 490,
+      "latestRelease": {
+        "tag": "v2.0.4",
+        "version": "2.0.4",
+        "publishedAt": "2026-11-26T09:42:20Z",
+        "url": "https://github.com/NathanKneT/VRTRAKILL/releases/tag/v2.0.4"
+      }
+    },
+    "SulfurSanctumVR": {
+      "stars": 1,
+      "downloads": 108,
+      "latestRelease": {
+        "tag": "v0.5.0",
+        "version": "0.5.0",
+        "publishedAt": "2026-12-08T02:21:49Z",
+        "url": "https://github.com/NathanKneT/SulfurSanctumVR/releases/tag/v0.5.0"
+      }
+    },
+    "psvr2-handtrack": {
+      "stars": 2,
+      "downloads": 23,
+      "latestRelease": {
+        "tag": "v0.1.1",
+        "version": "0.1.1",
+        "publishedAt": "2026-12-15T02:38:34Z",
+        "url": "https://github.com/NathanKneT/psvr2-handtrack/releases/tag/v0.1.1"
+      }
+    },
+    "RTHT-3D": {
+      "stars": 13,
+      "downloads": 0,
+      "latestRelease": null
+    },
+    "Master-AI-Chatbot-Course-2024": {
+      "stars": 4,
+      "downloads": 0,
+      "latestRelease": null
+    }
+  },
+  "thunderstore": {
+    "VRTRAKILL": {
+      "downloads": 1909,
+      "latestVersion": "2.0.4",
+      "url": "https://thunderstore.io/c/ultrakill/p/NathanKneT/VRTRAKILL/"
+    },
+    "SULFUR_Sanctum_VR": {
+      "downloads": 76,
+      "latestVersion": "0.4.1",
+      "url": "https://thunderstore.io/c/sulfur/p/NathanKneT/SULFUR_Sanctum_VR/"
+    }
+  }
+}

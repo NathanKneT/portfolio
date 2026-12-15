@@ -1,10 +1,10 @@
 import React from "react"
 import LoopVideo from "../loop-video"
-import { CaseFigure, Flow, FigureLabel, stepStyle } from "./primitives"
+import { CaseFigure, Flow, stepStyle } from "./primitives"
 import { loops } from "./media"
 import * as styles from "./cases.module.css"
 
-// The figures of the shorter case studies: RTHT-3D, the course, DocsRetriever and NarrativeForge.
+// The figures of the shorter case studies: RTHT-3D and the course.
 
 // ---- RTHT-3D, critical point 1: the demo ----
 
@@ -129,82 +129,5 @@ export const FilesFigure = ({ title }: { title: string }) => (
         </li>
       ))}
     </ul>
-  </CaseFigure>
-)
-
-// ---- DocsRetriever: one question, five steps (nothing here can be checked from outside) ----
-
-export const SequenceFigure = ({ title }: { title: string }) => (
-  <CaseFigure
-    label={title}
-    caption="Drawn from my notes of the service. It is offline and its source is not public, so these figures cannot be checked from outside."
-  >
-    <Flow
-      label="From the question to the streamed answer, in order"
-      wide
-      marked={1}
-      hue="var(--data-5)"
-      steps={[
-        { title: "Browser", detail: "sends the question with an access token" },
-        { title: "NestJS", detail: "checks that Keycloak signed the token" },
-        { title: "FastAPI", detail: "embeds the question" },
-        { title: "MongoDB", detail: "10 closest passages out of 100 candidates" },
-        { title: "SSE stream", detail: "FastAPI streams the answer back" },
-      ]}
-    />
-  </CaseFigure>
-)
-
-// ---- NarrativeForge: graph → checks → reader → export, with the optional draft ----
-
-// Messages of src/lib/graphToStoryConverter.ts, shortened; export formats of storyExporter.ts.
-const errors = ["No start node found", "Multiple start nodes found: 2", "Choice “…” points to non-existent node"]
-const warnings = ["Node “…” has no outgoing connections", "Node “…” is not accessible", "No end node found"]
-
-const Messages = ({ title, items }: { title: string; items: string[] }) => (
-  <div className={styles.messageList}>
-    <FigureLabel>{title}</FigureLabel>
-    <ul>
-      {items.map((item) => (
-        <li key={item}>
-          <code>{item}</code>
-        </li>
-      ))}
-    </ul>
-  </div>
-)
-
-export const ChecksFigure = ({ title }: { title: string }) => (
-  <CaseFigure
-    label={title}
-    caption={
-      <>
-        Messages as written in <code className={styles.inlineCode}>src/lib/graphToStoryConverter.ts</code>, shortened. Export
-        formats from <code className={styles.inlineCode}>src/lib/storyExporter.ts</code>.
-      </>
-    }
-  >
-    <p className={styles.draft}>
-      <span className={styles.draftChip}>An optional draft from gpt-4o-mini, behind a Next.js route</span>
-      <span>It goes into the node graph. A reply under 50 characters is refused.</span>
-    </p>
-    {/* `wide`: in a row, a step of four gets about 105 px of text at 768 and 1 024 px, and
-        GraphToStoryConverter needs 146. A column until the plate is 960 px wide. */}
-    <Flow
-      label="From the graph to the export, in order"
-      wide
-      marked={1}
-      hue="var(--data-5)"
-      steps={[
-        { title: "Node graph", detail: "start, story and end nodes, joined by choices, in React Flow" },
-        { title: "Checks", detail: "GraphToStoryConverter turns the graph into a story" },
-        { title: "Reader", detail: "the story is played choice by choice" },
-        { title: "Export", detail: "NarrativeForge JSON, generic JSON or Twine" },
-      ]}
-    />
-    <div className={styles.checkLists}>
-      <Messages title="Errors stop the story" items={errors} />
-      <Messages title="Warnings let the writer go on" items={warnings} />
-    </div>
   </CaseFigure>
 )

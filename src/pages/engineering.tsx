@@ -15,13 +15,13 @@ import LoopVideo from "../components/loop-video"
 import OrgMark from "../components/org-mark"
 import Picture from "../components/picture"
 import SectionHead from "../components/section-head"
-import { step, useReveal } from "../components/charts/use-reveal"
 import { images } from "../data/images.generated"
 import { rowThumbnails } from "../data/project-pictures"
 import {
   engineeringPath,
   getProject,
   hasCaseStudy,
+  isArchived,
   isOfflineProject,
   projectLink,
   projectPath,
@@ -46,7 +46,7 @@ import * as styles from "../components/engineering/engineering.module.css"
 // Before paint in the browser; on the server, where a layout effect only warns, the plain one.
 const useBeforePaint = typeof window === "undefined" ? useEffect : useLayoutEffect
 
-const { experience, latest, side } = engineeringSections()
+const { experience, latest, side, archive } = engineeringSections()
 
 // Widths of the pictures in the layout, for <img sizes>. Content: 1 120 px at most; the viewport less
 // the 220 px sidebar and 2 × 24 px from 1 024 px, less 2 × 24 px from 801 px, less 2 × 16 px below.
@@ -106,7 +106,9 @@ const label = (project: Project) => [statusLabel[project.status], project.year].
 const rowLabelParts = (project: Project) => [project.year, statusLabel[project.status]].filter(Boolean) as string[]
 const rowLabel = (project: Project) => rowLabelParts(project).join(" · ")
 
-// The links of a role: its case studies, named as on the resume.
+// The links of a role: its case studies, named as on the resume. A project without one (DocsRetriever,
+// in the archive) has no link.
+const caseStudies = (entry: ExperienceEntry) => entry.projects.filter((slug) => hasCaseStudy(getProject(slug)))
 const caseStudyName = (slug: ProjectSlug) =>
   slug === teaching.project ? "Course case study" : `${getProject(slug).title} case study`
 
@@ -172,9 +174,9 @@ const Role = ({ entry }: { entry: ExperienceEntry }) => (
         ))}
       </ul>
       <Stack id={entry.id} names={entry.stack} className={styles.roleStack} />
-      {entry.projects.length > 0 && (
+      {caseStudies(entry).length > 0 && (
         <div className={styles.links}>
-          {entry.projects.map((slug) => (
+          {caseStudies(entry).map((slug) => (
             <InLink href={projectPath(getProject(slug))} key={slug}>
               {caseStudyName(slug)}
             </InLink>
@@ -228,14 +230,11 @@ const Spotlight = ({ project }: { project: Project }) => (
   </article>
 )
 
-// The rows rise in turn when the reader scrolls to them, as the home page's cards (board M10).
-const ROW_STAGGER = 90
-const ROW_RISE = 450
-
-const ProjectRow = ({ project, index }: { project: Project; index: number }) => {
+// Nothing on this page moves on scroll: the rows are simply there.
+const ProjectRow = ({ project }: { project: Project }) => {
   const thumbnail = rowThumbnails[project.slug]
   return (
-    <li className={styles.row} id={project.slug} data-step="rise" style={step(ROW_STAGGER * index, ROW_RISE)}>
+    <li className={styles.row} id={project.slug}>
       {/* The thumbnail repeats the title's link: shown, not read. Without one, its slot keeps the row in
           line with the other rows of its list; a list with no picture at all has no slot (data-bare). */}
       <div className={styles.thumb} aria-hidden="true" data-empty={thumbnail ? undefined : true}>
@@ -259,17 +258,36 @@ const ProjectRow = ({ project, index }: { project: Project; index: number }) => 
   )
 }
 
-// A list of rows, revealed as one: nothing is hidden at rest (charts/use-reveal.ts). A list where no
-// row has a picture has no column for one.
+// A list of rows. A list where no row has a picture has no column for one.
 const Rows = ({ projects: list }: { projects: Project[] }) => {
-  const reveal = useReveal<HTMLUListElement>(0.2)
   const bare = list.every((project) => !rowThumbnails[project.slug])
   return (
-    <ul ref={reveal} className={styles.rows} data-bare={bare || undefined}>
-      {list.map((project, index) => (
-        <ProjectRow project={project} index={index} key={project.slug} />
+    <ul className={styles.rows} data-bare={bare || undefined}>
+      {list.map((project) => (
+        <ProjectRow project={project} key={project.slug} />
       ))}
     </ul>
+  )
+}
+
+// Retired work, one line each: the title and the years, then what it was and its stack, as one sentence.
+// No link and no picture. A technology the line does not print is added to its stack when filtered.
+const ArchiveLine = ({ project }: { project: Project }) => {
+  const stack = useStack(project.slug, project.archive?.stack ?? [])
+  return (
+    <li className={styles.archiveItem} id={project.slug}>
+      <h3 className={styles.archiveTitle}>{[project.title, project.year].filter(Boolean).join(" · ")}</h3>
+      <p className={styles.archiveText}>
+        {project.archive?.text}{" "}
+        {stack.map((name, index) => (
+          <span key={name}>
+            {index > 0 && ", "}
+            <Hit name={name} />
+          </span>
+        ))}
+        .
+      </p>
+    </li>
   )
 }
 
@@ -330,16 +348,17 @@ const EngineeringPage = ({ location }: PageProps) => {
   const shownExperience = experience.filter((entry) => shows(entry.id))
   const showLatest = shows(latest.slug)
   const shownSide = side.filter((project) => shows(project.slug))
+  const shownArchive = archive.filter((project) => shows(project.slug))
 
   return (
     <Layout>
       <div className={`portfolio-page ${page.page} ${page.flush}`}>
         {/* Runs while the page is parsed: a filtered address keeps the list hidden until it is filtered. */}
         <script dangerouslySetInnerHTML={{ __html: FILTER_PENDING_SCRIPT }} />
-        <PageHeader eyebrow="Selected technical work" title="Engineering">
+        <PageHeader title="Engineering">
           <p className={page.lede}>
-            My work as a full-stack engineer first. Below it, what I build on my own time: VR mods, a
-            console port and games, each with its stack and its code.
+            My full-stack engineering work comes first. Below are the projects I build on my own time,
+            mostly rendering and VR, each with its stack and a link to its code.
           </p>
         </PageHeader>
 
@@ -360,7 +379,6 @@ const EngineeringPage = ({ location }: PageProps) => {
                 {/* Takes the focus when "Show all work" leaves the page with the filter. */}
                 <SectionHead
                   id="experience-heading"
-                  eyebrow="Work and teaching"
                   title="Experience"
                   link={{ to: "/resume/", label: "Full resume" }}
                   focusable
@@ -380,9 +398,7 @@ const EngineeringPage = ({ location }: PageProps) => {
                 className={`${page.section}${shownSide.length > 0 ? ` ${styles.continued}` : ""}`}
                 aria-labelledby="latest-heading"
               >
-                <SectionHead id="latest-heading" eyebrow="On the side" title="Latest side project">
-                  <p>{SELECTED}</p>
-                </SectionHead>
+                <SectionHead id="latest-heading" title="Latest side project" />
                 <Spotlight project={latest} />
               </section>
             )}
@@ -392,6 +408,7 @@ const EngineeringPage = ({ location }: PageProps) => {
                 <h2 id="side-heading" className={styles.sideTitle}>
                   Side projects
                 </h2>
+                <p className={styles.sideLede}>{SELECTED}</p>
                 <Rows projects={shownSide} />
               </section>
             )}
@@ -399,17 +416,27 @@ const EngineeringPage = ({ location }: PageProps) => {
             {/* Filtered without the latest one: the other side projects head their own section. */}
             {!showLatest && shownSide.length > 0 && (
               <section className={page.section} aria-labelledby="side-heading">
-                <SectionHead id="side-heading" eyebrow="On the side" title="Side projects">
+                <SectionHead id="side-heading" title="Side projects">
                   <p>{SELECTED}</p>
                 </SectionHead>
                 <Rows projects={shownSide} />
+              </section>
+            )}
+
+            {shownArchive.length > 0 && (
+              <section className={page.section} aria-labelledby="archive-heading">
+                <SectionHead id="archive-heading" title="Archive" />
+                <ul className={styles.archive}>
+                  {shownArchive.map((project) => (
+                    <ArchiveLine project={project} key={project.slug} />
+                  ))}
+                </ul>
               </section>
             )}
           </div>
         </HighlightProvider>
 
         <ContactBlock
-          eyebrow="Collaboration"
           title="Have a technical project or an idea to compare?"
           headingId="engineering-contact-heading"
           actions={
@@ -434,7 +461,7 @@ export const Head = () => (
   <SEO
     pathname={engineeringPath}
     title="Software Engineering Projects"
-    description="Engineering work by Nathan Rihet: full-stack development with TypeScript, Next.js, Python and FastAPI, applied AI and teaching, plus VR mods, a console port and 3D games built on the side."
+    description="This page lists Nathan Rihet’s full-stack roles in TypeScript, Next.js, Python and FastAPI, then his side projects in C++ and C# on real-time rendering and VR, with source code and measured results."
     schemaType="CollectionPage"
     breadcrumbs={[
       { name: "Home", pathname: "/" },
@@ -443,7 +470,7 @@ export const Head = () => (
     entity={{
       "@type": "ItemList",
       name: "Selected engineering projects by Nathan Rihet",
-      itemListElement: projects.map((project, index) => ({
+      itemListElement: projects.filter((project) => !isArchived(project)).map((project, index) => ({
         "@type": "ListItem",
         position: index + 1,
         name: project.title,

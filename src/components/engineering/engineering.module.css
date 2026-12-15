@@ -288,6 +288,15 @@
   transition: color 150ms var(--ease);
 }
 
+/* A touch target on a phone: the title's link is 44 px tall at least. */
+@media (max-width: 719px) {
+  .rowTitle a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+  }
+}
+
 .rowTitle a:hover {
   color: var(--accent-hover);
 }
@@ -517,8 +526,45 @@
   letter-spacing: -0.025em;
 }
 
+.sideLede {
+  max-width: 64ch;
+  margin: 8px 0 0;
+  color: var(--text-2);
+}
+
+.sideLede + .rows,
 .sideTitle + .rows {
   margin-top: 24px;
+}
+
+/* ---- Archive: retired work, one line each, no link and no picture ---- */
+
+.archive {
+  max-width: 720px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.archiveItem {
+  padding: 18px 0 20px;
+  border-top: 1px solid var(--line);
+}
+
+.archiveTitle {
+  margin: 0;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: var(--weight-heading);
+  line-height: 1.5rem;
+}
+
+.archiveText {
+  margin: 4px 0 0;
+  color: var(--text-2);
+  font-size: 0.9375rem;
+  line-height: 1.5rem;
+  text-wrap: pretty;
 }
 
 /* ---- Filtered by a technology: the head of the results ---- */
@@ -540,8 +586,16 @@
   max-width: 680px;
 }
 
+/* What the title is, in plain words: no capitals over it. */
+.filterLabel {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
 .filterTitle {
-  margin: 10px 0 0;
+  margin: 6px 0 0;
   color: var(--text);
   font-size: var(--fs-h2);
   font-weight: var(--weight-heading);

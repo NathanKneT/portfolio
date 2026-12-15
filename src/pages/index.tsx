@@ -5,11 +5,9 @@ import SEO from "../@lekoarts/gatsby-theme-jodie/components/seo"
 import HeroAutomaton from "../components/hero-automaton"
 // First of the home sections: it brings the dot list's CSS module before home.module.css, the order
 // every page agrees on (see engineering.tsx).
-import StackLedger from "../components/home/stack-ledger"
 import CareerTimeline from "../components/home/career-timeline"
 import ContactBlock from "../components/home/contact-block"
 import FeaturedWork from "../components/home/featured-work"
-import PhotoBand from "../components/home/photo-band"
 import ProofStrip from "../components/home/proof-strip"
 import * as home from "../components/home/home.module.css"
 import { engineeringPath } from "../data/projects"
@@ -23,8 +21,8 @@ const LandingPage = () => (
         <HeroAutomaton />
         <h1 id="landing-title">Nathan Rihet</h1>
         <p className="hero-copy">
-          Full Stack Engineer at Rokken, Osaka. Computer-vision products at
-          work; real-time 3D and VR on the side.
+          Full Stack Engineer at Rokken in Osaka. On my own time I go further
+          down the stack, into rendering and VR.
         </p>
         <div className="button-row">
           <Link className="button button-primary" to={engineeringPath}>
@@ -38,8 +36,6 @@ const LandingPage = () => (
       <ProofStrip />
       <CareerTimeline />
       <FeaturedWork />
-      <StackLedger />
-      <PhotoBand />
       <ContactBlock />
     </div>
   </Layout>
@@ -51,8 +47,8 @@ export const Head = () => (
   <SEO
     pathname="/"
     title="Full Stack Engineer in Osaka"
-    description="Nathan Rihet is a Full Stack Engineer at Rokken in Osaka. He builds web applications around computer-vision pipelines with TypeScript, Next.js, Python, FastAPI and PostgreSQL, and VR mods and a console port on the side."
-    imageAlt="Nathan Rihet — Full Stack Engineer in Osaka"
+    description="Nathan Rihet is a Full Stack Engineer at Rokken in Osaka. He builds web applications in TypeScript, Next.js, Python, FastAPI and PostgreSQL. On his own time he writes rendering and VR code and profiles it on real hardware."
+    imageAlt="Nathan Rihet, Full Stack Engineer in Osaka"
     schemaType="ProfilePage"
   />
 )

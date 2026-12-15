@@ -8,6 +8,7 @@
 
 import { getProject } from "./projects"
 import type { ProjectSlug } from "./projects"
+import { stats } from "./stats"
 
 export type RoleId = "rokken" | "freelance" | "capgemini" | "cawita"
 
@@ -49,7 +50,7 @@ export type Role = {
   focus?: string[]
   // Technologies named for this role, in the order they are shown.
   stack: string[]
-  // Case studies that belong to this role.
+  // Projects that belong to this role; their case studies are linked where there is one.
   projects?: ProjectSlug[]
 }
 
@@ -73,6 +74,10 @@ export const roles: Role[] = [
     highlights: [
       {
         topic: "Application",
+        text: "Wrote the spec with each client and made the product decisions. Built the application myself in Next.js and FastAPI on PostgreSQL and set up the AWS infrastructure.",
+      },
+      {
+        topic: "Review platform",
         text: "Built the full-stack application around existing video-analysis pipelines: resumable uploads, secure playback, versioned human review and access-controlled sharing.",
       },
       {
@@ -81,11 +86,11 @@ export const roles: Role[] = [
       },
       {
         topic: "Workflows",
-        text: "Build background workflows with Temporal and PostgreSQL, covering retries, cancellation and failure recovery.",
+        text: "Built background workflows with Temporal and PostgreSQL that handle retries, cancellation and failure recovery.",
       },
       {
         topic: "Tests and CI",
-        text: "Expand pytest and Cypress coverage and improve GitHub Actions pipelines with targeted test execution and Docker build caching.",
+        text: "Expanded pytest and Cypress coverage and improved GitHub Actions pipelines with targeted test execution and Docker build caching.",
       },
     ],
     stack: [
@@ -96,6 +101,7 @@ export const roles: Role[] = [
       "PostgreSQL",
       "Temporal",
       "Docker",
+      "OpenTofu",
       "pytest",
       "Cypress",
       "GitHub Actions",
@@ -115,7 +121,7 @@ export const roles: Role[] = [
     highlights: [
       {
         topic: "Client work",
-        text: "Delivered client web applications, covering requirements, custom APIs, authentication, dashboards and deployment.",
+        text: "Built and deployed web applications for clients, with their own APIs and authentication.",
       },
       {
         topic: "DocsRetriever",
@@ -142,7 +148,7 @@ export const roles: Role[] = [
       },
       {
         topic: "Migration",
-        text: "Migrated backend services from Flask to FastAPI, reducing p95 latency from 500 ms to 200 ms.",
+        text: "Migrated backend services from Flask to FastAPI. The p95 latency dropped from 500 ms to 200 ms.",
       },
       {
         topic: "Retrieval and delivery",
@@ -211,7 +217,7 @@ export const teaching = {
   institution: "Université Côte d’Azur",
   website: "https://univ-cotedazur.fr/",
   mark: "/logos/univ-cotedazur.svg" as OrgMarkSource,
-  title: "Academic Instructor — Conversational Agents",
+  title: "Academic Instructor · Conversational Agents",
   start: "2024-12",
   end: "2025-01",
   period: "Dec 2024 – Jan 2025",
@@ -242,8 +248,10 @@ const highlightTexts = (id: RoleId, topics: string[]) =>
 // migration (taken off the home page, 2026-11-20); the sentence stays above for the resume.
 export const careerHighlights: Record<CareerEntryId, { proof: string; panel: string[] }> = {
   rokken: {
-    proof: "Current role · computer-vision product, GPU scheduler",
-    panel: ["I work on the web application and the backend services around Rokken’s video-analysis pipelines."],
+    proof: "Current role",
+    panel: [
+      "At Rokken I write the spec with each client and make the product decisions. I build it myself in Next.js and FastAPI on PostgreSQL and set up the AWS infrastructure, and it has to hold up when several clients run GPU work at once.",
+    ],
   },
   "uca-teaching": {
     proof: "7 workshops · 20+ students",
@@ -280,7 +288,7 @@ export const education = [
     years: "2022–2024",
   },
   {
-    degree: "Computer Science Exchange — AI Specialization",
+    degree: "Computer Science Exchange · AI Specialization",
     school: "Université Laval",
     place: "Canada",
     years: "2023–2024",
@@ -293,22 +301,35 @@ export const education = [
   },
 ]
 
-// Facts for the home page's proof strip. Each one is a line of the resume above.
-export const proofPoints = [
+// Facts for the home page's proof strip, each with its public source when there is one. Counts come
+// from the fetched stats (src/data/stats.ts), never typed by hand. Approved by the owner (2026-12-15).
+const count = (n: number) => n.toLocaleString("en-US")
+
+export type ProofPoint = { value: string; label: string; href?: string }
+
+export const proofPoints: ProofPoint[] = [
   {
-    // roles: Cawita Technologies, first full-stack role, Sep 2022.
-    value: "Since 2022",
-    label: "full-stack development, starting at Cawita Technologies",
+    // capgemini highlight above: the Flask to FastAPI migration. Internal work, nothing public to link.
+    value: "500 → 200 ms",
+    label: "p95 latency after I moved Capgemini services from Flask to FastAPI",
   },
   {
-    // teaching: Université Côte d’Azur, Dec 2024 — Jan 2025.
-    value: "7 workshops",
-    label: "designed and taught to 20+ Master’s students",
+    // Every file of every GitHub release.
+    value: `${count(stats.github.DuskOnVita.downloads)} downloads`,
+    label: "of DuskOnVita, my PS Vita port, on GitHub",
+    href: "https://github.com/NathanKneT/DuskOnVita/releases",
   },
   {
-    // RTHT-3D repository README: 343K views on the public demo. Chosen by the owner (2026-11-20).
-    value: "343K views",
-    label: "on my real-time hand-tracking demo (RTHT-3D)",
+    // Thunderstore (every version) plus every GitHub release file.
+    value: `${count(stats.thunderstore.VRTRAKILL.downloads + stats.github.VRTRAKILL.downloads)} downloads`,
+    label: "VRTRAKILL (VR for ULTRAKILL) on Thunderstore and GitHub",
+    href: stats.thunderstore.VRTRAKILL.url,
+  },
+  {
+    // CompoundVR's own tier and wording, checked 2026-12-15.
+    value: "Tier A",
+    label: "Cloudpunk VRevival, rated Recommended on CompoundVR",
+    href: "https://compoundvr.com/games/cloudpunk",
   },
 ]
 
@@ -346,11 +367,12 @@ export const skillGroups: SkillGroup[] = [
           "docs-retriever",
           "duskonvita",
           "rtht-3d",
+          "psvr2-handtrack",
         ],
       },
       { name: "SQL", usedIn: ["rokken"] },
-      { name: "C#", usedIn: ["cloudpunk-vrevival", "vrtrakill"] },
-      { name: "C++", usedIn: ["duskonvita"] },
+      { name: "C#", usedIn: ["cloudpunk-vrevival", "vrtrakill", "sulfur-vr"] },
+      { name: "C++", usedIn: ["duskonvita", "psvr2-handtrack"] },
     ],
   },
   {
@@ -395,6 +417,8 @@ export const skillGroups: SkillGroup[] = [
       { name: "Azure", usedIn: ["capgemini"] },
       { name: "Docker", usedIn: ["rokken", "capgemini", "duskonvita"] },
       { name: "Terraform", usedIn: ["capgemini"] },
+      // Confirmed by the owner (2026-12-15): AWS provisioning at Rokken.
+      { name: "OpenTofu", usedIn: ["rokken"] },
       { name: "GitHub Actions", usedIn: ["rokken"] },
       { name: "Jenkins", usedIn: ["cawita"] },
       { name: "CI/CD", usedIn: ["rokken", "capgemini", "cawita"] },
@@ -423,17 +447,24 @@ export const skillGroups: SkillGroup[] = [
         usedIn: ["capgemini", "uca-teaching", "docs-retriever"],
       },
       { name: "OpenAI", usedIn: ["docs-retriever", "narrative-forge"] },
-      { name: "MediaPipe", usedIn: ["rtht-3d"] },
-      { name: "OpenCV", usedIn: ["rtht-3d"] },
+      { name: "MediaPipe", usedIn: ["rtht-3d", "psvr2-handtrack"] },
+      { name: "OpenCV", usedIn: ["rtht-3d", "psvr2-handtrack"] },
+      // psvr2-handtrack runs MediaPipe's hand models on ONNX Runtime, with NumPy for the geometry.
+      { name: "ONNX Runtime", usedIn: ["psvr2-handtrack"], detail: true },
+      { name: "NumPy", usedIn: ["psvr2-handtrack"], detail: true },
     ],
   },
   {
     area: "VR, Games & Consoles",
     skills: [
-      { name: "Unity", usedIn: ["cloudpunk-vrevival", "vrtrakill"] },
-      { name: "BepInEx", usedIn: ["cloudpunk-vrevival", "vrtrakill"] },
-      { name: "Harmony", usedIn: ["cloudpunk-vrevival", "vrtrakill"] },
-      { name: "OpenVR", usedIn: ["cloudpunk-vrevival", "vrtrakill"] },
+      { name: "Unity", usedIn: ["cloudpunk-vrevival", "vrtrakill", "sulfur-vr"] },
+      { name: "BepInEx", usedIn: ["cloudpunk-vrevival", "vrtrakill", "sulfur-vr"] },
+      { name: "Harmony", usedIn: ["cloudpunk-vrevival", "vrtrakill", "sulfur-vr"] },
+      { name: "OpenVR", usedIn: ["cloudpunk-vrevival", "vrtrakill", "sulfur-vr", "psvr2-handtrack"] },
+      // Project pages only for now: in the resume and About lists they would need the resume PDF rebuilt.
+      { name: "OpenXR", usedIn: ["psvr2-handtrack"] },
+      // RTHT-3D drives a Blender scene; SULFUR VR's wrist gear is built by Blender scripts (tools/blender/).
+      { name: "Blender", usedIn: ["rtht-3d", "sulfur-vr"], detail: true },
       { name: "GXM", usedIn: ["duskonvita"] },
       { name: "VitaSDK", usedIn: ["duskonvita"] },
       { name: "UDP", usedIn: ["rtht-3d"] },

@@ -150,30 +150,13 @@ img {
   max-width: 100%;
 }
 
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
 .portfolio-page {
   width: min(var(--content-width), calc(100% - 3rem));
   margin: 0 auto;
-  padding: clamp(4rem, 8vw, 8rem) 0;
-}
-
-.landing-page {
-  padding-top: clamp(3rem, 8vw, 7rem);
 }
 
 .landing-hero {
   display: grid;
-  min-height: min(760px, 78vh);
   align-content: center;
   border-bottom: 1px solid var(--line);
 }
@@ -181,7 +164,6 @@ img {
 .landing-hero h1 {
   max-width: 920px;
   margin: 0.3rem 0 1.5rem;
-  font-size: clamp(3.25rem, 6vw, 5.25rem);
   overflow-wrap: break-word;
 }
 
@@ -196,11 +178,12 @@ img {
   text-transform: uppercase;
 }
 
+/* The lede size of the type scale: 20 px at 1 440 px (it was 1.4rem, 22.4 px). */
 .hero-copy {
   max-width: 720px;
   margin: 0 0 2rem;
-  color: #d4d4d8;
-  font-size: clamp(1.05rem, 2.1vw, 1.4rem);
+  font-size: var(--fs-lede);
+  line-height: var(--lh-lede);
 }
 
 .button-row {
@@ -210,28 +193,16 @@ img {
   align-items: center;
 }
 
+/* Size, radius and colours are set in the "Safelight" section below. */
 .button {
   display: inline-flex;
-  min-height: 46px;
-  padding: 0.75rem 1.05rem;
   align-items: center;
   justify-content: center;
   border: 1px solid transparent;
-  border-radius: 999px;
   font: inherit;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
-}
-
-.button-primary {
-  color: #fff;
-  background: var(--accent-strong);
-}
-
-.button-primary:hover {
-  color: #fff;
-  background: #4d63d6;
 }
 
 .button-primary:disabled {
@@ -239,21 +210,9 @@ img {
   opacity: 0.65;
 }
 
-.button-secondary {
-  color: var(--text);
-  border-color: var(--line);
-  background: transparent;
-}
-
-.button-secondary:hover {
-  color: var(--text);
-  border-color: rgba(255, 255, 255, 0.3);
-  background: rgba(255, 255, 255, 0.04);
-}
-
 dt {
   color: var(--muted);
-  font-size: 0.82rem;
+  font-size: var(--fs-caption);
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -261,7 +220,6 @@ dt {
 
 dd {
   margin: 0;
-  color: #d4d4d8;
 }
 
 .mobile-nav-toggle {
@@ -278,8 +236,9 @@ dd {
   align-items: center;
 }
 
-.site-navigation a[aria-current="page"] {
-  color: #4056c7 !important;
+/* The current section: aria-current is "page" on the section's own page and "true" on a page inside
+   it (navigation.tsx, utils/current-section.ts). */
+.site-navigation a[aria-current] {
   font-weight: 700;
 }
 
@@ -298,10 +257,9 @@ dd {
 .site-footer {
   display: grid;
   gap: 0.2rem;
-  padding: 2rem;
   color: var(--muted);
   border-top: 1px solid var(--line);
-  font-size: 0.82rem;
+  font-size: var(--fs-caption);
 }
 
 .site-footer p {
@@ -319,19 +277,18 @@ dd {
   .site-sidebar {
     position: relative;
     z-index: 20;
-    min-height: 76px;
   }
 
   .mobile-nav-toggle {
     display: grid;
-    width: 46px;
-    height: 46px;
+    width: 44px;
+    height: 44px;
     padding: 0;
     place-content: center;
     gap: 7px;
-    color: #111116;
-    border: 1px solid rgba(17, 17, 22, 0.18);
-    border-radius: 999px;
+    color: var(--text);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-field);
     background: transparent;
     cursor: pointer;
   }
@@ -359,10 +316,9 @@ dd {
     left: 0;
     display: none;
     padding: 0.8rem 1rem 1.25rem;
-    border-top: 1px solid rgba(17, 17, 22, 0.12);
-    border-bottom: 1px solid rgba(17, 17, 22, 0.12);
-    background: #fff;
-    box-shadow: 0 18px 40px rgba(11, 11, 16, 0.16);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: var(--surface);
   }
 
   .site-navigation.is-open {
@@ -379,18 +335,11 @@ dd {
     display: block !important;
   }
 
+  /* Height, padding, radius and the hover tint come later in the file, after the
+     wide-screen .site-navigation a rule they must win over. */
   .site-navigation a {
-    min-height: 46px;
     margin-left: 0 !important;
-    padding: 0.55rem 0.7rem;
-    border-radius: 8px;
     font-size: 1rem !important;
-  }
-
-  .site-navigation a:hover,
-  .site-navigation a:focus-visible,
-  .site-navigation a[aria-current="page"] {
-    background: #f1f3ff;
   }
 
   .site-navigation .social-link {
@@ -405,21 +354,9 @@ dd {
   .site-navigation .nav-label {
     display: inline;
   }
-
-  .portfolio-page {
-    width: min(100% - 2rem, var(--content-width));
-  }
-
-  .landing-hero {
-    min-height: 620px;
-  }
 }
 
 @media (max-width: 480px) {
-  .landing-hero h1 {
-    font-size: 3rem;
-  }
-
   .button-row .button {
     width: 100%;
   }
@@ -430,23 +367,6 @@ dd {
 }
 
 /* Safelight Editorial visual system */
-
-body {
-  color: var(--text);
-  background: var(--background);
-}
-
-h1,
-h2,
-h3,
-h4 {
-  color: var(--text);
-}
-
-p,
-dd {
-  color: var(--muted);
-}
 
 .portfolio-page {
   padding: 6rem 0;
@@ -461,8 +381,9 @@ dd {
 }
 
 .landing-hero h1 {
-  font-size: clamp(2.75rem, 6vw, 4.5rem) !important;
-  line-height: 1.04;
+  font-size: var(--fs-h1-home) !important;
+  line-height: var(--lh-h1-home);
+  letter-spacing: var(--ls-h1-home);
 }
 
 .hero-copy,
@@ -505,6 +426,27 @@ dd {
   background: var(--background) !important;
 }
 
+/* The site's name at the top of the sidebar, in text (icons/logo.tsx). */
+.site-name-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.site-name-link:hover {
+  color: var(--text);
+}
+
+.site-name {
+  font-size: var(--fs-lede);
+  font-weight: var(--weight-heading);
+  line-height: 1.2;
+  letter-spacing: var(--ls-h3);
+  white-space: nowrap;
+}
+
 .site-navigation a {
   min-height: 44px;
   padding: 0.45rem 0;
@@ -520,10 +462,26 @@ dd {
 /* No margin-left here on purpose: in the horizontal layout the theme supplies
    the inter-item spacing, and the narrow-viewport block zeroes it for every
    link. Overriding it here would collapse the gap before the marker. */
-.site-navigation a[aria-current="page"] {
+.site-navigation a[aria-current] {
   padding-left: 0.6rem;
   color: var(--text) !important;
   border-left: 2px solid var(--accent);
+}
+
+/* The theme's page grid (layout-wrapper.tsx, no class of its own) fills the window, and its main row
+   takes what is left: on a short page (404, thank you) the footer sits at the bottom of the screen,
+   not in the middle. Under 1 024 px the sidebar is the first row; from 1 024 px it is fixed, out of
+   the grid. */
+div:has(> .site-sidebar):has(> main) {
+  min-height: 100vh;
+  min-height: 100svh;
+  grid-template-rows: auto 1fr auto;
+}
+
+@media (min-width: 1024px) {
+  div:has(> .site-sidebar):has(> main) {
+    grid-template-rows: 1fr auto;
+  }
 }
 
 .site-footer {
@@ -538,7 +496,7 @@ dd {
    navigation is a horizontal row, where a negative margin would overlap the
    preceding link. */
 @media (min-width: 1024px) {
-  .site-navigation a[aria-current="page"] {
+  .site-navigation a[aria-current] {
     margin-left: -0.75rem !important;
   }
 
@@ -554,26 +512,26 @@ dd {
   color: var(--text-2);
 }
 
+/* Touch targets on a phone: 44 px tall at least (WCAG 2.5.5), for the links that are 24 px on a
+   desktop, where a pointer is precise and the smaller box keeps the lines tight. */
+@media (max-width: 719px) {
+  .site-footer a,
+  .section-head > .text-link,
+  .result-source .text-link,
+  .chart-caption .text-link {
+    min-height: 44px;
+  }
+
+  .site-footer nav {
+    gap: 0 1.5rem;
+  }
+}
+
 @media (max-width: 800px) {
   .site-sidebar {
     min-height: 64px;
     border-right: 0 !important;
     border-bottom: 1px solid var(--line);
-  }
-
-  .mobile-nav-toggle {
-    width: 44px;
-    height: 44px;
-    color: var(--text);
-    border-color: var(--line-strong);
-    border-radius: var(--radius-field);
-  }
-
-  .site-navigation {
-    padding: 0.8rem 1rem 1.25rem;
-    border-color: var(--line);
-    background: var(--surface);
-    box-shadow: none;
   }
 
   .site-navigation a {
@@ -584,7 +542,7 @@ dd {
 
   .site-navigation a:hover,
   .site-navigation a:focus-visible,
-  .site-navigation a[aria-current="page"] {
+  .site-navigation a[aria-current] {
     background: var(--surface-raised);
   }
 
@@ -790,43 +748,6 @@ html[data-lightbox-open] {
   }
 }
 
-/* Content refresh (November 2026): the fact strip on the home hero.
-   Plain and static on purpose; the motion phase builds on it. */
-
-.proof-strip {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.1rem 2rem;
-  padding: 1.1rem 0 0;
-  border-top: 1px solid var(--line);
-}
-
-.proof-strip {
-  max-width: 920px;
-  margin: 0 0 2rem;
-  list-style: none;
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-
-.proof-strip strong {
-  display: block;
-  color: var(--text);
-  font-size: 1.05rem;
-}
-
-@media (max-width: 640px) {
-  .proof-strip {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .landing-hero > .proof-strip {
-    animation-delay: 240ms;
-  }
-}
-
 /* Hero automaton: a voxel volume behind the hero text.
    .hero-automaton is the hero box (the veil is measured against the text);
    .hero-automaton-stage is the drawing area, which may bleed past it.
@@ -881,27 +802,23 @@ html[data-lightbox-open] {
   transition: opacity 300ms ease-out;
 }
 
+/* The poster is on screen from the first paint; the first rendered frame (the
+   same state at the same pose) fades in over it, which reads as a cross-fade.
+   Once the canvas is opaque, the poster under it is dropped. Without the
+   scene (reduced motion keeps its still, no WebGL, no JavaScript, .is-fallback)
+   the poster simply stays. */
 .hero-automaton.is-live .hero-automaton-canvas {
   opacity: 1;
 }
 
-/* Once the canvas has faded in, the poster under it is dropped. */
 .hero-automaton.is-live .hero-automaton-poster {
   visibility: hidden;
   transition: visibility 0s 350ms;
 }
 
-/* With motion allowed, the intro prints the volume on an empty stage, so the
-   poster stays hidden. It comes back if the scene cannot start, and without
-   JavaScript (a <noscript> style in index.tsx). */
-@media (prefers-reduced-motion: no-preference) {
-  .hero-automaton:not(.is-fallback) .hero-automaton-poster {
-    visibility: hidden;
-  }
-}
-
 /* The veil: page colour over the volume wherever text sits, so every hero
-   text keeps at least 4.5:1. Opaque at the left edge, clear past the text. */
+   text keeps at least 4.5:1. Opaque at the left edge, dimmed under the text
+   column, clear soon after it: the volume shows over the right of the hero. */
 .hero-automaton::after {
   content: "";
   position: absolute;
@@ -909,26 +826,34 @@ html[data-lightbox-open] {
   background: linear-gradient(
     90deg,
     rgb(14 12 10) 0%,
-    rgb(14 12 10) 38%,
-    rgb(14 12 10 / var(--hero-dim)) 44%,
+    rgb(14 12 10) 26%,
+    rgb(14 12 10 / var(--hero-dim)) 32%,
     rgb(14 12 10 / var(--hero-dim)) calc(var(--hero-text) + 1%),
-    rgb(14 12 10 / 0) calc(var(--hero-text) + 18%)
+    rgb(14 12 10 / 0) calc(var(--hero-text) + 11%)
   );
 }
 
 @media (min-width: 801px) {
-  /* The text keeps the left of the hero; the volume owns the right. */
-  .landing-hero > :not(.hero-automaton) {
-    max-width: max(62%, 560px);
-  }
-
+  /* The text keeps the left of the hero; the volume owns the right. At 1 440 px the text column is
+     582 px: the name on one line, the lede on two. */
   .hero-automaton {
+    --hero-text: min(600px, 52%);
     /* Up to the right edge of the viewport, minus room for a scrollbar. */
     --hero-bleed: max(0px, (100vw - 100% - 2.5rem) / 2);
   }
 
+  .landing-hero > :not(.hero-automaton) {
+    max-width: min(600px, 52%);
+  }
+
   .hero-automaton-stage {
-    left: 30%;
+    left: 22%;
+  }
+
+  /* The top of the proof strip stays above the fold (about 9rem of it at 1 440 × 900). */
+  .landing-hero {
+    min-height: min(680px, calc(100vh - 12rem));
+    min-height: min(680px, calc(100svh - 12rem));
   }
 }
 
@@ -941,25 +866,48 @@ html[data-lightbox-open] {
 @media (max-width: 800px) {
   /* Phone: the volume is a tower standing above the name, its base fading
      behind the text. The band above the text is as tall as the screen is
-     wide, at most two thirds of the small viewport height (a tablet held
-     upright). Sizes never follow the dynamic viewport height, so the address
-     bar sliding away never moves or resizes anything. The stage holds the
-     4:5 reference frame (scene.ts) and the frame's base runs a quarter band
-     under the text. */
+     wide, at most 40 % of the small viewport height, so the name, the line,
+     both buttons and the top of the proof strip fit on a 390 × 780 screen.
+     Sizes never follow the dynamic viewport height, so the address bar
+     sliding away never moves or resizes anything. The stage holds the 4:5
+     reference frame (scene.ts) and the frame's base runs a quarter band under
+     the text. */
   .landing-hero {
-    --hero-band: min(100vw, 66vh);
+    --hero-band: min(100vw, 40vh);
+    min-height: 0;
     padding-top: var(--hero-band);
+    padding-bottom: 1.75rem;
   }
 
   @supports (height: 1svh) {
     .landing-hero {
-      --hero-band: min(100vw, 66svh);
+      --hero-band: min(100vw, 40svh);
     }
   }
 
+  .landing-hero h1 {
+    margin: 0 0 0.75rem;
+  }
+
+  .landing-hero .hero-copy {
+    margin-bottom: 1.25rem;
+  }
+
+  /* Both buttons on one line: a stacked pair pushed the proof strip below the fold. */
+  .landing-hero .button-row {
+    flex-wrap: nowrap;
+  }
+
+  .landing-hero .button-row .button {
+    width: auto;
+    min-width: 0;
+    flex: 1 1 auto;
+    padding-inline: 0.9rem;
+  }
+
   .hero-automaton-stage {
-    inset: -1.5rem 0 auto;
-    height: calc(var(--hero-band) * 1.25 + 1.5rem);
+    inset: -1rem 0 auto;
+    height: calc(var(--hero-band) * 1.25 + 1rem);
   }
 
   .hero-automaton-poster img {
@@ -967,14 +915,14 @@ html[data-lightbox-open] {
   }
 
   .hero-automaton::after {
-    inset: -1.5rem 0 0;
+    inset: -1rem 0 0;
     background: linear-gradient(
       180deg,
       rgb(14 12 10 / 0) 0,
       rgb(14 12 10 / 0) calc(var(--hero-band) * 0.84),
       rgb(14 12 10 / var(--hero-dim)) calc(var(--hero-band) * 1.06),
-      rgb(14 12 10 / var(--hero-dim)) calc(var(--hero-band) * 1.25 + 1.5rem),
-      rgb(14 12 10) calc(var(--hero-band) * 1.25 + 3rem)
+      rgb(14 12 10 / var(--hero-dim)) calc(var(--hero-band) * 1.25 + 1rem),
+      rgb(14 12 10) calc(var(--hero-band) * 1.25 + 2.5rem)
     );
   }
 }
@@ -1010,7 +958,7 @@ html[data-lightbox-open] {
   text-decoration-color: var(--accent-hover);
 }
 
-/* ---- Section head: grey eyebrow, title, link on the right ---- */
+/* ---- Section head: title, link on the right ---- */
 
 .section-head {
   display: flex;
@@ -1035,10 +983,6 @@ html[data-lightbox-open] {
   text-wrap: balance;
 }
 
-.section-head .eyebrow + .section-head-title {
-  margin-top: 0.625rem;
-}
-
 .section-head-lede {
   max-width: 680px;
   margin-top: 0.75rem;
@@ -1056,7 +1000,7 @@ html[data-lightbox-open] {
   display: inline-flex;
   min-height: 24px;
   align-items: center;
-  font-size: 0.9375rem;
+  font-size: var(--fs-body);
   line-height: 1.5rem;
 }
 
@@ -1174,6 +1118,50 @@ html[data-lightbox-open] {
 .loop-control svg {
   display: block;
   fill: currentColor;
+}
+
+/* ---- Copy email (src/components/contact/copy-email.tsx): the address, then its button ---- */
+
+.copy-email {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.copy-email-address {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: var(--text);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 0.22em;
+  overflow-wrap: anywhere;
+}
+
+.copy-email-address:hover {
+  color: var(--accent-hover);
+  text-decoration-color: var(--accent-hover);
+}
+
+.copy-email-button {
+  min-height: 44px;
+  padding: 0 16px;
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: transparent;
+  font: inherit;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 150ms var(--ease);
+}
+
+.copy-email-button:hover {
+  border-color: var(--muted);
 }
 
 /* <picture> adds no box of its own: rules written for an <img> keep working when it is wrapped. */
@@ -1897,9 +1885,9 @@ html[data-lightbox-open] {
   transition: opacity 150ms var(--ease);
 }
 
-/* This site's own mark, set as the sidebar sets it. */
+/* This site's own mark (freelance work): the initials, at the caption size of the type scale. */
 .org-mark-site {
-  font-size: 0.9375rem;
+  font-size: var(--fs-caption);
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.06em;

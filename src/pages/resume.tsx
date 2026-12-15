@@ -11,8 +11,8 @@ import {
   spokenLanguages,
   teaching,
 } from "../data/experience"
-import { engineeringPath, getProject, projectPath, statusLabel } from "../data/projects"
-import { leadership, resumeHeadline, resumeParts, resumeProfile, selectedProjects } from "../data/resume"
+import { engineeringPath, getProject, hasCaseStudy, projectPath, statusLabel } from "../data/projects"
+import { resumeHeadline, resumeParts, resumeProfile, selectedProjects } from "../data/resume"
 import * as page from "../components/page/page.module.css"
 import * as styles from "../components/resume/resume.module.css"
 
@@ -117,7 +117,6 @@ const ResumePage = () => (
   <Layout>
     <div className={`portfolio-page ${page.page} ${styles.page}`}>
       <PageHeader
-        eyebrow="Resume"
         title="Nathan Rihet"
         className={styles.header}
         aside={<PdfActions />}
@@ -155,9 +154,10 @@ const ResumePage = () => (
               place={role.location}
             />
             <Bullets items={role.highlights.map((highlight) => highlight.text)} />
-            {role.projects && (
+            {/* Its case studies; a project without one (DocsRetriever, archived) has no link. */}
+            {role.projects?.some((slug) => hasCaseStudy(getProject(slug))) && (
               <div className={styles.links}>
-                {role.projects.map((slug) => {
+                {role.projects.filter((slug) => hasCaseStudy(getProject(slug))).map((slug) => {
                   const project = getProject(slug)
                   return (
                     <InLink href={projectPath(project)} key={slug}>
@@ -214,15 +214,6 @@ const ResumePage = () => (
             </article>
           )
         })}
-      </Part>
-
-      <Part id="leadership" title={resumeParts.leadership}>
-        {leadership.map((entry) => (
-          <div className={styles.entry} key={entry.name}>
-            <EntryHead name={entry.name} />
-            <p className={styles.text}>{entry.text}</p>
-          </div>
-        ))}
         <div className={`${styles.links} ${styles.closing}`}>
           <InLink href={engineeringPath}>View engineering projects</InLink>
           <InLink href="/contact/">Contact Nathan</InLink>

@@ -52,7 +52,7 @@ const SEO = ({
   description = ``,
   pathname = `/`,
   image = ``,
-  imageAlt = `Nathan Rihet — Full Stack Engineer and photographer in Osaka`,
+  imageAlt = `Nathan Rihet, Full Stack Engineer in Osaka`,
   imageWidth,
   imageHeight,
   title = ``,
@@ -71,7 +71,7 @@ const SEO = ({
   const defaultImageHeight = site.siteImageHeight as number
   const language = site.siteLanguage as string
 
-  const pageTitle = title ? `${title} — ${siteTitle}` : defaultTitle
+  const pageTitle = title ? `${title} · ${siteTitle}` : defaultTitle
   const pageDescription = description || defaultDescription
   const normalizedPathname = normalizePathname(pathname)
   const canonicalUrl = resolveUrl(siteUrl, normalizedPathname)
@@ -89,7 +89,7 @@ const SEO = ({
     name: "Nathan Rihet",
     jobTitle: "Full Stack Engineer",
     description:
-      "Full Stack Engineer and photographer based in Osaka, working with TypeScript, Next.js, Python, FastAPI and applied AI.",
+      "Nathan Rihet is a Full Stack Engineer at Rokken in Osaka, where he builds products in Next.js and FastAPI on PostgreSQL and AWS. On his own time he goes further down the stack, into real-time rendering and VR.",
     image: {
       "@type": "ImageObject",
       url: `${siteUrl}/pdp.jpg`,
@@ -101,15 +101,43 @@ const SEO = ({
       "@type": "Place",
       name: "Osaka, Japan",
     },
+    // The current role in src/data/experience.ts (the "rokken" role), written out here: importing that file
+    // would pull the project data into every page's bundle. Update both together.
+    worksFor: {
+      "@type": "Organization",
+      name: "Rokken",
+      url: "https://rokken.tech/",
+    },
+    // The schools of `education` in src/data/experience.ts. Both addresses are the universities'
+    // own sites (univ-cotedazur.fr is also the one the teaching entry links).
+    alumniOf: [
+      {
+        "@type": "CollegeOrUniversity",
+        name: "Université Côte d'Azur",
+        url: "https://univ-cotedazur.fr/",
+      },
+      {
+        "@type": "CollegeOrUniversity",
+        name: "Université Laval",
+        url: "https://www.ulaval.ca/",
+      },
+    ],
+    // Topics, in the spelling people search for. Photography stays on the photo pages, not here.
     knowsAbout: [
       "Full-stack web development",
       "TypeScript",
       "Next.js",
       "Python",
       "FastAPI",
+      "C++",
       "Software architecture",
+      "Computer vision",
+      "Real-time rendering",
+      "Computer graphics",
+      "Virtual reality",
+      "OpenXR",
+      "OpenVR",
       "Applied artificial intelligence",
-      "Photography",
     ],
     sameAs: [
       "https://github.com/NathanKneT",
@@ -183,7 +211,9 @@ const SEO = ({
     <>
       <html lang={language} />
       <title>{pageTitle}</title>
-      <link rel="canonical" href={canonicalUrl} />
+      {/* A page kept out of the index (404, thank-you) names no canonical: noindex plus a
+          canonical is a mixed signal to search engines. */}
+      {!noIndex && <link rel="canonical" href={canonicalUrl} />}
       <meta
         name="robots"
         content={

@@ -1,0 +1,259 @@
+/* The notes (/notes/ and /notes/<slug>/): no board of their own. They follow the About page, the
+   page header of src/components/page and a reading column of 680 px at 16 / 27 px, with the type
+   tokens of global.css. Selectors under .body carry an element as well as the class: the theme
+   styles the MDX elements (theme-ui) with single classes injected after this sheet. */
+
+/* ---- The list ---- */
+
+.feed {
+  margin: 16px 0 0;
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+}
+
+.feed a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  transition: color 150ms var(--ease);
+}
+
+.feed a:hover {
+  color: var(--accent-hover);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 680px);
+  gap: 8px 48px;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.date {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.itemTitle {
+  margin: 0;
+  font-size: var(--fs-h3);
+  font-weight: var(--weight-heading);
+  line-height: var(--lh-h3);
+  letter-spacing: var(--ls-h3);
+  text-wrap: balance;
+}
+
+.itemTitle a {
+  color: var(--text);
+  text-decoration: none;
+  transition: color 150ms var(--ease);
+}
+
+.itemTitle a:hover {
+  color: var(--accent-hover);
+}
+
+.itemText {
+  margin: 8px 0 0;
+  color: var(--text-2);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  text-wrap: pretty;
+}
+
+/* ---- A note ---- */
+
+.meta {
+  margin: 20px 0 0;
+  color: var(--muted);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+}
+
+.body {
+  max-width: 680px;
+  padding-top: 56px;
+  border-top: 1px solid var(--line);
+  color: var(--text-2);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+.body > :first-child {
+  margin-top: 0;
+}
+
+.body p,
+.body ul,
+.body ol {
+  margin: 16px 0 0;
+  color: var(--text-2);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  text-wrap: pretty;
+}
+
+.body ul,
+.body ol {
+  padding-left: 1.25em;
+}
+
+.body li + li {
+  margin-top: 6px;
+}
+
+.body h2 {
+  margin: 56px 0 0;
+  color: var(--text);
+  font-size: var(--fs-h3-block);
+  font-weight: var(--weight-heading);
+  line-height: var(--lh-h3-block);
+  letter-spacing: var(--ls-heading);
+  text-wrap: balance;
+}
+
+.body h3 {
+  margin: 40px 0 0;
+  color: var(--text);
+  font-size: var(--fs-h3);
+  font-weight: var(--weight-heading);
+  line-height: var(--lh-h3);
+  letter-spacing: var(--ls-h3);
+}
+
+.body strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Links in running text, as on the About page: a grey underline, lighter amber on hover. */
+.body p a,
+.body li a,
+.body td a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  overflow-wrap: anywhere;
+  transition: color 150ms var(--ease), text-decoration-color 150ms var(--ease);
+}
+
+.body p a:hover,
+.body li a:hover,
+.body td a:hover {
+  color: var(--accent-hover);
+  text-decoration-color: var(--accent-hover);
+}
+
+/* Code and logs. No monospace face is defined globally (figure.module.css has the same stack). */
+.body code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.875em;
+}
+
+.body p code,
+.body li code,
+.body td code {
+  padding: 1px 5px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.body pre {
+  margin: 24px 0 0;
+  padding: 16px 20px;
+  overflow-x: auto;
+  color: var(--text-2);
+  background: var(--matte);
+  border: 1px solid var(--line);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  tab-size: 4;
+}
+
+.body pre code {
+  font-size: inherit;
+}
+
+/* Tables (remark-gfm, enabled by the theme): measurements, so the figures line up. */
+.body table {
+  display: block;
+  margin: 24px 0 0;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.body th,
+.body td {
+  padding: 8px 16px 8px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.body th {
+  color: var(--text);
+  font-weight: 600;
+  border-bottom-color: var(--line-strong);
+}
+
+.body blockquote {
+  margin: 24px 0 0;
+  padding-left: 20px;
+  border-left: 2px solid var(--line-strong);
+  color: var(--muted);
+}
+
+.body img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-top: 24px;
+}
+
+.foot {
+  max-width: 680px;
+  margin-top: 64px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+/* ---- Under the sidebar and on a phone ---- */
+
+@media (max-width: 719px) {
+  .item {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 24px 0;
+  }
+
+  .body {
+    padding-top: 40px;
+  }
+
+  .body h2 {
+    margin-top: 44px;
+  }
+
+  .body pre {
+    padding: 14px 16px;
+  }
+}

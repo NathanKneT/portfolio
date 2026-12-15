@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react"
 import Layout from "@lekoarts/gatsby-theme-jodie/src/components/layout"
 import SEO from "../@lekoarts/gatsby-theme-jodie/components/seo"
 import PageHeader from "../components/page/page-header"
+import CopyEmail from "../components/contact/copy-email"
 import * as page from "../components/page/page.module.css"
 import * as styles from "../components/contact/contact.module.css"
 
@@ -10,8 +11,6 @@ type SubmitStatus = "idle" | "submitting" | "success" | "error"
 type FieldName = "name" | "email" | "inquiry-type" | "message"
 
 const FIELDS: FieldName[] = ["name", "email", "inquiry-type", "message"]
-
-const EMAIL = "nathan.rihet06@gmail.com"
 
 // What a field needs, in a sentence that says how to fix it. Nothing for a field that is fine.
 const problem = (field: FieldName, value: string): string | undefined => {
@@ -110,17 +109,12 @@ const ContactPage = () => {
   return (
     <Layout>
       <div className={`portfolio-page ${page.page} ${styles.layout}`}>
-        <PageHeader eyebrow="Contact" title="Start a conversation" className={styles.header}>
+        <PageHeader title="Start a conversation" className={styles.header}>
           <p className={page.lede}>
-            Send a note about a technical collaboration, a photography project, a professional
-            opportunity or anything else you would like to discuss.
+            Write to me about a technical collaboration, or about anything else.
           </p>
-          <p className={`${styles.channels} ${styles.channelsFirst}`}>
-            Prefer email?{" "}
-            <a className={styles.channelLink} href={`mailto:${EMAIL}`}>
-              {EMAIL}
-            </a>
-          </p>
+          <p className={`${styles.channels} ${styles.channelsFirst}`}>Prefer email?</p>
+          <CopyEmail className={styles.email} />
           <p className={styles.channels}>
             Also on{" "}
             <a className={styles.channelLink} href="https://www.linkedin.com/in/nathan-rihet/">
@@ -211,7 +205,7 @@ export const Head = () => (
   <SEO
     pathname="/contact/"
     title="Contact"
-    description="Contact Nathan Rihet in Osaka about software engineering, photography, technical collaboration or professional opportunities."
+    description="Contact Nathan Rihet, a Full Stack Engineer in Osaka, about software engineering or a technical collaboration."
     schemaType="ContactPage"
     breadcrumbs={[
       { name: "Home", pathname: "/" },

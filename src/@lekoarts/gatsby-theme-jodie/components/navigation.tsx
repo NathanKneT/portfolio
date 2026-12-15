@@ -1,8 +1,10 @@
 /** @jsx jsx */
 import { jsx } from "theme-ui"
-import { Link } from "gatsby"
+import { Link, graphql, useStaticQuery } from "gatsby"
 import { replaceSlashes } from "../utils/replace-slashes"
 import useJodieConfig from "../hooks/use-jodie-config"
+import usePhotoSeriesPaths from "../hooks/use-photo-series-paths"
+import { currentSection } from "../utils/current-section"
 
 // The sidebar's four icons, drawn inline: the whole Font Awesome stylesheet (74 KB, inlined in every
 // page's HTML by Gatsby) and its brands font (118 KB) were loaded for two of them. Same glyphs, at
@@ -42,8 +44,26 @@ type NavigationProps = {
   onNavigate?: () => void
 }
 
+// "Notes" after "Engineering", only when the /notes/ page exists: gatsby-node.js creates it once
+// enough notes are published (the notes gate), so the menu never links to a missing section.
+const NOTES_ITEM: NavItem = { name: `Notes`, slug: `/notes` }
+
+const useNavigation = (navigation: NavItem[]) => {
+  const { notesPage } = useStaticQuery<{ notesPage: { id: string } | null }>(graphql`
+    query NotesGate {
+      notesPage: sitePage(path: { eq: "/notes/" }) {
+        id
+      }
+    }
+  `)
+  if (!notesPage) return navigation
+  const after = navigation.findIndex((item) => item.slug === `/engineering`) + 1
+  return [...navigation.slice(0, after), NOTES_ITEM, ...navigation.slice(after)]
+}
+
 const Navigation = ({ bg, id, isOpen = false, onNavigate }: NavigationProps) => {
-  const { navigation, basePath } = useJodieConfig()
+  const { navigation: configured, basePath } = useJodieConfig()
+  const navigation = useNavigation(configured)
 
   const formatLink = (slug: string) => {
     if (slug.startsWith('http://') || slug.startsWith('https://')) {
@@ -51,6 +71,15 @@ const Navigation = ({ bg, id, isOpen = false, onNavigate }: NavigationProps) => 
     }
     return replaceSlashes(`/${basePath}/${slug}`)
   }
+
+  // The section of the page, marked on its link even on a page inside it (utils/current-section.ts):
+  // the amber rule in global.css follows aria-current, "page" or "true".
+  const photoSeries = usePhotoSeriesPaths()
+  const markSection =
+    (link: string) =>
+    ({ location }: { location: { pathname: string } }) => ({
+      "aria-current": currentSection(location.pathname, link, photoSeries),
+    })
 
 const getIcon = (name: string, slug: string) => {
   const iconStyle = {
@@ -143,6 +172,7 @@ const getIcon = (name: string, slug: string) => {
                 <Link
                   sx={(t) => ({ ...t.styles?.a })}
                   to={formatLink(navItem.slug)}
+                  getProps={markSection(formatLink(navItem.slug))}
                   aria-label={showOnlyIcon ? navItem.name : undefined}
                   className={showOnlyIcon ? "social-link" : undefined}
                   onClick={onNavigate}
