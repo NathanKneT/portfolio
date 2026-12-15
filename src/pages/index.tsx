@@ -48,7 +48,7 @@ export const Head = () => (
     pathname="/"
     title="Full Stack Engineer in Osaka"
     description="Nathan Rihet is a Full Stack Engineer at Rokken in Osaka. He builds web applications in TypeScript, Next.js, Python, FastAPI and PostgreSQL. On his own time he writes rendering and VR code and profiles it on real hardware."
-    imageAlt="Nathan Rihet — Full Stack Engineer in Osaka"
+    imageAlt="Nathan Rihet, Full Stack Engineer in Osaka"
     schemaType="ProfilePage"
   />
 )

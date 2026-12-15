@@ -217,7 +217,7 @@ export const teaching = {
   institution: "Université Côte d’Azur",
   website: "https://univ-cotedazur.fr/",
   mark: "/logos/univ-cotedazur.svg" as OrgMarkSource,
-  title: "Academic Instructor — Conversational Agents",
+  title: "Academic Instructor · Conversational Agents",
   start: "2024-12",
   end: "2025-01",
   period: "Dec 2024 – Jan 2025",
@@ -288,7 +288,7 @@ export const education = [
     years: "2022–2024",
   },
   {
-    degree: "Computer Science Exchange — AI Specialization",
+    degree: "Computer Science Exchange · AI Specialization",
     school: "Université Laval",
     place: "Canada",
     years: "2023–2024",

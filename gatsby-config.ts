@@ -7,7 +7,7 @@ const shouldAnalyseBundle = process.env.ANALYSE_BUNDLE
 const config: GatsbyConfig = {
   siteMetadata: {
     siteTitle: `Nathan Rihet`,
-    siteTitleAlt: `Nathan Rihet — Full Stack Engineer in Osaka`,
+    siteTitleAlt: `Nathan Rihet, Full Stack Engineer in Osaka`,
     siteHeadline: `Full Stack Engineer at Rokken in Osaka`,
     siteUrl: `https://nathanglhf.com`,
     siteDescription: `Nathan Rihet is a Full Stack Engineer at Rokken in Osaka. He builds web applications in TypeScript, Next.js, Python and FastAPI, and on his own time works on real-time rendering and VR.`,

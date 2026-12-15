@@ -71,7 +71,7 @@ const SEO = ({
   const defaultImageHeight = site.siteImageHeight as number
   const language = site.siteLanguage as string
 
-  const pageTitle = title ? `${title} — ${siteTitle}` : defaultTitle
+  const pageTitle = title ? `${title} · ${siteTitle}` : defaultTitle
   const pageDescription = description || defaultDescription
   const normalizedPathname = normalizePathname(pathname)
   const canonicalUrl = resolveUrl(siteUrl, normalizedPathname)
