@@ -243,7 +243,9 @@ const highlightTexts = (id: RoleId, topics: string[]) =>
 export const careerHighlights: Record<CareerEntryId, { proof: string; panel: string[] }> = {
   rokken: {
     proof: "Current role · computer-vision product, GPU scheduler",
-    panel: ["I work on the web application and the backend services around Rokken’s video-analysis pipelines."],
+    panel: [
+      "At Rokken I write the spec with each client and make the product decisions. I build it myself in Next.js and FastAPI on PostgreSQL and set up the AWS infrastructure, and it has to hold up when several clients run GPU work at once.",
+    ],
   },
   "uca-teaching": {
     proof: "7 workshops · 20+ students",
