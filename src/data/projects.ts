@@ -718,7 +718,7 @@ export const projects: Project[] = [
         {
           figure: "solver",
           title: "The solver runs in a Web Worker and returns the shortest route.",
-          body: "The page posts a level to the worker and keeps animating. The answer is the shortest route, and it sets the par on screen. The first wall’s par is 4, computed this way. A search may visit up to 6 million states, and the dearest shipped wall uses 73% of that.",
+          body: "The page posts a level to the worker and keeps animating. The answer is the shortest route, and it sets the par on screen. The first wall’s par is 4, computed this way.",
         },
       ],
       result: {
@@ -748,11 +748,6 @@ export const projects: Project[] = [
       {
         value: "13",
         label: "story walls across four worlds, plus a level editor",
-      },
-      {
-        // Counted in the private clone (fa48baf): test files, not test cases, and not run.
-        value: "290",
-        label: "test files: 226 for the app, 38 for the level tools, 19 for the rules, 7 for the playtest tools",
       },
     ],
     result:

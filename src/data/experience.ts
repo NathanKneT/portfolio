@@ -77,6 +77,10 @@ export const roles: Role[] = [
         text: "Wrote the spec with each client and made the product decisions. Built the application myself in Next.js and FastAPI on PostgreSQL and set up the AWS infrastructure.",
       },
       {
+        topic: "Review platform",
+        text: "Built the full-stack application around existing video-analysis pipelines: resumable uploads, secure playback, versioned human review and access-controlled sharing.",
+      },
+      {
         topic: "GPU scheduler",
         text: "Designed and implemented a PostgreSQL-backed GPU scheduler with fair capacity sharing between tenants, bounded admission, idempotent requests and worker draining.",
       },

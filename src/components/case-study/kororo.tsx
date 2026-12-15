@@ -205,7 +205,7 @@ export const SolverFigure = ({ title }: { title: string }) => (
         </li>
         <li className={`${styles.thread} ${styles.threadWorker}`} data-step="rise" style={stepStyle(420, 300)}>
           <strong>Web Worker</strong>
-          <code>{"solve(level, { maxNodes: 6_000_000 })"}</code>
+          <code>{"solve(level, options)"}</code>
           <span>A bucket-queue search that counts moves the way the player’s counter does.</span>
         </li>
         <li className={styles.message} data-step="fade" style={stepStyle(680, 200)}>
