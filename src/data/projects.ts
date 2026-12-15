@@ -654,9 +654,9 @@ export const latestSideProjectSlug: ProjectSlug = "cloudpunk-vrevival"
 
 // Home page cards, in this order. An explicit list: nothing gets featured by accident.
 export const featuredProjectSlugs: ProjectSlug[] = [
-  "conversational-agents-course",
-  "cloudpunk-vrevival",
   "duskonvita",
+  "cloudpunk-vrevival",
+  "vrtrakill",
 ]
 
 // One label per status, used on every page.
@@ -687,14 +687,14 @@ export const projectPath = (project: Project) =>
 
 export const hasCaseStudy = (project: Project) => Boolean(project.caseStudy)
 
-// "Next case study" goes round this loop: the side projects, newest first, then the work.
+// "Next case study" goes round this loop: the strongest work first, Kororo and the archives last.
 export const caseStudyOrder: ProjectSlug[] = [
+  "duskonvita",
   "cloudpunk-vrevival",
   "vrtrakill",
-  "duskonvita",
-  "kororo",
   "rtht-3d",
   "conversational-agents-course",
+  "kororo",
   "docs-retriever",
   "narrative-forge",
 ]
