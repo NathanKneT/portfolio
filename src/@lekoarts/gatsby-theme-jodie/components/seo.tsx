@@ -89,7 +89,7 @@ const SEO = ({
     name: "Nathan Rihet",
     jobTitle: "Full Stack Engineer",
     description:
-      "Full Stack Engineer at Rokken in Osaka. He builds web products in TypeScript, Next.js, Python and FastAPI, and spends his own time on real-time rendering and VR.",
+      "Nathan Rihet is a Full Stack Engineer at Rokken in Osaka, where he builds products in Next.js and FastAPI on PostgreSQL and AWS. On his own time he goes further down the stack, into real-time rendering and VR.",
     image: {
       "@type": "ImageObject",
       url: `${siteUrl}/pdp.jpg`,
