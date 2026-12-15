@@ -18,6 +18,7 @@
     "images": "node scripts/build-images.mjs",
     "resume-pdf": "node scripts/build-resume-pdf.mjs",
     "resume-text": "node scripts/resume-pdf-text.mjs",
+    "stats": "node scripts/fetch-stats.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

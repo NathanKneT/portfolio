@@ -12,7 +12,7 @@
 
 import { createRequire } from "node:module"
 import { createHash } from "node:crypto"
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs"
+import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import path from "node:path"
 import { fileURLToPath, pathToFileURL } from "node:url"
@@ -98,16 +98,18 @@ const shortUrl = (href) => href.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$
 
 // ---- The data ----
 
-// Compiles the three data files to CommonJS in a temporary folder and loads them.
+// Compiles the three data files to CommonJS in a temporary folder and loads them, with the stats
+// module projects.ts reads (on the committed snapshot: npm run stats first for fresh numbers).
 const loadData = () => {
   const ts = createRequire(import.meta.url)("typescript")
   const dir = mkdtempSync(path.join(tmpdir(), "resume-pdf-"))
   try {
     writeFileSync(path.join(dir, "package.json"), '{ "type": "commonjs" }\n')
-    for (const name of ["projects", "experience", "resume"]) {
+    copyFileSync(path.join(root, "src/data/stats-snapshot.json"), path.join(dir, "stats-snapshot.json"))
+    for (const name of ["stats", "projects", "experience", "resume"]) {
       const source = readFileSync(path.join(root, "src/data", `${name}.ts`), "utf8")
       const { outputText } = ts.transpileModule(source, {
-        compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
+        compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020, esModuleInterop: true },
       })
       writeFileSync(path.join(dir, `${name}.js`), outputText)
     }

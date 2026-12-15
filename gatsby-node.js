@@ -9,6 +9,34 @@ const isPhoto = (node) =>
   node.sourceInstanceName === PHOTOS_SOURCE &&
   /^(jpe?g|png|webp|tiff?)$/i.test(node.extension)
 
+// Stars, releases and downloads (scripts/fetch-stats.mjs), fetched once per build or `gatsby develop`
+// and handed to src/data/stats.ts as __STATS__. A value whose call fails keeps the committed
+// snapshot's, with a warning: the build never stops on it.
+let stats = null
+
+exports.onPreBootstrap = async ({ reporter }) => {
+  try {
+    const { describeFailures, fetchStats, readSnapshot } = await import("./scripts/fetch-stats.mjs")
+    const snapshot = await readSnapshot()
+    const result = await fetchStats(snapshot)
+    stats = result.stats
+    if (result.failures.length > 0) {
+      reporter.warn(
+        `Stats: ${result.failures.length} value(s) taken from src/data/stats-snapshot.json (${snapshot.fetchedAt}):\n  ${describeFailures(result.failures).join("\n  ")}`
+      )
+    } else {
+      reporter.info(`Stats: fetched at ${stats.fetchedAt}`)
+    }
+  } catch (error) {
+    reporter.warn(`Stats: the snapshot alone is used, the fetch failed: ${error.message}`)
+  }
+}
+
+exports.onCreateWebpackConfig = ({ actions, plugins }) => {
+  if (!stats) return
+  actions.setWebpackConfig({ plugins: [plugins.define({ __STATS__: JSON.stringify(stats) })] })
+}
+
 exports.onCreateNode = ({ node, actions }) => {
   if (!isPhoto(node)) return
   actions.createNodeField({ node, name: "alt", value: photoAlts[node.relativePath] || "" })
