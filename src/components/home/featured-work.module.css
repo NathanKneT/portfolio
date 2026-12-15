@@ -1,59 +1,50 @@
-/* Featured work: three cards (design-phase.md §5.4, §6 ProjectCard; board M10). */
+/* Selected engineering work: one lead case, then two rows (mockup block 5). Sizes are the home
+   page's scale: H3 22, lede 20, body 16, caption 13. */
 
-.grid {
-  container: cards / inline-size;
+/* ---- The lead case: picture left, text right; stacked on a phone ---- */
+
+.lead {
+  position: relative;
   display: grid;
   margin-top: 44px;
-  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
-  gap: 24px;
+  padding-bottom: 36px;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 32px;
+  border-bottom: 1px solid var(--line);
 }
 
-/* The title's link stretches over the whole card (::after); the media comes last in the
-   markup and first on screen. */
-.card {
-  position: relative;
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-}
-
-.media {
+/* The text comes first in the markup, the picture first on screen. */
+.leadMedia {
   position: relative;
   overflow: hidden;
   order: -1;
-  aspect-ratio: 16 / 10;
-  background: var(--matte);
   border: 1px solid var(--line);
+  background: var(--matte);
 }
 
-.media :global(.loop),
-.media :global(.picture) {
-  height: 100%;
-}
-
-.media :global(.loop) {
-  display: block;
-}
-
-.media img,
-.media video {
+.leadMedia img {
   display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: var(--position, 50% 50%);
+  height: auto;
 }
 
-/* Same readable meta as the Engineering page: sentence case, 14 px, --text-2, normal spacing. */
-.label {
-  margin: 18px 0 0;
+.leadText {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.meta {
+  margin: 0;
   color: var(--text-2);
-  font-size: 0.875rem;
-  line-height: 1.4;
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
 }
 
-.title {
-  margin: 8px 0 0;
+.leadTitle {
+  margin: 6px 0 0;
   color: var(--text);
   font-size: var(--fs-h3);
   font-weight: var(--weight-heading);
@@ -61,6 +52,122 @@
   letter-spacing: var(--ls-h3);
 }
 
+.summary {
+  margin: 10px 0 0;
+  color: var(--text-2);
+  font-size: var(--fs-body);
+  line-height: 1.625rem;
+}
+
+.leadFigure {
+  display: flex;
+  margin: 18px 0 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* The second link to the case study sits over the title's (::after), so it is the one clicked there. */
+.more {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  min-height: 44px;
+  margin-top: 10px;
+  align-items: center;
+  font-size: var(--fs-body);
+  font-weight: 600;
+}
+
+/* ---- The rows: loop, title and line, figure ---- */
+
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  position: relative;
+  display: grid;
+  padding: 20px 0;
+  grid-template-columns: 240px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.rowMedia {
+  position: relative;
+  overflow: hidden;
+  order: -1;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--line);
+  background: var(--matte);
+}
+
+.rowMedia :global(.loop) {
+  height: 100%;
+}
+
+.rowMedia img,
+.rowMedia video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rowText {
+  min-width: 0;
+}
+
+.rowTitle {
+  margin: 0;
+  color: var(--text);
+  font-size: var(--fs-lede);
+  font-weight: var(--weight-heading);
+  line-height: var(--lh-h3);
+  letter-spacing: var(--ls-h3);
+}
+
+.line {
+  margin: 4px 0 0;
+  color: var(--text-2);
+  font-size: var(--fs-body);
+  line-height: 1.5rem;
+}
+
+.rowFigure {
+  display: flex;
+  margin: 0;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  text-align: right;
+}
+
+.rowFigure .figureValue {
+  font-size: var(--fs-lede);
+}
+
+/* ---- Shared ---- */
+
+.figureValue {
+  color: var(--text);
+  font-size: var(--fs-h3);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--weight-heading);
+  line-height: 1.75rem;
+  letter-spacing: var(--ls-h3);
+}
+
+.figureLabel {
+  color: var(--muted);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
+/* The title's link stretches over its whole case. */
 .link {
   color: inherit;
   text-decoration: none;
@@ -77,7 +184,7 @@
   content: "";
 }
 
-/* The ring goes round what a click opens: the whole card. */
+/* The ring goes round what a click opens: the whole case. */
 .link:focus-visible {
   outline: none;
 }
@@ -87,112 +194,46 @@
   outline-offset: 3px;
 }
 
-.summary {
-  margin: 8px 0 0;
-  color: var(--text-2);
-  font-size: 0.9375rem;
-  line-height: 1.5rem;
-}
-
-.figure {
-  display: flex;
-  margin: 16px 0 0;
-  padding-top: 14px;
-  flex-direction: column;
-  gap: 2px;
-  border-top: 1px solid var(--line);
-}
-
-.figureValue {
-  color: var(--text);
-  font-size: 1.375rem;
-  font-variant-numeric: tabular-nums;
-  font-weight: var(--weight-heading);
-  line-height: 1.75rem;
-  letter-spacing: var(--ls-h3);
-}
-
-.figureLabel {
-  color: var(--muted);
-  font-size: var(--fs-caption);
-  line-height: 1.1875rem;
-}
-
-.stack {
-  margin: 14px 0 0;
-  color: var(--muted);
-  font-size: var(--fs-caption);
-  line-height: 1.25rem;
-}
-
-.action {
-  display: inline-flex;
-  min-height: 44px;
-  margin-top: auto;
-  padding-top: 6px;
-  align-items: center;
-  gap: 6px;
-  align-self: flex-start;
-  color: var(--text);
-  font-size: 0.9375rem;
-  font-weight: 600;
-  line-height: 1.25rem;
-  transition: color 150ms var(--ease);
-}
-
-.card:hover .action,
-.card:has(.link:focus-visible) .action {
+.lead:hover .leadTitle,
+.row:hover .rowTitle {
   color: var(--accent-hover);
 }
 
 /* Hover: the picture grows 3 % inside its frame, slowly. Not with reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
-  .media img,
-  .media video {
+  .leadMedia img,
+  .rowMedia img,
+  .rowMedia video {
     transition: transform 500ms var(--ease);
   }
 
-  .card:hover .media img,
-  .card:hover .media video {
+  .lead:hover .leadMedia img,
+  .row:hover .rowMedia img,
+  .row:hover .rowMedia video {
     transform: scale(1.03);
   }
 }
 
-/* Two columns (624 to 947 px of grid): the third card would sit alone on its row. It takes the whole
-   row instead, its picture in the first column at the same size as the two above, its text in the
-   second. The rows are as tall as the text; the last one takes what the picture adds. */
-@container cards (min-width: 624px) and (max-width: 947.98px) {
-  .card:nth-child(3):last-child {
-    display: grid;
-    grid-column: 1 / -1;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: repeat(6, auto) 1fr;
-    column-gap: 24px;
-  }
-
-  .card:nth-child(3):last-child > * {
-    grid-column: 2;
-  }
-
-  .card:nth-child(3):last-child > .media {
-    grid-column: 1;
-    grid-row: 1 / -1;
-    align-self: start;
-  }
-
-  .card:nth-child(3):last-child > .label {
-    margin-top: 0;
-  }
-}
+/* ---- Phone: everything stacked, each loop as wide as the column ---- */
 
 @media (max-width: 719px) {
-  .grid {
+  .lead {
     margin-top: 28px;
-    gap: 40px;
+    padding-bottom: 28px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
   }
 
-  .title {
-    font-size: 1.25rem;
-    line-height: 1.5625rem;
+  .row {
+    padding: 24px 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .rowFigure {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 8px;
+    text-align: left;
   }
 }

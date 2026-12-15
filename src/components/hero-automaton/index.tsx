@@ -6,11 +6,14 @@ import { nextTask, whenIdle } from "./when-idle"
 // worker are imported after the first paint, so the hero text never waits
 // for them.
 //
-// The poster (the state the intro ends on) is what reduced motion, no
-// JavaScript and no WebGL show. With motion allowed it stays hidden: the
-// intro prints the volume on an empty stage, and printing over a finished
-// picture of it would read as an un-print. If the scene cannot start, the
-// poster comes back (.is-fallback). CSS: "Hero automaton" in global.css.
+// The poster (the automaton's fixed start state, rendered at the rest pose)
+// is on screen from the first paint, so the hero is never blank while
+// three.js loads. The scene starts on that same state at the same pose, with
+// no intro: an intro prints the volume on an empty stage, which over the
+// poster would read as an un-print. The first rendered frame fades in over
+// the poster (.is-live), then the poster is dropped. Reduced motion, no
+// JavaScript and no WebGL keep the poster; if the scene cannot start, it
+// stays (.is-fallback). CSS: "Hero automaton" in global.css.
 //
 // URL flags, for testing: ?tune shows the tuning panel, ?still forces the
 // reduced-motion still.
@@ -42,6 +45,9 @@ const HeroAutomaton = () => {
           const scene = createHeroScene(stageEl, {
             section,
             still: reduced.matches || query.has("still"),
+            // The poster is already the volume: it fades into the live scene (?tune can turn the
+            // intro back on and restart).
+            settings: { intro: false },
             onReady: () => rootEl.classList.add("is-live"),
             onLost: () => {
               rootEl.classList.remove("is-live")
@@ -90,11 +96,6 @@ const HeroAutomaton = () => {
       <div ref={stage} className="hero-automaton-stage">
         <HeroPoster />
       </div>
-      <noscript
-        dangerouslySetInnerHTML={{
-          __html: "<style>.hero-automaton-poster{visibility:visible!important}</style>",
-        }}
-      />
     </div>
   )
 }

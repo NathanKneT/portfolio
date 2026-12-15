@@ -288,6 +288,15 @@
   transition: color 150ms var(--ease);
 }
 
+/* A touch target on a phone: the title's link is 44 px tall at least. */
+@media (max-width: 719px) {
+  .rowTitle a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+  }
+}
+
 .rowTitle a:hover {
   color: var(--accent-hover);
 }
@@ -540,8 +549,16 @@
   max-width: 680px;
 }
 
+/* What the title is, in plain words: no capitals over it. */
+.filterLabel {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
 .filterTitle {
-  margin: 10px 0 0;
+  margin: 6px 0 0;
   color: var(--text);
   font-size: var(--fs-h2);
   font-weight: var(--weight-heading);

@@ -1,11 +1,11 @@
 /* Career timeline and the list of roles under it (design-phase.md §5.2, §11; boards M05 to M08). */
 
+/* Past roles are dark bars with a strong outline and light labels; only the current role (Rokken)
+   is filled with the accent, so it is the one the eye lands on. */
 .reveal {
-  --bar: var(--text-2);
-  --bar-hover: var(--text);
-  /* Second lines on a light bar: 8.3:1 on --text-2 (10.8:1 on hover). Not a site token: only
-     these bars use it. */
-  --bar-ink-2: #3a3228;
+  --bar: var(--surface-raised);
+  --bar-edge: var(--line-strong);
+  --bar-edge-hover: var(--muted);
 }
 
 /* At load, on screen (use-reveal.ts, atLoadScript): until the page's script plays the reveal, every
@@ -56,7 +56,7 @@
   top: 0;
   margin-left: 10px;
   color: var(--text);
-  font-size: 0.9375rem;
+  font-size: var(--fs-body);
   font-variant-numeric: tabular-nums;
   font-weight: 650;
   line-height: 1.375rem;
@@ -139,19 +139,22 @@
   position: absolute;
   inset: 0;
   background: var(--bar);
-  transition: background-color 150ms var(--ease);
+  box-shadow: inset 0 0 0 1px var(--bar-edge);
+  transition: background-color 150ms var(--ease), box-shadow 150ms var(--ease);
 }
 
 .barNow .barFill {
   background: var(--accent);
+  box-shadow: none;
 }
 
 .bar:hover .barFill {
-  background: var(--bar-hover);
+  box-shadow: inset 0 0 0 1px var(--bar-edge-hover);
 }
 
 .barNow:hover .barFill {
   background: var(--accent-hover);
+  box-shadow: none;
 }
 
 /* The open role: a rule under its bar. */
@@ -188,20 +191,19 @@
 }
 
 .barName {
-  color: var(--on-accent);
-  font-size: 1.1875rem;
+  color: var(--text);
+  font-size: var(--fs-body);
   font-weight: 650;
-  line-height: 1.5rem;
+  line-height: 1.375rem;
   letter-spacing: -0.01em;
 }
 
-.barAlongside .barName {
-  font-size: 1rem;
-  line-height: 1.3125rem;
+.barNow .barName {
+  color: var(--on-accent);
 }
 
 .barLine {
-  color: var(--bar-ink-2);
+  color: var(--text-2);
   font-size: var(--fs-caption);
   font-variant-numeric: tabular-nums;
   font-weight: 500;
@@ -222,7 +224,7 @@
   margin-left: 12px;
   align-items: center;
   color: var(--text);
-  font-size: 0.9375rem;
+  font-size: var(--fs-body);
   font-weight: 600;
   line-height: 1.25rem;
   white-space: nowrap;
@@ -281,15 +283,6 @@
     padding: 0 12px;
   }
 
-  .barName {
-    font-size: 1.0625rem;
-    line-height: 1.375rem;
-  }
-
-  .barAlongside .barName {
-    font-size: 0.9375rem;
-  }
-
   .barOutside {
     flex-direction: column;
     align-items: flex-start;
@@ -317,12 +310,7 @@
   }
 
   .barName {
-    font-size: 1rem;
     line-height: 1.25rem;
-  }
-
-  .barAlongside .barName {
-    font-size: 0.9375rem;
   }
 
   .barNameMore {
@@ -432,7 +420,7 @@
   position: absolute;
   left: 0;
   color: var(--text);
-  font-size: var(--fs-small);
+  font-size: var(--fs-caption);
   font-variant-numeric: tabular-nums;
   font-weight: 650;
   line-height: 1.25rem;
@@ -441,10 +429,12 @@
 .vbar {
   position: absolute;
   background: var(--bar);
+  box-shadow: inset 0 0 0 1px var(--bar-edge);
 }
 
 .vbar.barNow {
   background: var(--accent);
+  box-shadow: none;
 }
 
 .vbarMain {
@@ -527,7 +517,7 @@
 .vlabelName {
   display: block;
   color: var(--text);
-  font-size: 1.0625rem;
+  font-size: var(--fs-body);
   font-weight: 650;
   line-height: 1.375rem;
   transition: color 150ms var(--ease);
@@ -623,7 +613,7 @@
 
 .period {
   color: var(--text-2);
-  font-size: 0.9375rem;
+  font-size: var(--fs-body);
   font-variant-numeric: tabular-nums;
   font-weight: 500;
   line-height: 1.375rem;
@@ -651,7 +641,7 @@
 
 .name {
   color: var(--text);
-  font-size: 1.25rem;
+  font-size: var(--fs-lede);
   font-weight: 650;
   line-height: 1.625rem;
   letter-spacing: -0.01em;
@@ -666,7 +656,7 @@
    dates beside them (owner, 2026-11-26). */
 .meta {
   color: var(--text-2);
-  font-size: var(--fs-small);
+  font-size: var(--fs-caption);
   line-height: 1.25rem;
 }
 
@@ -681,7 +671,7 @@
   align-items: center;
   gap: 8px;
   color: var(--text-2);
-  font-size: 0.9375rem;
+  font-size: var(--fs-body);
   line-height: 1.375rem;
 }
 
@@ -742,12 +732,10 @@
 
 .stackLabel {
   margin: 0;
-  color: var(--faint);
-  font-size: var(--fs-micro);
-  font-weight: var(--weight-label);
-  line-height: var(--lh-micro);
-  letter-spacing: var(--ls-label);
-  text-transform: uppercase;
+  color: var(--muted);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  line-height: var(--lh-caption);
 }
 
 .stackList {
@@ -764,7 +752,7 @@
   align-items: center;
   gap: 8px;
   color: var(--text-2);
-  font-size: var(--fs-small);
+  font-size: var(--fs-caption);
   line-height: 1.375rem;
 }
 
@@ -786,7 +774,7 @@
   display: inline-flex;
   min-height: 44px;
   align-items: center;
-  font-size: 0.9375rem;
+  font-size: var(--fs-body);
   font-weight: 600;
 }
 
@@ -849,14 +837,13 @@
   }
 
   .name {
-    font-size: 1.1875rem;
     line-height: 1.5rem;
   }
 
   .metaNarrow,
   .whenNarrow {
     display: block;
-    font-size: var(--fs-small);
+    font-size: var(--fs-caption);
     font-variant-numeric: tabular-nums;
     line-height: 1.25rem;
   }

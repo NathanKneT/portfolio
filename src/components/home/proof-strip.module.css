@@ -23,23 +23,24 @@
   padding: 22px 0 0;
 }
 
+/* The home page's type scale: H3 size for the value, caption for its label. */
 .value {
   display: block;
   color: var(--text);
-  font-size: var(--fs-value);
+  font-size: var(--fs-h3);
   font-variant-numeric: tabular-nums;
   font-weight: var(--weight-heading);
-  line-height: var(--lh-value);
+  line-height: var(--lh-h3);
   letter-spacing: var(--ls-h3);
 }
 
 .label {
   display: block;
   max-width: 300px;
-  margin-top: 8px;
+  margin-top: 6px;
   color: var(--muted);
-  font-size: var(--fs-small);
-  line-height: 1.3125rem;
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
 }
 
 /* A label that is its source: underlined like the site's other text links. */
@@ -67,6 +68,11 @@
   .item {
     padding: 18px 0;
     border-bottom: 1px solid var(--line);
+  }
+
+  /* A touch target: the source link is 44 px tall at least. */
+  .source {
+    min-height: 44px;
   }
 }
 

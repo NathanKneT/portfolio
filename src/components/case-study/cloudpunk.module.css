@@ -1,118 +1,70 @@
-/* Cloudpunk VRevival: the byte strip, the wheel gauge and the scenario grid (board Case-Cloudpunk). */
+/* Cloudpunk VRevival: the patch code, the wheel gauge and a step file with its capture (board
+   Case-Cloudpunk; the code figures follow mockup block 8 of 15/12). */
 
-.inlineCode {
+/* ---- Real files as code (patch excerpt, step files): no plate, the code block is the figure ---- */
+
+/* Two classes: over .chart-plate's own padding, border and phone bleed (global.css). */
+.files :global(.chart-plate) {
+  margin-inline: 0;
   padding: 0;
-  color: var(--text-2);
+  border: 0;
   background: none;
-  font-family: var(--case-mono);
-  font-size: 12px;
 }
 
-/* ---- Byte strip ---- */
-
-.strip {
-  --cells: var(--wide);
+.file {
+  min-width: 0;
 }
 
-.cells,
-.stripLabels {
-  display: grid;
-  grid-template-columns: repeat(var(--cells), minmax(0, 1fr));
-  gap: 2px;
+.fileName {
+  margin: 0 0 6px;
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
 }
 
-.cell {
-  display: flex;
-  height: 34px;
-  align-items: center;
-  justify-content: center;
-  color: var(--on-accent);
+.code {
+  margin: 0;
+  padding: 14px 16px;
+  color: var(--text-2);
+  border: 1px solid var(--line);
+  background: var(--surface);
   font-family: var(--case-mono);
   font-size: 13px;
-  font-weight: 700;
+  line-height: 1.6;
 }
 
-.before,
-.after {
-  background: var(--line);
+/* The theme styles a bare <code>; here it is only the block's content. */
+.code code {
+  padding: 0;
+  color: inherit;
+  background: none;
+  font: inherit;
 }
 
-.block {
-  background: var(--line-strong);
+/* One line: its number, then its text, which wraps under itself rather than scrolling. */
+.codeLine {
+  display: grid;
+  grid-template-columns: 3ch minmax(0, 1fr);
+  gap: 14px;
 }
 
-/* The added string takes the data hue of "new" in this figure; its letters say what it is. */
-.added {
-  background: var(--data-5);
+.lineNumber {
+  color: var(--faint);
+  text-align: right;
+  user-select: none;
 }
 
-.stripLabels {
-  margin-top: 8px;
+.lineText {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
-.stripLabel {
-  grid-column: span var(--span-wide);
-  min-width: 0;
-  padding-right: 8px;
-  color: var(--muted);
-  font-size: var(--fs-micro);
-  line-height: var(--lh-micro);
+.comment {
+  color: var(--faint);
 }
 
-.labelPlain {
-  font-weight: 400;
-}
-
-.labelBlock {
-  color: var(--text-2);
-  font-weight: 650;
-}
-
-.labelAdded {
+.command {
   color: var(--text);
-  font-weight: 700;
-}
-
-.narrowText {
-  display: none;
-}
-
-.nobreak {
-  white-space: nowrap;
-}
-
-@container chart (max-width: 640px) {
-  .strip {
-    --cells: var(--narrow);
-  }
-
-  .wideOnly {
-    display: none;
-  }
-
-  /* Two lines of labels: see narrowPlace in cloudpunk.tsx. */
-  .stripLabels {
-    row-gap: 4px;
-  }
-
-  .stripLabel {
-    grid-row: var(--narrow-row);
-    grid-column: var(--narrow-start) / var(--narrow-end);
-  }
-
-  /* Nothing follows the last label: its room runs to the strip's end ("copied, shifted" stays on one
-     line at 320 px). */
-  .stripLabel:last-child {
-    padding-right: 0;
-  }
-
-  .wideText {
-    display: none;
-  }
-
-  .narrowText {
-    display: inline;
-  }
+  font-weight: 600;
 }
 
 /* ---- Wheel gauge beside five lines of 36-wheel.txt ---- */
@@ -242,128 +194,7 @@
   }
 }
 
-/* ---- Scenario grid ---- */
-
-.tilesBox {
-  position: relative;
-}
-
-.tiles {
-  display: grid;
-  grid-template-columns: repeat(13, minmax(0, 1fr));
-  gap: 4px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.tile {
-  display: flex;
-  height: 34px;
-  box-sizing: border-box;
-  align-items: center;
-  justify-content: center;
-  font-size: var(--fs-micro);
-  font-variant-numeric: tabular-nums;
-  font-weight: 650;
-  line-height: var(--lh-micro);
-  text-decoration: none;
-  transition: border-color 150ms var(--ease), color 150ms var(--ease);
-}
-
-.tile:focus-visible {
-  position: relative;
-  z-index: 1;
-  outline-offset: 2px;
-}
-
-.tileRegression {
-  color: var(--text-2);
-  border: 1px solid var(--line-strong);
-  background: var(--surface-raised);
-}
-
-.tileTool {
-  color: var(--muted);
-  border: 1px dashed var(--line-strong);
-  background: transparent;
-}
-
-.tileOpen {
-  color: var(--on-accent);
-  border: 1px solid var(--text);
-  background: var(--text);
-}
-
-a.tileRegression:hover,
-a.tileTool:hover {
-  color: var(--text);
-  border-color: var(--text-2);
-}
-
-a.tileOpen:hover {
-  color: var(--on-accent);
-}
-
-.bubble {
-  position: absolute;
-  z-index: 2;
-  display: grid;
-  width: max-content;
-  max-width: min(280px, calc(100vw - 2rem));
-  padding: 0.5rem 0.625rem;
-  color: var(--text-2);
-  border: 1px solid var(--line-strong);
-  background: var(--bg);
-  font-size: var(--fs-caption);
-  line-height: var(--lh-caption);
-  pointer-events: none;
-  transform: translate(calc(-50% + var(--nudge, 0px)), calc(-100% - 8px));
-  animation: bubble-in 150ms var(--ease);
-}
-
-.bubble strong {
-  color: var(--text);
-  font-weight: 650;
-}
-
-.bubbleHint {
-  margin-top: 4px;
-  color: var(--muted);
-  font-size: var(--fs-micro);
-  line-height: var(--lh-micro);
-}
-
-@keyframes bubble-in {
-  from {
-    opacity: 0;
-  }
-}
-
-.tileKey {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 20px;
-  margin: 12px 0 0;
-  padding: 0;
-  color: var(--muted);
-  font-size: var(--fs-micro);
-  line-height: 18px;
-  list-style: none;
-}
-
-.tileKey li {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.keyTile {
-  display: inline-block;
-  width: 14px;
-  height: 14px;
-  box-sizing: border-box;
-}
+/* ---- A step file beside the capture it saves ---- */
 
 .opened {
   display: flex;
@@ -371,8 +202,6 @@ a.tileOpen:hover {
   align-items: flex-start;
   gap: 28px;
   margin-top: 28px;
-  padding-top: 24px;
-  border-top: 1px solid var(--line);
 }
 
 .openedLines {
@@ -406,23 +235,8 @@ a.tileOpen:hover {
 }
 
 @container chart (max-width: 640px) {
-  .tiles {
-    grid-template-columns: repeat(8, minmax(0, 1fr));
-  }
-
-  .tile {
-    height: 30px;
-  }
-
   .opened {
     gap: 16px;
     margin-top: 20px;
-    padding-top: 16px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bubble {
-    animation: none;
   }
 }

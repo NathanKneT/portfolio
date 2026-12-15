@@ -70,7 +70,6 @@ const PhotoBand = () => (
     <div className={home.head}>
       <SectionHead
         id="photography-heading"
-        eyebrow="Visual practice"
         title="Photography"
         link={{ to: "/photography/", label: "View all photography series" }}
       />

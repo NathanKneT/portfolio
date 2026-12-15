@@ -12,7 +12,7 @@
   padding-bottom: 0 !important;
 }
 
-/* ---- Header: eyebrow, H1, lede ---- */
+/* ---- Header: H1, lede ---- */
 
 .header {
   padding: 72px 0 80px;
@@ -49,11 +49,6 @@
   text-wrap: balance;
 }
 
-/* Wherever the title follows an eyebrow: the page header, About's head (its own text column). */
-:global(.eyebrow) + .title {
-  margin-top: 12px;
-}
-
 .lede {
   max-width: 720px;
   margin: 20px 0 0;
@@ -63,7 +58,7 @@
   text-wrap: pretty;
 }
 
-/* A way back, over the eyebrow (as on the case studies). */
+/* A way back, over the title (as on the case studies). */
 .back {
   display: inline-flex;
   min-height: 44px;

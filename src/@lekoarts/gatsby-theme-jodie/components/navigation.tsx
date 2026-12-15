@@ -3,6 +3,8 @@ import { jsx } from "theme-ui"
 import { Link } from "gatsby"
 import { replaceSlashes } from "../utils/replace-slashes"
 import useJodieConfig from "../hooks/use-jodie-config"
+import usePhotoSeriesPaths from "../hooks/use-photo-series-paths"
+import { currentSection } from "../utils/current-section"
 
 // The sidebar's four icons, drawn inline: the whole Font Awesome stylesheet (74 KB, inlined in every
 // page's HTML by Gatsby) and its brands font (118 KB) were loaded for two of them. Same glyphs, at
@@ -51,6 +53,15 @@ const Navigation = ({ bg, id, isOpen = false, onNavigate }: NavigationProps) => 
     }
     return replaceSlashes(`/${basePath}/${slug}`)
   }
+
+  // The section of the page, marked on its link even on a page inside it (utils/current-section.ts):
+  // the amber rule in global.css follows aria-current, "page" or "true".
+  const photoSeries = usePhotoSeriesPaths()
+  const markSection =
+    (link: string) =>
+    ({ location }: { location: { pathname: string } }) => ({
+      "aria-current": currentSection(location.pathname, link, photoSeries),
+    })
 
 const getIcon = (name: string, slug: string) => {
   const iconStyle = {
@@ -143,6 +154,7 @@ const getIcon = (name: string, slug: string) => {
                 <Link
                   sx={(t) => ({ ...t.styles?.a })}
                   to={formatLink(navItem.slug)}
+                  getProps={markSection(formatLink(navItem.slug))}
                   aria-label={showOnlyIcon ? navItem.name : undefined}
                   className={showOnlyIcon ? "social-link" : undefined}
                   onClick={onNavigate}

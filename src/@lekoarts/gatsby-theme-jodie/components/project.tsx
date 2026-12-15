@@ -84,7 +84,6 @@ const Project: React.FC<React.PropsWithChildren<PageProps<ProjectData>>> = ({
               Photography
             </Link>
           }
-          eyebrow={`${gallery.length} photographs`}
           title={project.shortTitle}
         >
           <div className={styles.lede}>{children}</div>

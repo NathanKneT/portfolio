@@ -15,7 +15,6 @@ import LoopVideo from "../components/loop-video"
 import OrgMark from "../components/org-mark"
 import Picture from "../components/picture"
 import SectionHead from "../components/section-head"
-import { step, useReveal } from "../components/charts/use-reveal"
 import { images } from "../data/images.generated"
 import { rowThumbnails } from "../data/project-pictures"
 import {
@@ -228,14 +227,11 @@ const Spotlight = ({ project }: { project: Project }) => (
   </article>
 )
 
-// The rows rise in turn when the reader scrolls to them, as the home page's cards (board M10).
-const ROW_STAGGER = 90
-const ROW_RISE = 450
-
-const ProjectRow = ({ project, index }: { project: Project; index: number }) => {
+// Nothing on this page moves on scroll: the rows are simply there.
+const ProjectRow = ({ project }: { project: Project }) => {
   const thumbnail = rowThumbnails[project.slug]
   return (
-    <li className={styles.row} id={project.slug} data-step="rise" style={step(ROW_STAGGER * index, ROW_RISE)}>
+    <li className={styles.row} id={project.slug}>
       {/* The thumbnail repeats the title's link: shown, not read. Without one, its slot keeps the row in
           line with the other rows of its list; a list with no picture at all has no slot (data-bare). */}
       <div className={styles.thumb} aria-hidden="true" data-empty={thumbnail ? undefined : true}>
@@ -259,15 +255,13 @@ const ProjectRow = ({ project, index }: { project: Project; index: number }) => 
   )
 }
 
-// A list of rows, revealed as one: nothing is hidden at rest (charts/use-reveal.ts). A list where no
-// row has a picture has no column for one.
+// A list of rows. A list where no row has a picture has no column for one.
 const Rows = ({ projects: list }: { projects: Project[] }) => {
-  const reveal = useReveal<HTMLUListElement>(0.2)
   const bare = list.every((project) => !rowThumbnails[project.slug])
   return (
-    <ul ref={reveal} className={styles.rows} data-bare={bare || undefined}>
-      {list.map((project, index) => (
-        <ProjectRow project={project} index={index} key={project.slug} />
+    <ul className={styles.rows} data-bare={bare || undefined}>
+      {list.map((project) => (
+        <ProjectRow project={project} key={project.slug} />
       ))}
     </ul>
   )
@@ -336,7 +330,7 @@ const EngineeringPage = ({ location }: PageProps) => {
       <div className={`portfolio-page ${page.page} ${page.flush}`}>
         {/* Runs while the page is parsed: a filtered address keeps the list hidden until it is filtered. */}
         <script dangerouslySetInnerHTML={{ __html: FILTER_PENDING_SCRIPT }} />
-        <PageHeader eyebrow="Selected technical work" title="Engineering">
+        <PageHeader title="Engineering">
           <p className={page.lede}>
             My full-stack engineering work comes first. Below are the projects I build on my own time,
             mostly rendering and VR, each with its stack and a link to its code.
@@ -360,7 +354,6 @@ const EngineeringPage = ({ location }: PageProps) => {
                 {/* Takes the focus when "Show all work" leaves the page with the filter. */}
                 <SectionHead
                   id="experience-heading"
-                  eyebrow="Work and teaching"
                   title="Experience"
                   link={{ to: "/resume/", label: "Full resume" }}
                   focusable
@@ -380,7 +373,7 @@ const EngineeringPage = ({ location }: PageProps) => {
                 className={`${page.section}${shownSide.length > 0 ? ` ${styles.continued}` : ""}`}
                 aria-labelledby="latest-heading"
               >
-                <SectionHead id="latest-heading" eyebrow="On the side" title="Latest side project">
+                <SectionHead id="latest-heading" title="Latest side project">
                   <p>{SELECTED}</p>
                 </SectionHead>
                 <Spotlight project={latest} />
@@ -399,7 +392,7 @@ const EngineeringPage = ({ location }: PageProps) => {
             {/* Filtered without the latest one: the other side projects head their own section. */}
             {!showLatest && shownSide.length > 0 && (
               <section className={page.section} aria-labelledby="side-heading">
-                <SectionHead id="side-heading" eyebrow="On the side" title="Side projects">
+                <SectionHead id="side-heading" title="Side projects">
                   <p>{SELECTED}</p>
                 </SectionHead>
                 <Rows projects={shownSide} />
@@ -409,7 +402,6 @@ const EngineeringPage = ({ location }: PageProps) => {
         </HighlightProvider>
 
         <ContactBlock
-          eyebrow="Collaboration"
           title="Have a technical project or an idea to compare?"
           headingId="engineering-contact-heading"
           actions={

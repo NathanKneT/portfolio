@@ -168,3 +168,71 @@ export const wheelExample = {
     { line: "cmd wheel thaw", note: "End the fault." },
   ] as AnnotatedStep[],
 }
+
+// ---- Real files from the public repository, as they are (read with the GitHub API on 2026-12-15,
+// main at 1272fec). Nothing below is retyped from memory: change it only by copying the file again.
+
+const repoFile = "https://github.com/NathanKneT/CloudpunkVRevival/blob/main"
+
+export type FileExcerpt = {
+  // The path in the repository, and the first line shown (1 when the whole file is).
+  path: string
+  firstLine: number
+  // The lines, unchanged (C#: the common indentation removed).
+  lines: string[]
+  href: string
+}
+
+// src/CloudpunkVR.Patcher/GlobalGameManagersPatch.cs, lines 65 to 77: the new list of VR devices,
+// "OpenVR" first, written in place of the old one inside the BuildSettings object. The game's own
+// globalgamemanagers file is not in the repository, so its bytes cannot be shown; this is the code
+// that changes them.
+export const patchExcerpt: FileExcerpt = {
+  path: "src/CloudpunkVR.Patcher/GlobalGameManagersPatch.cs",
+  firstLine: 65,
+  lines: [
+    "// first in the list = loaded by default",
+    "var newList = new List<string> { device };",
+    "newList.AddRange(devices.Where(d => d != \"None\"));",
+    "byte[] newVector = WriteStringVector(newList);",
+    "",
+    "byte[] oldObj = new byte[bs.ByteSize];",
+    "Buffer.BlockCopy(file, objStart, oldObj, 0, (int)bs.ByteSize);",
+    "int relListStart = vrListStart - objStart;",
+    "int relListEnd = vrListEnd - objStart;",
+    "byte[] newObj = new byte[oldObj.Length - (relListEnd - relListStart) + newVector.Length];",
+    "Buffer.BlockCopy(oldObj, 0, newObj, 0, relListStart);",
+    "Buffer.BlockCopy(newVector, 0, newObj, relListStart, newVector.Length);",
+    "Buffer.BlockCopy(oldObj, relListEnd, newObj, relListStart + newVector.Length, oldObj.Length - relListEnd);",
+  ],
+  href: `${repoFile}/src/CloudpunkVR.Patcher/GlobalGameManagersPatch.cs#L65-L77`,
+}
+
+// tests/steps/01-boot.txt, the whole file: the first regression scenario.
+export const bootSteps: FileExcerpt = {
+  path: "tests/steps/01-boot.txt",
+  firstLine: 1,
+  lines: [
+    "# First boot: does Unity's OpenVR come up after the preloader patch?",
+    "waitlog Scenes: Main 120",
+    "wait 15",
+    "capture 01-boot-menu",
+    "cmd status",
+    "wait 2",
+  ],
+  href: `${repoFile}/tests/steps/01-boot.txt`,
+}
+
+// tests/steps/36-wheel.txt, lines 28 to 32: both hands take the wheel, then the capture beside it.
+export const wheelGrabSteps: FileExcerpt = {
+  path: "tests/steps/36-wheel.txt",
+  firstLine: 28,
+  lines: [
+    "cmd wheel grab both",
+    "wait 1",
+    "cmd wheel",
+    "capture 36-wheel-grab",
+    "mirror 36-wheel-grab",
+  ],
+  href: `${repoFile}/tests/steps/36-wheel.txt#L28-L32`,
+}

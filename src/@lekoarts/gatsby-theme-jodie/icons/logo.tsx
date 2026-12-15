@@ -1,18 +1,7 @@
 import React from "react"
 
-const Logo = () => (
-  <span
-    aria-hidden="true"
-    style={{
-      display: "inline-block",
-      color: "var(--text)",
-      fontSize: "1.35rem",
-      fontWeight: 700,
-      letterSpacing: "-0.06em",
-    }}
-  >
-    NR.
-  </span>
-)
+// The site's name in plain text at the top of the sidebar (it was an "NR." monogram). Styled in
+// global.css (.site-name).
+const Logo = () => <span className="site-name">Nathan Rihet</span>
 
 export default Logo

@@ -117,7 +117,6 @@ const ResumePage = () => (
   <Layout>
     <div className={`portfolio-page ${page.page} ${styles.page}`}>
       <PageHeader
-        eyebrow="Resume"
         title="Nathan Rihet"
         className={styles.header}
         aside={<PdfActions />}

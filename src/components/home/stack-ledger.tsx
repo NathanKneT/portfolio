@@ -127,7 +127,6 @@ const StackLedger = () => {
       <div className={home.head}>
         <SectionHead
           id="stack-heading"
-          eyebrow="Skills"
           title="Stack, with receipts"
           link={{ to: "/resume/", label: "Full resume" }}
         >

@@ -119,11 +119,12 @@ const monthOf = (date: Date) => date.getUTCFullYear() * 12 + date.getUTCMonth()
 
 const PX_PER_MONTH = 10
 // Rough height of each label in px (name 22, a line 18; a button is 44 at least), used only to keep
-// labels apart; a label that wraps on a narrow screen pushes the next ones down (CSS grid).
+// labels apart; a label that wraps on a narrow screen pushes the next ones down (CSS grid). The
+// course's name takes two lines on a phone.
 const PHONE_LABEL_HEIGHT: Record<CareerEntryId | "exchange", number> = {
   rokken: 58,
   freelance: 44,
-  "uca-teaching": 44,
+  "uca-teaching": 62,
   capgemini: 44,
   exchange: 36,
   cawita: 58,
@@ -137,7 +138,8 @@ const PHONE_LABELS: { id: CareerEntryId | "exchange"; align: "top" | "center" }[
   { id: "exchange", align: "center" },
   { id: "cawita", align: "center" },
 ]
-const PHONE_GAP = 8
+// Between two labels: Freelance, the course and Capgemini overlap in time and stack up here.
+const PHONE_GAP = 16
 // A year's label sits this far (px) above its tick: one in the axis' first months would stick out.
 const PHONE_YEAR_RAISE = 22
 
@@ -209,8 +211,8 @@ const CareerTimeline = ({ headingId = "career-heading" }: Props) => {
 
   return (
     <section className={home.section} aria-labelledby={headingId}>
-      <div className={`${home.head} ${home.headLarge}`}>
-        <SectionHead id={headingId} eyebrow="Career" title="Where I’ve worked" link={{ to: "/resume/", label: "Full resume" }} />
+      <div className={home.head}>
+        <SectionHead id={headingId} title="Where I’ve worked" link={{ to: "/resume/", label: "Full resume" }} />
       </div>
 
       <div ref={reveal} id={revealId} className={styles.reveal}>
