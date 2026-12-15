@@ -1,5 +1,6 @@
 import type { GatsbyConfig, PluginRef } from "gatsby"
 import "dotenv/config"
+import { existsSync } from "fs"
 
 const shouldAnalyseBundle = process.env.ANALYSE_BUNDLE
 
@@ -44,6 +45,13 @@ const config: GatsbyConfig = {
           },
         ],
       },
+    },
+    // The notes (content/notes/<slug>/index.mdx, see gatsby-node.js): sourced only when the folder
+    // exists, as gatsby-source-filesystem stops the build on a missing path. With no published note
+    // the folder is not in the repo at all.
+    existsSync(`${__dirname}/content/notes`) && {
+      resolve: `gatsby-source-filesystem`,
+      options: { name: `notes`, path: `${__dirname}/content/notes` },
     },
     // The photographs of the series and their list (the theme's queries): AVIF, then WebP, then the
     // JPEG (design-phase.md §14). AVIF at 60, above the 48 to 52 of scripts/build-images.mjs: these

@@ -1,6 +1,6 @@
 /** @jsx jsx */
 import { jsx } from "theme-ui"
-import { Link } from "gatsby"
+import { Link, graphql, useStaticQuery } from "gatsby"
 import { replaceSlashes } from "../utils/replace-slashes"
 import useJodieConfig from "../hooks/use-jodie-config"
 
@@ -42,8 +42,26 @@ type NavigationProps = {
   onNavigate?: () => void
 }
 
+// "Notes" after "Engineering", only when the /notes/ page exists: gatsby-node.js creates it once
+// enough notes are published (the notes gate), so the menu never links to a missing section.
+const NOTES_ITEM: NavItem = { name: `Notes`, slug: `/notes` }
+
+const useNavigation = (navigation: NavItem[]) => {
+  const { notesPage } = useStaticQuery<{ notesPage: { id: string } | null }>(graphql`
+    query NotesGate {
+      notesPage: sitePage(path: { eq: "/notes/" }) {
+        id
+      }
+    }
+  `)
+  if (!notesPage) return navigation
+  const after = navigation.findIndex((item) => item.slug === `/engineering`) + 1
+  return [...navigation.slice(0, after), NOTES_ITEM, ...navigation.slice(after)]
+}
+
 const Navigation = ({ bg, id, isOpen = false, onNavigate }: NavigationProps) => {
-  const { navigation, basePath } = useJodieConfig()
+  const { navigation: configured, basePath } = useJodieConfig()
+  const navigation = useNavigation(configured)
 
   const formatLink = (slug: string) => {
     if (slug.startsWith('http://') || slug.startsWith('https://')) {
