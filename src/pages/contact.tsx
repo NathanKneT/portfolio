@@ -211,7 +211,7 @@ export const Head = () => (
   <SEO
     pathname="/contact/"
     title="Contact"
-    description="Contact Nathan Rihet in Osaka about software engineering, photography, technical collaboration or professional opportunities."
+    description="Contact Nathan Rihet, a Full Stack Engineer in Osaka, about software engineering or a technical collaboration."
     schemaType="ContactPage"
     breadcrumbs={[
       { name: "Home", pathname: "/" },

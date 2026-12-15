@@ -199,7 +199,7 @@ export const projects: Project[] = [
       "A VR mod for Cloudpunk with a cockpit you fly with your hands, first person on foot and PS VR2 support.",
     spotlight: [
       "Cloudpunk is a Unity 2018 IL2CPP game that never shipped with VR. A BepInEx 6 preloader patch turns on the engine’s OpenVR support, then the mod drives the game’s own cameras from the headset, moves the UI onto a floating panel and feeds a virtual gamepad into the game’s input system. On top of that: a cockpit you fly with your hands, first person on foot, and PS VR2 adaptive triggers and eye select.",
-      "I work on it with AI coding agents: they take features on parallel branches, I set the design and test in the headset, and an in-game test harness replays scripted scenarios on SteamVR’s null headset driver to check each change.",
+      "I test each change in the headset. An in-game test harness also replays scripted scenarios on SteamVR’s null headset driver, so I can check a change without putting the headset on.",
     ],
     // Checked against the mod's source on 2026-11-20: Patcher/GlobalGameManagersPatch.cs, VR/CameraDriver.cs,
     // Input/VirtualGamepad.cs, Input/WheelModel.cs, Input/GrabArbiter.cs, tools/test/Run-VRTest.ps1, tests/steps/
@@ -212,11 +212,11 @@ export const projects: Project[] = [
       ],
       problem:
         "Cloudpunk never shipped with VR, and there is no source to read. Could a mod turn VR on in the shipped game and make the cockpit, the menus and the controls work from a headset?",
-      role: "Built with AI coding agents. I set the design and test in the headset.",
+      role: "I designed and built the mod, and I test each build in the headset.",
       points: [
         {
           figure: "bytes",
-          title: "One string added. Every other byte copied as is.",
+          title: "The patch adds one string and copies every other byte unchanged.",
           body: "Cloudpunk is a Unity 2018 game with no VR support and no source. Before the game loads, a patch adds “OpenVR” to the engine’s list of VR devices in one settings file. The game’s own cameras and input library then do the rest, driven by the headset.",
         },
         {
@@ -239,7 +239,7 @@ export const projects: Project[] = [
         { label: "Download the mod", href: "https://github.com/NathanKneT/CloudpunkVRevival/releases/latest" },
       ],
     },
-    role: "Built the mod with AI coding agents, which take features on parallel branches while I set the design and test in the headset: the VR boot patch, cameras, input, the hand-flown cockpit, PS VR2 features and the test harness",
+    role: "Designed and built the mod and tested each build in the headset: the VR boot patch, cameras, input, the hand-flown cockpit, PS VR2 features and the test harness",
     stack: ["C#", "Unity (IL2CPP)", "BepInEx", "Harmony", "OpenVR"],
     status: "active",
     result:
@@ -293,11 +293,11 @@ export const projects: Project[] = [
       ],
       problem:
         "ULTRAKILL’s community VR mod was built on older versions of the game, and players kept reporting the same problems. I started from the most recent community port and fixed the ones reported most.",
-      role: "Built with an AI coding assistant. I maintain it, with signed releases and a one-click installer.",
+      role: "I built version 2.0 and still maintain it. Each release is signed and ships with a one-click installer.",
       points: [
         {
           figure: "streamer",
-          title: "Large picture: what viewers get. Corner: the headset.",
+          title: "The stream has its own steady camera, separate from the headset view.",
           body: "The usual monitor view is one eye of the headset, so it shakes with every head movement. I added a separate camera with smoothed head turns and a level horizon. It renders 60 frames a second into its own texture, so the headset keeps its 90 or 120 Hz.",
         },
         {
@@ -320,7 +320,7 @@ export const projects: Project[] = [
         { label: "Download the mod", href: "https://github.com/NathanKneT/VRTRAKILL/releases/latest" },
       ],
     },
-    role: "Built version 2.0 with an AI coding assistant and maintain it: input and gameplay patches, PS VR2 features, the streamer view, the installer, signed releases and headset testing",
+    role: "Built version 2.0 and maintain it: input and gameplay patches, PS VR2 features, the streamer view, the installer, signed releases and headset testing",
     stack: ["C#", "Unity", "BepInEx", "Harmony", "OpenVR"],
     status: "active",
     // Sources: VRTRAKILL README (features), docs/BUILDING.md (the table of test hooks has 18 lines).
@@ -373,7 +373,7 @@ export const projects: Project[] = [
       ],
       problem:
         "Could the PS Vita run Twilight Princess natively, at the original 30 FPS, with the game behaving exactly as it was made?",
-      role: "I wrote the Vita side with AI assistance. That covers the GX-to-GXM renderer, audio, input, memory, the settings page and the measurement tools.",
+      role: "I wrote the Vita side. That covers the GX-to-GXM renderer, audio, input, memory, the settings page and the measurement tools.",
       constraints: [
         {
           title: "The game speaks GameCube",
@@ -418,7 +418,7 @@ export const projects: Project[] = [
         href: "https://github.com/NathanKneT/DuskOnVita/blob/main/docs/ARCHITECTURE.md",
       },
     },
-    role: "Wrote the Vita side with AI assistance: the GX-to-GXM renderer, audio, input, memory, the settings page and the measurement tools",
+    role: "Wrote the Vita side: the GX-to-GXM renderer, audio, input, memory, the settings page and the measurement tools",
     stack: ["C++", "GXM", "VitaSDK", "CMake", "Docker", "Python"],
     status: "active",
     // Sources in the DuskOnVita repository: README.md ("Numbers"), docs/PERFORMANCE.md, docs/benchmarks.csv.

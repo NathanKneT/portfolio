@@ -11,7 +11,7 @@ const repo = "https://github.com/NathanKneT/VRTRAKILL/blob/main"
 export const StreamerFigure = ({ title }: { title: string }) => (
   <CaseFigure
     label={title}
-    caption="My recording of 15 Nov 2026: 6 seconds, silent. Large picture: the streamer view. Inset marked HEADSET: the raw headset view, from the mod’s own “Corner” comparison."
+    caption="I recorded this 6-second clip without sound on 15 Nov 2026. The large picture is the streamer view. The inset marked HEADSET is the raw headset view, from the mod’s built-in “Corner” comparison."
     source={{ label: "StreamerView.cs", href: `${repo}/VRTRAKILL.Plugin/Systems/VRCamera/StreamerView.cs` }}
   >
     <div className={styles.videoFrame}>

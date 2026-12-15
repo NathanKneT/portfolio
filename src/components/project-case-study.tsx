@@ -60,7 +60,6 @@ const ProjectCaseStudy = ({ project, lead, figures, resultFigure }: ProjectCaseS
 
   const next = nextCaseStudy(project)
   const thumbnail = thumbnails[next.slug]
-  const count = study.points.length
   const roleIsLead = !study.problem
 
   const facts = (
@@ -141,7 +140,7 @@ const ProjectCaseStudy = ({ project, lead, figures, resultFigure }: ProjectCaseS
 
         {study.points.map((point, index) => (
           <section className={styles.section} aria-labelledby={`point-${index + 1}`} key={point.figure}>
-            <p className={styles.eyebrow}>{count > 1 ? `Critical point ${index + 1} of ${count}` : "Critical point"}</p>
+            {/* No label over a point: its title says what it is ("Critical point 1 of 3" read as a template). */}
             <h2 className={styles.pointTitle} id={`point-${index + 1}`}>
               {point.title}
             </h2>

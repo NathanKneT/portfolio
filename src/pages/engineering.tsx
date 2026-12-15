@@ -338,8 +338,8 @@ const EngineeringPage = ({ location }: PageProps) => {
         <script dangerouslySetInnerHTML={{ __html: FILTER_PENDING_SCRIPT }} />
         <PageHeader eyebrow="Selected technical work" title="Engineering">
           <p className={page.lede}>
-            My work as a full-stack engineer first. Below it, what I build on my own time: VR mods, a
-            console port and games, each with its stack and its code.
+            My full-stack engineering work comes first. Below are the projects I build on my own time,
+            mostly rendering and VR, each with its stack and a link to its code.
           </p>
         </PageHeader>
 
@@ -434,7 +434,7 @@ export const Head = () => (
   <SEO
     pathname={engineeringPath}
     title="Software Engineering Projects"
-    description="Engineering work by Nathan Rihet: full-stack development with TypeScript, Next.js, Python and FastAPI, applied AI and teaching, plus VR mods, a console port and 3D games built on the side."
+    description="This page lists Nathan Rihet’s full-stack roles in TypeScript, Next.js, Python and FastAPI, then his side projects in C++ and C# on real-time rendering and VR, with source code and measured results."
     schemaType="CollectionPage"
     breadcrumbs={[
       { name: "Home", pathname: "/" },
