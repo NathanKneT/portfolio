@@ -111,8 +111,7 @@ const ContactPage = () => {
       <div className={`portfolio-page ${page.page} ${styles.layout}`}>
         <PageHeader title="Start a conversation" className={styles.header}>
           <p className={page.lede}>
-            Send a note about a technical collaboration, a photography project, a professional
-            opportunity or anything else you would like to discuss.
+            Write to me about a technical collaboration, or about anything else.
           </p>
           <p className={`${styles.channels} ${styles.channelsFirst}`}>Prefer email?</p>
           <CopyEmail className={styles.email} />
