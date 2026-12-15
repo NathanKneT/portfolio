@@ -23,26 +23,35 @@ export const resumeParts = {
 export const resumeProfile =
   "Full Stack Engineer working with TypeScript, React, Next.js, Python and FastAPI. My recent work includes computer-vision applications, GPU job scheduling and background workflows, with earlier experience in enterprise generative AI and freelance web development."
 
-// Side projects on the resume: the two on the home page, then Kororo for the web stack.
+// Side projects on the resume: the three on the home page, in its order, then Kororo last for the web stack.
+// VRTRAKILL's bullets: its case study in projects.ts (problem, streamer view, the 18 test hooks).
 export const selectedProjects: Array<{
   slug: ProjectSlug
   subtitle: string
   bullets: string[]
 }> = [
   {
+    slug: "duskonvita",
+    subtitle: "Unofficial PS Vita port of Twilight Princess",
+    bullets: [
+      "Wrote the Vita side of a native port of the decompiled game: a renderer that turns GameCube GX commands into GXM draws, plus audio, input and memory.",
+      "Took the Hyrule Field bridge from 18.3 to 29.1 FPS on the console, with fast paths checked against the original code in a verify mode and every run logged in a public file.",
+    ],
+  },
+  {
     slug: "cloudpunk-vrevival",
     subtitle: "VR mod for Cloudpunk",
     bullets: [
-      "Added VR to a shipped Unity 2018 IL2CPP game without its source, working with AI coding agents: a BepInEx preloader patch turns on OpenVR, then the mod drives the game’s own cameras and input from the headset.",
+      "Added VR to a shipped Unity 2018 IL2CPP game without its source: a BepInEx preloader patch turns on OpenVR, then the mod drives the game’s own cameras and input from the headset.",
       "Built an in-game test harness that replays scripted scenarios on SteamVR’s null headset driver, so changes are checked without wearing a headset.",
     ],
   },
   {
-    slug: "duskonvita",
-    subtitle: "Unofficial PS Vita port of Twilight Princess",
+    slug: "vrtrakill",
+    subtitle: "VR mod for ULTRAKILL",
     bullets: [
-      "Wrote the Vita side of a native port of the decompiled game with AI assistance: a renderer that turns GameCube GX commands into GXM draws, plus audio, input and memory.",
-      "Took the Hyrule Field bridge from 18.3 to 29.1 FPS on the console, with fast paths checked against the original code in a verify mode and every run logged in a public file.",
+      "Updated the community VR mod for the game’s current Steam version and fixed the issues players reported most. Releases are signed and ship with a one-click installer.",
+      "Added a steady streamer camera that renders at 60 fps into its own texture while the headset keeps 90 or 120 Hz. Wrote 18 test hooks that run checks inside a real level.",
     ],
   },
   {
@@ -61,8 +70,9 @@ export const leadership: Array<{ name: string; text: string }> = [
     text: "Led student initiatives and coordinated technical workshops and events.",
   },
   {
-    name: "Photography & Portfolio",
-    text: "Maintain a Gatsby 5 portfolio covering portrait, urban, night and live-performance photography.",
+    // The PDF links this entry to the site because its name starts with "Photography" (build-resume-pdf.mjs).
+    name: "Photography",
+    text: "Shot portrait, urban, night and live-performance series.",
   },
 ]
 

@@ -74,7 +74,7 @@ export const roles: Role[] = [
     highlights: [
       {
         topic: "Application",
-        text: "Built the full-stack application around existing video-analysis pipelines: resumable uploads, secure playback, versioned human review and access-controlled sharing.",
+        text: "Wrote the spec with each client and made the product decisions. Built the application myself in Next.js and FastAPI on PostgreSQL and set up the AWS infrastructure.",
       },
       {
         topic: "GPU scheduler",
@@ -82,11 +82,11 @@ export const roles: Role[] = [
       },
       {
         topic: "Workflows",
-        text: "Build background workflows with Temporal and PostgreSQL, covering retries, cancellation and failure recovery.",
+        text: "Built background workflows with Temporal and PostgreSQL that handle retries, cancellation and failure recovery.",
       },
       {
         topic: "Tests and CI",
-        text: "Expand pytest and Cypress coverage and improve GitHub Actions pipelines with targeted test execution and Docker build caching.",
+        text: "Expanded pytest and Cypress coverage and improved GitHub Actions pipelines with targeted test execution and Docker build caching.",
       },
     ],
     stack: [

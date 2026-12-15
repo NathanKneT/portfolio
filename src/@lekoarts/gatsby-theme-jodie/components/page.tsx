@@ -41,12 +41,12 @@ export const Head: HeadFC<PageData> = ({ data: { page }, location }) => (
     title={page.title}
     description={
       page.slug === "/biography"
-        ? "About Nathan Rihet, a Full Stack Engineer and photographer in Osaka with experience in TypeScript, Next.js, Python, FastAPI and applied AI."
+        ? "Nathan Rihet is a Full Stack Engineer at Rokken in Osaka. He studied in France and Canada, and on his own time he works on rendering and VR."
         : page.excerpt
     }
     pathname={location.pathname}
     image={page.cover.childImageSharp.resize.src}
-    imageAlt="Portrait of Nathan Rihet, Full Stack Engineer and photographer in Osaka"
+    imageAlt="Portrait of Nathan Rihet, Full Stack Engineer in Osaka"
     schemaType={page.slug === "/biography" ? "AboutPage" : "WebPage"}
     breadcrumbs={[
       { name: "Home", pathname: "/" },
