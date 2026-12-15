@@ -1,0 +1,189 @@
+/* SULFUR VR's figures (sulfur-vr.tsx). The plate, caption and container queries come from the chart
+   shell (global.css); the colours are the data palette's, one hue per series, never colour alone (the
+   knife's line is dashed). */
+
+/* ---- Critical point 2: the throw curves ---- */
+
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  margin: 0 0 20px;
+  padding: 0;
+  color: var(--text-2);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  list-style: none;
+}
+
+.key li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.key svg {
+  flex: none;
+}
+
+.throwChart {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  grid-template-areas:
+    "ytitle ytitle"
+    "yaxis plot"
+    ". xaxis"
+    ". xtitle";
+}
+
+.yTitle,
+.xTitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--fs-micro);
+  line-height: var(--lh-micro);
+}
+
+.yTitle {
+  grid-area: ytitle;
+  margin-bottom: 12px;
+}
+
+.xTitle {
+  grid-area: xtitle;
+  margin-top: 4px;
+}
+
+.yAxis {
+  position: relative;
+  grid-area: yaxis;
+}
+
+.yAxis span,
+.xAxis span {
+  position: absolute;
+  color: var(--muted);
+  font-size: var(--fs-micro);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--lh-micro);
+  white-space: nowrap;
+}
+
+.yAxis span {
+  right: 8px;
+  transform: translateY(50%);
+}
+
+.plot {
+  position: relative;
+  height: 240px;
+  grid-area: plot;
+  border-bottom: 1px solid var(--line-strong);
+  border-left: 1px solid var(--line-strong);
+}
+
+.xAxis {
+  position: relative;
+  height: 22px;
+  grid-area: xaxis;
+}
+
+.xAxis span {
+  top: 6px;
+  transform: translateX(-50%);
+}
+
+.curves {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.curves path,
+.key path {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.lineBody,
+.lineProjectile {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.5;
+}
+
+.lineBody {
+  stroke: var(--data-1);
+}
+
+.lineProjectile {
+  stroke: var(--data-5);
+  stroke-dasharray: 6 5;
+}
+
+/* Under 1 m/s letting go is not a throw: the band where the curves start. */
+.still {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  background: var(--surface-raised);
+}
+
+.stillLabel {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  max-width: 180px;
+  color: var(--muted);
+  font-size: var(--fs-micro);
+  line-height: var(--lh-micro);
+}
+
+.toss {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--chart-surface);
+  border-radius: 50%;
+  background: var(--data-1);
+  transform: translate(-50%, 50%);
+}
+
+.tossLabel {
+  position: absolute;
+  color: var(--text-2);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  white-space: nowrap;
+  transform: translate(10px, calc(100% - 4px));
+}
+
+@container chart (max-width: 520px) {
+  .throwChart {
+    grid-template-columns: 36px minmax(0, 1fr);
+  }
+
+  .plot {
+    height: 200px;
+  }
+
+  .stillLabel {
+    max-width: 120px;
+  }
+}
+
+/* ---- Critical point 3: lines of the source ---- */
+
+.fileLabel {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}

@@ -1,4 +1,7 @@
-import { formatDay, latestRelease, latestVersion } from "./stats"
+import { formatDay, latestRelease, latestVersion, stats } from "./stats"
+
+// "1,234", the same on the server and in any browser (no Intl).
+const count = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",")
 
 export type ProjectStatus = "active" | "completed" | "prototype" | "archived"
 
@@ -7,6 +10,8 @@ export type ProjectSlug =
   | "conversational-agents-course"
   | "cloudpunk-vrevival"
   | "vrtrakill"
+  | "sulfur-vr"
+  | "psvr2-handtrack"
   | "duskonvita"
   | "kororo"
   | "rtht-3d"
@@ -49,6 +54,17 @@ export type ProjectResult = {
 }
 
 export type CaseLink = { label: string; href: string }
+
+// Public proof that other people made: a video, a listing, a merged pull request. Shown on the case study
+// under the result, oldest first. Never a view or subscriber count in the label: those go stale.
+// `date` is the day it happened (ISO, as the page itself dates it); for a listing that gives no date,
+// `asOf` marks `date` as the day it was checked.
+export type Coverage = {
+  label: string
+  href: string
+  date: string
+  asOf?: true
+}
 
 // One critical point of a case study (design-phase.md §12.2): the message of its figure as the title,
 // three or four short sentences, then one figure. `figure` names the figure the case page draws for it
@@ -97,6 +113,7 @@ export type Project = {
   results?: ProjectResult[]
   // Paragraphs shown when the project is the latest side project (see latestSideProjectSlug).
   spotlight?: string[]
+  coverage?: Coverage[]
   visual: ProjectVisual
   cover?: ProjectCover
   sourceUrl?: string
@@ -277,6 +294,24 @@ export const projects: Project[] = [
     demoUrl: "https://github.com/NathanKneT/CloudpunkVRevival/releases/latest",
     demoLabel: "Download the mod",
     year: "2026",
+    // Checked on 2026-12-15: the YouTube dates are the videos' publish dates (Pacific time, as YouTube shows
+    // them); the hub's maintainer added the mod in v0.8.9.4 (his comment on the request); Pk-c's pull request
+    // was merged on 3 Dec; CompoundVR gives no date for its tier (page "Updated 2026-11-20").
+    coverage: [
+      { label: "Video on YouTube by Press start to begin", href: "https://www.youtube.com/watch?v=EJdyUMqgKuo", date: "2026-11-20" },
+      { label: "Video on YouTube by LunchAndVR", href: "https://www.youtube.com/watch?v=JH99k-UYTuU", date: "2026-11-30" },
+      {
+        label: "Pull request from Pk-c adding Steam Frame controls, merged",
+        href: "https://github.com/NathanKneT/CloudpunkVRevival/pull/1",
+        date: "2026-12-03",
+      },
+      {
+        label: "Added to the PCVR Mods Installer Hub by its maintainer",
+        href: "https://github.com/Mr-Nlce/PCVR-Mods-Installer-Hub/issues/215#issuecomment-7460812232",
+        date: "2026-12-06",
+      },
+      { label: "Listed on CompoundVR as Tier A, Recommended", href: "https://compoundvr.com/games/cloudpunk", date: "2026-12-15", asOf: true },
+    ],
   },
   {
     slug: "vrtrakill",
@@ -356,6 +391,20 @@ export const projects: Project[] = [
     demoUrl: "https://github.com/NathanKneT/VRTRAKILL/releases/latest",
     demoLabel: "Download the mod",
     year: "2026",
+    // Checked on 2026-12-15. The issues are all from players (no issue of mine in the list).
+    coverage: [
+      {
+        label: "Thanks from the original VRTRAKILL author",
+        href: "https://github.com/whateverusername0/VRTRAKILL/issues/216#issuecomment-7271414796",
+        date: "2026-11-30",
+      },
+      {
+        label: "Bug reports and ideas from players on GitHub",
+        href: "https://github.com/NathanKneT/VRTRAKILL/issues?q=is%3Aissue",
+        date: "2026-12-15",
+        asOf: true,
+      },
+    ],
   },
   {
     slug: "duskonvita",
@@ -454,6 +503,191 @@ export const projects: Project[] = [
     sourceUrl: "https://github.com/NathanKneT/DuskOnVita",
     demoUrl: "https://github.com/NathanKneT/DuskOnVita/releases/latest",
     demoLabel: "Download the VPK",
+    year: "2026",
+    // Checked on 2026-12-15. VitaDB: the maintainer's "added" on the submission. recomp.gg lists the port on
+    // the game's page with no date. No press article covers DuskOnVita: none is cited.
+    coverage: [
+      {
+        label: "A vitaGL bug report from Yannis100, root cause included",
+        href: "https://github.com/NathanKneT/DuskOnVita/issues/1",
+        date: "2026-11-02",
+      },
+      {
+        label: "Added to VitaDB, the PS Vita homebrew database",
+        href: "https://github.com/Rinnegatamante/VitaDB-contributions/issues/269",
+        date: "2026-11-14",
+      },
+      {
+        label: "Listed on recomp.gg",
+        href: "https://recomp.gg/g/the-legend-of-zelda-twilight-princess",
+        date: "2026-12-15",
+        asOf: true,
+      },
+    ],
+  },
+  {
+    slug: "sulfur-vr",
+    title: "SULFUR: Sanctum VR",
+    track: "side",
+    summary:
+      "This mod brings SULFUR, a first-person action game on PC, to VR with motion controls. Guns kick in the hand instead of the view, and a grenade flies as hard as the arm throws it.",
+    // Read in the public repository on 2026-12-15 (main at the 0.5.0 release): README.md, Hands/Rosary.cs,
+    // Hands/Throwing.cs, Hands/GunRecoil.cs, Hands/TwoHand.cs, Dev/SessionRecorder.cs, Dev/SessionReplay.cs.
+    // The version and the download counts come from src/data/stats.ts.
+    caseStudy: {
+      kind: "Side project",
+      links: [
+        { label: "Source repository", href: "https://github.com/NathanKneT/SulfurSanctumVR" },
+        { label: "Download the mod", href: "https://github.com/NathanKneT/SulfurSanctumVR/releases/latest" },
+        { label: "Thunderstore page", href: stats.thunderstore.SULFUR_Sanctum_VR.url },
+      ],
+      problem:
+        "SULFUR is played with a mouse or a gamepad, and the camera does the aiming. Could every weapon work from a tracked hand in a headset, without changing the game’s own rules?",
+      role: "I wrote the mod and test each change on a PS VR2. Every headset session is recorded frame by frame, so a bug can be played back on SteamVR’s null headset.",
+      points: [
+        {
+          figure: "rosary",
+          title: "Weapons are picked from a rosary on the wrist.",
+          body: "Push the stick up and five medallions unroll above the weapon hand, two for weapons and three for gadgets. Move the hand toward one and let go of the stick. The item is in the hand at once, and the animation plays after. A medallion is selected when the hand comes within 38 degrees of it and stays selected up to 50, so the choice does not flicker at the edge.",
+        },
+        {
+          figure: "throw",
+          title: "The speed of the hand sets the strength of a throw.",
+          body: "The flat game throws every grenade from the camera with the same force. In VR the item leaves the palm with the hand’s own velocity. A swing at 5 m/s is the game’s full throw, and a gentle toss at 2 m/s lands a few steps away. Players let go of the trigger after the peak of the swing, so the mod uses the peak hand speed of the last 120 ms.",
+        },
+        {
+          figure: "recoil",
+          title: "Recoil moves the gun and never the view.",
+          body: "In the flat game each shot kicks the camera up. A headset view must not move on its own, so the mod turns that off and tilts the gun up around the wrist instead. The player holds it down with the hand. With both hands on a rifle each kick is halved, as the game does when the player aims.",
+        },
+      ],
+      result: {
+        title: `Version ${latestVersion("SulfurSanctumVR")} is out on GitHub.`,
+        body: "SULFUR plays from start to finish in a headset through SteamVR. It is an early version. I test it on a PS VR2, and players run it on a Quest 3.",
+      },
+      actions: [
+        { label: "View source", href: "https://github.com/NathanKneT/SulfurSanctumVR" },
+        { label: "Download the mod", href: "https://github.com/NathanKneT/SulfurSanctumVR/releases/latest" },
+      ],
+    },
+    stack: ["C#", "Unity", "BepInEx", "Harmony", "OpenVR", "Blender"],
+    status: "active",
+    results: [
+      {
+        value: latestVersion("SulfurSanctumVR"),
+        label: `public release, ${formatDay(latestRelease("SulfurSanctumVR").publishedAt)}`,
+        sourceUrl: "https://github.com/NathanKneT/SulfurSanctumVR/releases/latest",
+      },
+      {
+        // Every GitHub release file plus every Thunderstore version. The first release is v0.4.0, 2 Dec 2026.
+        value: count(stats.github.SulfurSanctumVR.downloads + stats.thunderstore.SULFUR_Sanctum_VR.downloads),
+        label: "downloads on GitHub and Thunderstore since the first release, 0.4.0 on 2 Dec 2026",
+        sourceUrl: stats.thunderstore.SULFUR_Sanctum_VR.url,
+      },
+      {
+        // bindings/: PS VR2 Sense, Touch (Quest, Rift), Index, Pico and Steam Frame. README, "Headsets".
+        value: "5",
+        label: "controller families with bindings. Tested on PS VR2 by me and on Quest 3 by players",
+        sourceUrl: "https://github.com/NathanKneT/SulfurSanctumVR#headsets",
+      },
+    ],
+    visual: "vr",
+    cover: {
+      image: "/evidence/sulfur-vr-pistols-loop-poster.jpg",
+      width: 540,
+      height: 304,
+      alt: "SULFUR in VR: a pistol in each hand, aimed at a skeleton in a cave",
+      loop: {
+        webm: "/evidence/sulfur-vr-pistols-loop.webm",
+        mp4: "/evidence/sulfur-vr-pistols-loop.mp4",
+      },
+    },
+    sourceUrl: "https://github.com/NathanKneT/SulfurSanctumVR",
+    demoUrl: "https://github.com/NathanKneT/SulfurSanctumVR/releases/latest",
+    demoLabel: "Download the mod",
+    year: "2026",
+    // Checked on 2026-12-15: published on 2 Dec 2026 (Pacific time), a few hours after the first release.
+    coverage: [
+      { label: "Video on YouTube by NotAGameAddict", href: "https://www.youtube.com/watch?v=bKMfT9rUD7w", date: "2026-12-02" },
+    ],
+  },
+  {
+    slug: "psvr2-handtrack",
+    title: "psvr2-handtrack",
+    track: "side",
+    summary:
+      "This project tracks hands on PC with the PS VR2’s two bottom cameras. A Python tracker finds both hands in each camera view, and an OpenXR API layer passes the joints to any app that asks for XR_EXT_hand_tracking.",
+    // Read in the public repository on 2026-12-15 (v0.1.1): README.md, docs/SHM_PROTOCOL.md, layer/README.md,
+    // handtrack/skeleton.py, handtrack/rig.py, handtrack/palm.py, handtrack/sonyring.py. The timings are the
+    // README's, measured on one PC.
+    caseStudy: {
+      kind: "Side project",
+      links: [
+        { label: "Source repository", href: "https://github.com/NathanKneT/psvr2-handtrack" },
+        { label: "Download the release", href: "https://github.com/NathanKneT/psvr2-handtrack/releases/latest" },
+      ],
+      problem:
+        "Can the PS VR2’s own cameras track hands on PC well enough for OpenXR apps, without changing the apps or PSVR2Toolkit?",
+      role: "I wrote the tracker in Python, and the OpenXR API layer and the SteamVR driver in C++. So far it has only been tested on my own setup.",
+      points: [
+        {
+          figure: "joints",
+          title: "The hand model finds 21 points. OpenXR asks for 26 joints.",
+          body: "MediaPipe’s palm detector and landmark model run on ONNX Runtime, once for each camera. The two views are then triangulated with each camera’s fisheye calibration. OpenXR’s hand has five joints the model does not give, the palm and a metacarpal joint for each finger except the thumb. The tracker places them from the wrist and the knuckles.",
+        },
+        {
+          figure: "block",
+          title: "Tracker and layer share one block of 2,160 bytes.",
+          body: "The tracker is a Python process. The layer is a DLL that the OpenXR loader loads into each app. They share one named block of memory with a fixed layout. A counter stays odd while the tracker writes, so the layer tries again instead of reading half a frame.",
+        },
+        {
+          figure: "latency",
+          title: "Hands are published 27 to 34 ms after the camera exposure.",
+          body: "The tracker opens the PS VR2 driver’s own frame buffer read-only and gets each frame about 20 ms after exposure. Each sample keeps its exposure time, and the layer places the hands with the head pose of that moment, so turning the head does not smear them. A hand older than 100 ms is reported as lost.",
+        },
+      ],
+      result: {
+        title: `Version ${latestVersion("psvr2-handtrack")} is out on GitHub.`,
+        body: "OpenXR apps get both hands at 60 fps. The hands have to stay in view of the bottom cameras, and a resting hand can read as a pinch.",
+      },
+      actions: [
+        { label: "View source", href: "https://github.com/NathanKneT/psvr2-handtrack" },
+        { label: "Download the release", href: "https://github.com/NathanKneT/psvr2-handtrack/releases/latest" },
+      ],
+    },
+    stack: ["Python", "C++", "OpenXR", "OpenVR", "ONNX Runtime", "OpenCV", "NumPy", "MediaPipe"],
+    status: "active",
+    results: [
+      {
+        value: "27–34 ms",
+        label: "from camera exposure to published hands on one PC, about 45 ms next to a heavy VR app",
+        sourceUrl: "https://github.com/NathanKneT/psvr2-handtrack#performance",
+      },
+      {
+        value: "60 fps",
+        label: "with two hands tracked, on about 2.5 CPU cores",
+        sourceUrl: "https://github.com/NathanKneT/psvr2-handtrack#performance",
+      },
+      {
+        value: latestVersion("psvr2-handtrack"),
+        label: `public release, ${formatDay(latestRelease("psvr2-handtrack").publishedAt)}`,
+        sourceUrl: "https://github.com/NathanKneT/psvr2-handtrack/releases/latest",
+      },
+    ],
+    visual: "tracking",
+    cover: {
+      image: "/evidence/psvr2-handtrack-demo-loop-poster.jpg",
+      width: 640,
+      height: 294,
+      alt: "The two bottom cameras of a PS VR2, side by side in grey, with both tracked hands drawn over them",
+      loop: {
+        webm: "/evidence/psvr2-handtrack-demo-loop.webm",
+        mp4: "/evidence/psvr2-handtrack-demo-loop.mp4",
+      },
+    },
+    sourceUrl: "https://github.com/NathanKneT/psvr2-handtrack",
+    demoUrl: "https://github.com/NathanKneT/psvr2-handtrack/releases/latest",
+    demoLabel: "Download the release",
     year: "2026",
   },
   {
@@ -692,6 +926,8 @@ export const caseStudyOrder: ProjectSlug[] = [
   "duskonvita",
   "cloudpunk-vrevival",
   "vrtrakill",
+  "sulfur-vr",
+  "psvr2-handtrack",
   "rtht-3d",
   "conversational-agents-course",
   "kororo",

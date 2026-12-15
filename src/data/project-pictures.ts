@@ -14,6 +14,8 @@ export const caseThumbnails: Partial<Record<ProjectSlug, ResponsiveImage>> = {
   duskonvita: images.caseDuskonvitaOrdon,
   kororo: images.caseKororoPoster,
   "rtht-3d": images.caseRthtPoster,
+  "sulfur-vr": images.caseSulfurPistolsPoster,
+  "psvr2-handtrack": images.caseHandtrackPoster,
   "conversational-agents-course": images.caseCourseTeaching,
 }
 

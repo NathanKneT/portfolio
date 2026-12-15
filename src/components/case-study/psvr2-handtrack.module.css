@@ -1,0 +1,330 @@
+/* psvr2-handtrack's figures (psvr2-handtrack.tsx). Plate, caption and container queries from the chart
+   shell (global.css); one data hue (--data-5) for what the figure is about, never colour alone (placed
+   joints say "placed", the measured range is a bar where the others are dots). */
+
+.inlineCode {
+  padding: 0;
+  color: var(--text-2);
+  background: none;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 12px;
+}
+
+.partLabel {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
+/* ---- Critical point 1: the 26 joints ---- */
+
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  margin: 0 0 16px;
+  padding: 0;
+  color: var(--text-2);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  list-style: none;
+}
+
+.key li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.keyCopied,
+.keyPlaced {
+  display: inline-flex;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  font-size: var(--fs-micro);
+  font-variant-numeric: tabular-nums;
+}
+
+.keyCopied {
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+}
+
+.keyPlaced {
+  border: 2px solid var(--data-5);
+}
+
+.joints {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.joints th,
+.joints td {
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.joints tr:last-child th,
+.joints tr:last-child td {
+  border-bottom: 1px solid var(--line);
+}
+
+.joints th {
+  width: 120px;
+  padding-right: 16px;
+  color: var(--text-2);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  line-height: var(--lh-small);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row li {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+}
+
+.row .placed {
+  padding: 5px 9px;
+  border: 2px solid var(--data-5);
+}
+
+.jointName {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: var(--fs-micro);
+  line-height: var(--lh-micro);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jointFrom {
+  color: var(--text);
+  font-size: var(--fs-small);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  line-height: var(--lh-small);
+}
+
+.placed .jointFrom {
+  color: var(--text-2);
+  font-weight: 400;
+}
+
+@container chart (max-width: 640px) {
+  .joints th,
+  .joints td {
+    display: block;
+  }
+
+  .joints th {
+    width: auto;
+    padding: 8px 0 4px;
+  }
+
+  .joints td {
+    padding: 0 0 8px;
+    border-top: 0;
+  }
+
+  .joints tr:last-child th {
+    border-bottom: 0;
+  }
+
+  .row {
+    grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  }
+}
+
+/* ---- Critical point 2: the block, to scale ---- */
+
+.strip {
+  display: flex;
+  height: 36px;
+  gap: 2px;
+  margin-bottom: 8px;
+}
+
+.strip > span {
+  min-width: 0;
+  flex-basis: 0;
+  box-sizing: border-box;
+}
+
+/* The 32-byte header is 1.5 % of the block: never thinner than a visible sliver. */
+.strip > .header {
+  min-width: 4px;
+  background: var(--line-strong);
+}
+
+.hand {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 0 12px;
+  color: var(--text);
+  border: 2px solid var(--data-5);
+  font-size: var(--fs-caption);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--lh-caption);
+  white-space: nowrap;
+}
+
+.joint {
+  border: 1px solid var(--data-5);
+}
+
+.headerNote {
+  margin: 0 0 24px;
+  color: var(--muted);
+  font-size: var(--fs-micro);
+  line-height: 18px;
+}
+
+.writer {
+  margin-top: 28px;
+}
+
+.reader {
+  max-width: 680px;
+  margin: 14px 0 0;
+  color: var(--text-2);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+}
+
+/* ---- Critical point 3: the timeline ---- */
+
+.timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lane,
+.axis {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 20px;
+  align-items: center;
+}
+
+.lane {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+
+.lane:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.laneLabel {
+  display: flex;
+  flex-direction: column;
+  color: var(--text-2);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+}
+
+.laneValue {
+  color: var(--muted);
+  font-size: var(--fs-caption);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--lh-caption);
+}
+
+.track {
+  position: relative;
+  height: 20px;
+  border-left: 1px solid var(--line-strong);
+}
+
+.dot {
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--text-2);
+  transform: translate(-50%, -50%);
+}
+
+.range {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  min-width: 4px;
+  background: var(--data-5);
+}
+
+/* The 100 ms limit: a thin line on every lane, drawn in full on its own. */
+.stale {
+  position: absolute;
+  top: -10px;
+  bottom: -10px;
+  width: 0;
+  border-left: 1px dashed var(--line-strong);
+}
+
+.staleMarked {
+  border-left: 2px solid var(--muted);
+}
+
+.axis {
+  margin-top: 6px;
+}
+
+.axisTicks {
+  position: relative;
+  height: 36px;
+}
+
+.axisTicks > span {
+  position: absolute;
+  top: 0;
+  color: var(--muted);
+  font-size: var(--fs-micro);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--lh-micro);
+  transform: translateX(-50%);
+}
+
+.axisTicks > .axisUnit {
+  top: 18px;
+  left: 0;
+  transform: none;
+  white-space: nowrap;
+}
+
+@container chart (max-width: 640px) {
+  .lane,
+  .axis {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .axisSpacer {
+    display: none;
+  }
+}
