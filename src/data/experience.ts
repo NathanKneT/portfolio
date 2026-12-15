@@ -244,7 +244,7 @@ const highlightTexts = (id: RoleId, topics: string[]) =>
 // migration (taken off the home page, 2026-11-20); the sentence stays above for the resume.
 export const careerHighlights: Record<CareerEntryId, { proof: string; panel: string[] }> = {
   rokken: {
-    proof: "Current role · computer-vision product, GPU scheduler",
+    proof: "Current role",
     panel: [
       "At Rokken I write the spec with each client and make the product decisions. I build it myself in Next.js and FastAPI on PostgreSQL and set up the AWS infrastructure, and it has to hold up when several clients run GPU work at once.",
     ],
