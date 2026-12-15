@@ -12,7 +12,7 @@ import {
   teaching,
 } from "../data/experience"
 import { engineeringPath, getProject, projectPath, statusLabel } from "../data/projects"
-import { leadership, resumeHeadline, resumeParts, resumeProfile, selectedProjects } from "../data/resume"
+import { resumeHeadline, resumeParts, resumeProfile, selectedProjects } from "../data/resume"
 import * as page from "../components/page/page.module.css"
 import * as styles from "../components/resume/resume.module.css"
 
@@ -214,15 +214,6 @@ const ResumePage = () => (
             </article>
           )
         })}
-      </Part>
-
-      <Part id="leadership" title={resumeParts.leadership}>
-        {leadership.map((entry) => (
-          <div className={styles.entry} key={entry.name}>
-            <EntryHead name={entry.name} />
-            <p className={styles.text}>{entry.text}</p>
-          </div>
-        ))}
         <div className={`${styles.links} ${styles.closing}`}>
           <InLink href={engineeringPath}>View engineering projects</InLink>
           <InLink href="/contact/">Contact Nathan</InLink>

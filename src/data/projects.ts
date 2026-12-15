@@ -391,20 +391,6 @@ export const projects: Project[] = [
     demoUrl: "https://github.com/NathanKneT/VRTRAKILL/releases/latest",
     demoLabel: "Download the mod",
     year: "2026",
-    // Checked on 2026-12-15. The issues are all from players (no issue of mine in the list).
-    coverage: [
-      {
-        label: "Thanks from the original VRTRAKILL author",
-        href: "https://github.com/whateverusername0/VRTRAKILL/issues/216#issuecomment-7271414796",
-        date: "2026-11-30",
-      },
-      {
-        label: "Bug reports and ideas from players on GitHub",
-        href: "https://github.com/NathanKneT/VRTRAKILL/issues?q=is%3Aissue",
-        date: "2026-12-15",
-        asOf: true,
-      },
-    ],
   },
   {
     slug: "duskonvita",

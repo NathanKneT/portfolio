@@ -17,7 +17,6 @@ export const resumeParts = {
   teaching: "Teaching",
   education: "Education",
   projects: "Selected engineering projects",
-  leadership: "Leadership & creative practice",
 }
 
 export const resumeProfile =
@@ -64,18 +63,6 @@ export const selectedProjects: Array<{
   },
 ]
 
-export const leadership: Array<{ name: string; text: string }> = [
-  {
-    name: "MIAGE Student Association — President",
-    text: "Led student initiatives and coordinated technical workshops and events.",
-  },
-  {
-    // The PDF links this entry to the site because its name starts with "Photography" (build-resume-pdf.mjs).
-    name: "Photography",
-    text: "Shot portrait, urban, night and live-performance series.",
-  },
-]
-
 /**
  * Every word the resume page prints, its headings and data included (not its buttons and links).
  * The engineering filter says a name "is not on my resume" only when it is nowhere in here.
@@ -111,7 +98,6 @@ export const resumeText = () =>
         ...entry.bullets,
       ]
     }),
-    ...leadership.flatMap((entry) => [entry.name, entry.text]),
   ]
     .filter(Boolean)
     .join("\n")

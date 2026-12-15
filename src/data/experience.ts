@@ -462,7 +462,7 @@ export const skillGroups: SkillGroup[] = [
       { name: "Harmony", usedIn: ["cloudpunk-vrevival", "vrtrakill", "sulfur-vr"] },
       { name: "OpenVR", usedIn: ["cloudpunk-vrevival", "vrtrakill", "sulfur-vr", "psvr2-handtrack"] },
       // Project pages only for now: in the resume and About lists they would need the resume PDF rebuilt.
-      { name: "OpenXR", usedIn: ["psvr2-handtrack"], detail: true },
+      { name: "OpenXR", usedIn: ["psvr2-handtrack"] },
       // RTHT-3D drives a Blender scene; SULFUR VR's wrist gear is built by Blender scripts (tools/blender/).
       { name: "Blender", usedIn: ["rtht-3d", "sulfur-vr"], detail: true },
       { name: "GXM", usedIn: ["duskonvita"] },

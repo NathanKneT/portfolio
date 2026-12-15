@@ -134,7 +134,7 @@ const linkLine = (label, href) => para("LK", [bold(`${label}:`), reg(" "), link(
 export const parts = { para, block, heading, bold, reg, link, linkLine, bullets }
 
 export const buildResume = (data) => {
-  const { education, getProject, leadership, mainSkillGroups, resumeHeadline, resumeProfile, roles } = data
+  const { education, getProject, mainSkillGroups, resumeHeadline, resumeProfile, roles } = data
   const { selectedProjects, skillLine, spokenLanguages, statusLabel, teaching } = data
 
   const header = {
@@ -214,18 +214,6 @@ export const buildResume = (data) => {
     }),
   )
 
-  section(
-    "Leadership & creative practice",
-    ...leadership.map((entry) =>
-      block(
-        para("LD", [
-          bold(`${plain(entry.name)}:`),
-          reg(` ${plain(entry.text)}`),
-          ...(entry.name.startsWith("Photography") ? [reg(" "), link("https://nathanglhf.com/")] : []),
-        ]),
-      ),
-    ),
-  )
 
   return { header, sections }
 }
