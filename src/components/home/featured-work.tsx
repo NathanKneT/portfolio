@@ -44,7 +44,7 @@ const cardPictures: Partial<Record<ProjectSlug, { image: ResponsiveImage; alt: s
   },
   duskonvita: {
     image: images.caseDuskonvitaOrdon,
-    alt: "Twilight Princess running natively on a PS Vita 1000, in Ordon village",
+    alt: "A PS Vita 1000 running DuskOnVita, with a village scene on screen",
     position: "50% 50%",
   },
 }
