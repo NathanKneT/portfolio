@@ -1,3 +1,5 @@
+import { formatDay, latestRelease, latestVersion } from "./stats"
+
 export type ProjectStatus = "active" | "completed" | "prototype" | "archived"
 
 export type ProjectSlug =
@@ -229,7 +231,7 @@ export const projects: Project[] = [
         },
       ],
       result: {
-        title: "Version 0.3.0 is out on GitHub.",
+        title: `Version ${latestVersion("CloudpunkVRevival")} is out on GitHub.`,
         body: "Cloudpunk plays in VR through SteamVR. It is tested on one Steam build of the game.",
       },
       actions: [
@@ -241,11 +243,11 @@ export const projects: Project[] = [
     stack: ["C#", "Unity (IL2CPP)", "BepInEx", "Harmony", "OpenVR"],
     status: "active",
     result:
-      "Version 0.3.0 is out on GitHub. Cloudpunk plays in VR through SteamVR, with a cockpit you fly with your hands, first person on foot, and PS VR2 adaptive triggers and eye select through the PSVR2 Toolkit. It is tested on one Steam build of the game. The test harness is public, with 55 regression scenarios plus probes and filming tools.",
+      `Version ${latestVersion("CloudpunkVRevival")} is out on GitHub. Cloudpunk plays in VR through SteamVR, with a cockpit you fly with your hands, first person on foot, and PS VR2 adaptive triggers and eye select through the PSVR2 Toolkit. It is tested on one Steam build of the game. The test harness is public, with 55 regression scenarios plus probes and filming tools.`,
     results: [
       {
-        value: "0.3.0",
-        label: "public release, 20 Nov 2026",
+        value: latestVersion("CloudpunkVRevival"),
+        label: `public release, ${formatDay(latestRelease("CloudpunkVRevival").publishedAt)}`,
         sourceUrl: "https://github.com/NathanKneT/CloudpunkVRevival/releases/latest",
       },
       {
@@ -282,7 +284,7 @@ export const projects: Project[] = [
     track: "side",
     summary:
       "A VR mod that makes ULTRAKILL playable with motion controllers on the game’s current Steam version, through SteamVR.",
-    // Latest release v2.0.3 (15 Nov 2026). The 18 test hooks are the table of docs/BUILDING.md#test-hooks.
+    // The version is the latest release (src/data/stats.ts). The 18 test hooks are the table of docs/BUILDING.md#test-hooks.
     caseStudy: {
       kind: "Side project",
       links: [
@@ -310,7 +312,7 @@ export const projects: Project[] = [
         },
       ],
       result: {
-        title: "Version 2.0.3 is out on GitHub.",
+        title: `Version ${latestVersion("VRTRAKILL")} is out on GitHub.`,
         body: "It runs through SteamVR, and the same install starts flat when SteamVR is off.",
       },
       actions: [
@@ -342,7 +344,7 @@ export const projects: Project[] = [
       },
     ],
     result:
-      "Version 2.0.3 is out on GitHub with signed releases and a one-click installer. It runs through SteamVR, with controller layouts for PS VR2, Quest, Index, Steam Frame, Pico, Vive and WMR, and the same install starts flat when SteamVR is off.",
+      `Version ${latestVersion("VRTRAKILL")} is out on GitHub with signed releases and a one-click installer. It runs through SteamVR, with controller layouts for PS VR2, Quest, Index, Steam Frame, Pico, Vive and WMR, and the same install starts flat when SteamVR is off.`,
     visual: "vr",
     cover: {
       image: "/evidence/vrtrakill-shotgun.jpg",
@@ -405,7 +407,7 @@ export const projects: Project[] = [
       ],
       result: {
         title: "On the Hyrule Field bridge, 18.3 FPS became 29.1.",
-        body: "The same six places, measured on 5 November and again on 10 and 11 November. Version 0.9.0 boots from the player’s own disc image, plays the opening in Ordon and saves on a real PS Vita 1000.",
+        body: `The same six places, measured on 5 November and again on 10 and 11 November. Version ${latestVersion("DuskOnVita")} boots from the player’s own disc image, plays the opening in Ordon and saves on a real PS Vita 1000.`,
       },
       actions: [
         { label: "View source", href: "https://github.com/NathanKneT/DuskOnVita" },
@@ -441,7 +443,7 @@ export const projects: Project[] = [
       },
     ],
     result:
-      "Version 0.9.0 boots from the player’s own disc image, plays the opening in Ordon and saves on a real PS Vita 1000. On the console, the Hyrule Field bridge went from 18.3 to 29.1 FPS; the busiest places still run at 10 to 19 FPS against the original 30.",
+      `Version ${latestVersion("DuskOnVita")} boots from the player’s own disc image, plays the opening in Ordon and saves on a real PS Vita 1000. On the console, the Hyrule Field bridge went from 18.3 to 29.1 FPS; the busiest places still run at 10 to 19 FPS against the original 30.`,
     visual: "port",
     cover: {
       image: "/evidence/duskonvita-livearea.png",
