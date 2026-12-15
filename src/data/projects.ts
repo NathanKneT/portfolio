@@ -233,7 +233,7 @@ export const projects: Project[] = [
       points: [
         {
           figure: "bytes",
-          title: "The patch adds one string and copies every other byte unchanged.",
+          title: "The patch changes one list in globalgamemanagers and copies the rest of the file as it is.",
           body: "Cloudpunk is a Unity 2018 game with no VR support and no source. Before the game loads, a patch adds “OpenVR” to the engine’s list of VR devices in one settings file. The game’s own cameras and input library then do the rest, driven by the headset.",
         },
         {

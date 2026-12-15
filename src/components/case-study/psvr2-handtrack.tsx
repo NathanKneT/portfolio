@@ -67,7 +67,7 @@ export const JointsFigure = ({ title }: { title: string }) => (
             <td>
               <ul className={styles.row}>
                 {row.joints.map((joint) => (
-                  <li key={joint.name} className={joint.from === undefined ? styles.placed : styles.copied}>
+                  <li key={joint.name} className={joint.from === undefined ? styles.placed : undefined}>
                     <span className={styles.jointName}>{joint.name}</span>
                     <span className={styles.jointFrom}>
                       {joint.from === undefined ? "placed" : joint.from}

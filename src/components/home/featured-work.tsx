@@ -36,7 +36,7 @@ const VRTRAKILL_PARRY: Loop = {
   image: "/evidence/vrtrakill-parry-poster.jpg",
   width: 960,
   height: 540,
-  alt: "VRTRAKILL with PS VR2 eye tracking: the player parries an enemy by looking at it",
+  alt: "VRTRAKILL with PS VR2 eye tracking. A parried projectile flies back to the enemy the player looks at.",
   loop: { webm: "/evidence/vrtrakill-parry.webm", mp4: "/evidence/vrtrakill-parry.mp4" },
 }
 
@@ -54,8 +54,8 @@ type HomeCase = { line?: string; figure?: Figure; more?: string }
 
 const homeCase: Partial<Record<ProjectSlug, (project: Project) => HomeCase>> = {
   duskonvita: (project) => ({
-    figure: { value: resultValue(project), label: "Open-field bridge scene on the console, 5 to 11 Nov" },
-    more: "Read how the renderer fits the frame budget",
+    figure: { value: resultValue(project), label: "Open-field bridge scene on the console, 5 to 11 Nov 2026" },
+    more: "Read how the renderer was profiled on the console",
   }),
   "cloudpunk-vrevival": (project) => ({
     line: "Cockpit flown with your hands, first person on foot, with bindings for the main SteamVR headsets.",

@@ -63,7 +63,7 @@ export const BytesFigure = ({ title }: { title: string }) => (
   <CaseFigure
     label={title}
     className={styles.files}
-    caption="The patch puts “OpenVR” first in the device list and writes the list back into the BuildSettings object. Every other object is copied unchanged."
+    caption="The patch puts “OpenVR” first in the device list and writes the list back into the BuildSettings object. Other objects are copied as they are."
   >
     <FileLines file={patchExcerpt} label="GlobalGameManagersPatch.cs, lines 65 to 77" />
   </CaseFigure>
@@ -141,7 +141,7 @@ export const ScenariosFigure = ({ title }: { title: string }) => (
   <CaseFigure
     label={title}
     className={styles.files}
-    caption="The first of the regression scenarios, run against a null headset."
+    caption="The first scenario file, replayed on SteamVR’s null headset driver."
     source={{ label: "tests/steps", href: scenariosSource }}
   >
     <FileLines file={bootSteps} label="tests/steps/01-boot.txt, the whole file" />
@@ -157,7 +157,7 @@ export const ScenariosFigure = ({ title }: { title: string }) => (
             sizes={SHOT_SIZES}
           />
         </span>
-        <figcaption>The capture these lines save. A developer command places the hands, with no controller.</figcaption>
+        <figcaption>The capture saved by these lines. A developer command places the hands, so no controller is needed.</figcaption>
       </figure>
     </div>
   </CaseFigure>
