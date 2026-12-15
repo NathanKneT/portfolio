@@ -1,22 +1,18 @@
 import React from "react"
-import { Link } from "gatsby"
+import CopyEmail from "../contact/copy-email"
 import * as home from "./home.module.css"
 import * as styles from "./contact-block.module.css"
 
-const EMAIL = "nathan.rihet06@gmail.com"
-
 type ContactBlockProps = {
   // Another page's own question and buttons (the engineering page's, on its board). Without them,
-  // the home page's block: its question, the button and the address.
-  eyebrow?: string
+  // the home page's block: its question, then the address in plain text with a copy button.
   title?: string
   headingId?: string
   actions?: React.ReactNode
 }
 
-/** The page's last block: one question, the button, and the address in plain sight (design-phase.md §6). */
+/** The page's last block: one question, and the address in plain sight with a button that copies it. */
 const ContactBlock = ({
-  eyebrow = "Let’s connect",
   title = "Interested in technical and creative collaboration?",
   headingId = "contact-heading",
   actions,
@@ -26,21 +22,11 @@ const ContactBlock = ({
     className={`${home.section} ${styles.contact}`}
     aria-labelledby={headingId}
   >
-    <p className="eyebrow">{eyebrow}</p>
     <h2 id={headingId} className={styles.title}>
       {title}
     </h2>
     <div className={styles.actions}>
-      {actions ?? (
-        <>
-          <Link className={`button button-primary ${styles.button}`} to="/contact/">
-            Start a conversation
-          </Link>
-          <a className={`text-link ${styles.email}`} href={`mailto:${EMAIL}`}>
-            {EMAIL}
-          </a>
-        </>
-      )}
+      {actions ?? <CopyEmail className={styles.email} />}
     </div>
   </section>
 )

@@ -3,14 +3,12 @@ import { jsx, get } from "theme-ui"
 import { Link } from "gatsby"
 import * as React from "react"
 import Logo from "../icons/logo"
-import useSiteMetadata from "../hooks/use-site-metadata"
 import useJodieConfig from "../hooks/use-jodie-config"
 import Navigation from "./navigation"
 
 type SidebarProps = { bg: string }
 
 const Sidebar = ({ bg }: SidebarProps) => {
-  const { siteTitle } = useSiteMetadata()
   const { basePath } = useJodieConfig()
   const [isNavigationOpen, setIsNavigationOpen] = React.useState(false)
 
@@ -44,15 +42,10 @@ const Sidebar = ({ bg }: SidebarProps) => {
       }}
       data-testid="sidebar"
     >
-      <Link
-        to={basePath}
-        aria-label={`NR. — ${siteTitle}, Back to Home`}
-        sx={{
-          color: `#111116`,
-          width: [`3rem`, `4rem`, `4.5rem`, `5rem`],
-        }}
-      >
+      {/* The name, as it reads: the link's name starts with the words on screen (WCAG 2.5.3). */}
+      <Link to={basePath} className="site-name-link">
         <Logo />
+        <span className="visually-hidden">, home page</span>
       </Link>
       <button
         className="mobile-nav-toggle"
@@ -67,7 +60,7 @@ const Sidebar = ({ bg }: SidebarProps) => {
         <span aria-hidden="true" />
         <span aria-hidden="true" />
       </button>
-      <div sx={{ py: 4, display: [`none`, `none`, `none`, `block`] }} />
+      <div sx={{ py: 3, display: [`none`, `none`, `none`, `block`] }} />
       <Navigation
         bg={bg}
         id="primary-navigation"

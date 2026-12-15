@@ -138,14 +138,13 @@
   border-top: 1px solid var(--line);
 }
 
-.eyebrow {
+/* "Problem", "My part", "Constraints": a small label in sentence case, no capitals. */
+.factLabel {
   margin: 0;
   color: var(--muted);
-  font-size: var(--fs-micro);
-  font-weight: var(--weight-label);
-  line-height: var(--lh-micro);
-  letter-spacing: var(--ls-eyebrow);
-  text-transform: uppercase;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  line-height: var(--lh-caption);
 }
 
 /* ---- Overview: the picture and the stack on the left, problem, role and constraints on the right ---- */

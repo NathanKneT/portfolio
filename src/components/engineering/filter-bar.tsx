@@ -53,7 +53,7 @@ const FilterBar = ({ filter }: { filter: TechFilter }) => {
   return (
     <section className={styles.filterBar} aria-labelledby="filter-heading">
       <div className={styles.filterText}>
-        <p className="eyebrow">Filtered by technology</p>
+        <p className={styles.filterLabel}>Filtered by technology</p>
         {/* Takes the focus when a link of this plate leaves the page with the filter it belonged to. */}
         <h2 id="filter-heading" className={styles.filterTitle} tabIndex={-1}>
           {filter.name}

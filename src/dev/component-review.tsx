@@ -184,7 +184,7 @@ const ComponentReview = () => (
       </header>
 
       <section aria-labelledby="review-tokens">
-        <SectionHead id="review-tokens" eyebrow="Tokens" title="Colour and type">
+        <SectionHead id="review-tokens" title="Colour and type">
           <p>Amber means “now”. Eyebrows are grey. The six data hues keep their order.</p>
         </SectionHead>
         <div className="review-stack">
@@ -244,7 +244,6 @@ const ComponentReview = () => (
       <section aria-labelledby="review-head">
         <SectionHead
           id="review-head"
-          eyebrow="SectionHead"
           title="Selected work"
           link={{ to: engineeringPath, label: "View all engineering work" }}
         />
@@ -252,7 +251,7 @@ const ComponentReview = () => (
       </section>
 
       <section aria-labelledby="review-results">
-        <SectionHead id="review-results" eyebrow="ResultStrip" title="Key figures, from projects.ts" />
+        <SectionHead id="review-results" title="Key figures, from projects.ts" />
         <div className="review-stack">
           {withResults.map((project) => (
             <div key={project.slug}>
@@ -264,7 +263,7 @@ const ComponentReview = () => (
       </section>
 
       <section aria-labelledby="review-stacked">
-        <SectionHead id="review-stacked" eyebrow="StackedBar" title="One bar, to scale, against a budget" />
+        <SectionHead id="review-stacked" title="One bar, to scale, against a budget" />
         <div className="review-stack">
           <StackedBar
             title="One frame took 154 ms. The game needs 33."
@@ -291,7 +290,7 @@ const ComponentReview = () => (
       </section>
 
       <section aria-labelledby="review-dumbbell">
-        <SectionHead id="review-dumbbell" eyebrow="Dumbbell" title="Before and after, each item against itself" />
+        <SectionHead id="review-dumbbell" title="Before and after, each item against itself" />
         <div className="review-stack">
           <Dumbbell
             title="On the Hyrule Field bridge, 18.3 FPS became 29.1."
@@ -324,7 +323,7 @@ const ComponentReview = () => (
       </section>
 
       <section aria-labelledby="review-scatter">
-        <SectionHead id="review-scatter" eyebrow="RunScatter" title="Every measurement, by date" />
+        <SectionHead id="review-scatter" title="Every measurement, by date" />
         <RunScatter
           title="Every console run is in the log."
           sub={`${benchmarkRuns.length} runs on a PS Vita 1000, from 22 October to 13 November 2026. ${rejectedCount} were rejected.`}
@@ -367,7 +366,7 @@ const ComponentReview = () => (
       </section>
 
       <section aria-labelledby="review-media">
-        <SectionHead id="review-media" eyebrow="LoopVideo and Picture" title="Media on a budget">
+        <SectionHead id="review-media" title="Media on a budget">
           <p>
             A loop shows its poster first, loads and plays only on screen, and has a pause button. With reduced
             motion it stays on the poster until asked.

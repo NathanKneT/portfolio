@@ -39,7 +39,7 @@ const Projects: React.FC<PageProps<PhotographyProjectsProps>> = ({
 }) => (
   <Layout>
     <div className={`portfolio-page ${page.page}`}>
-      <PageHeader eyebrow="Visual practice" title="Photography">
+      <PageHeader title="Photography">
         <p className={page.lede}>
           My photography covers portraits, cities and live events across France, Canada and Japan.
         </p>

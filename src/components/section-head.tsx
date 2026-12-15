@@ -5,8 +5,6 @@ type SectionHeadProps = {
   // Goes on the heading: point the section's aria-labelledby at it.
   id: string
   title: string
-  // Small grey line above the title.
-  eyebrow?: string
   // Text link on the right (under the title on a phone). Internal paths use Gatsby's Link.
   link?: { to: string; label: string }
   as?: "h2" | "h3"
@@ -18,11 +16,13 @@ type SectionHeadProps = {
 
 const isInternal = (to: string) => to.startsWith("/") && !to.startsWith("//")
 
-/** The head of a section: grey eyebrow, title, optional link on the right. */
-const SectionHead = ({ id, title, eyebrow, link, as: Heading = "h2", children, focusable }: SectionHeadProps) => (
+/**
+ * The head of a section: the title, an optional link on the right. No capitals over the title: the
+ * title says what the section is.
+ */
+const SectionHead = ({ id, title, link, as: Heading = "h2", children, focusable }: SectionHeadProps) => (
   <div className="section-head">
     <div className="section-head-text">
-      {eyebrow && <p className="eyebrow">{eyebrow}</p>}
       <Heading id={id} className="section-head-title" tabIndex={focusable ? -1 : undefined}>
         {title}
       </Heading>

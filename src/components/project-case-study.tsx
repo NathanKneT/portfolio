@@ -66,14 +66,14 @@ const ProjectCaseStudy = ({ project, lead, figures, resultFigure }: ProjectCaseS
   const facts = (
     <div className={styles.facts}>
       <div>
-        <p className={styles.eyebrow}>{roleIsLead ? "My part" : "Problem"}</p>
+        <p className={styles.factLabel}>{roleIsLead ? "My part" : "Problem"}</p>
         {study.problem && <p className={styles.question}>{study.problem}</p>}
         <p className={roleIsLead ? styles.question : styles.role}>{study.role}</p>
         {!lead && <p className={styles.stack}>{project.stack.join(" · ")}</p>}
       </div>
       {study.constraints && (
         <div>
-          <h2 className={styles.eyebrow} id="constraints-title">
+          <h2 className={styles.factLabel} id="constraints-title">
             Constraints
           </h2>
           <ul className={styles.constraints} aria-labelledby="constraints-title">
@@ -152,7 +152,6 @@ const ProjectCaseStudy = ({ project, lead, figures, resultFigure }: ProjectCaseS
 
         {study.result ? (
           <section className={styles.section} aria-labelledby="outcome-title">
-            <p className={styles.eyebrow}>Result</p>
             <h2 className={styles.pointTitle} id="outcome-title">
               {study.result.title}
             </h2>

@@ -29,6 +29,11 @@
   margin-top: 24px;
 }
 
+/* The address and its copy button, under "Prefer email?" (copy-email.tsx). */
+.email {
+  margin: 4px 0 8px;
+}
+
 .channelLink {
   color: var(--text);
   text-decoration: underline;
