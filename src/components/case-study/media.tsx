@@ -20,7 +20,7 @@ export type Loop = ProjectCover & {
   poster: { image: ResponsiveImage; sizes: string }
 }
 
-export const loops: Record<"cloudpunk" | "kororo" | "vrtrakill" | "rtht", Loop> = {
+export const loops: Record<"cloudpunk" | "kororo" | "vrtrakill" | "rtht" | "sulfur" | "sulfurRosary" | "handtrack", Loop> = {
   cloudpunk: {
     image: "/evidence/cloudpunk-cockpit-poster-640.jpg",
     width: 640,
@@ -57,5 +57,34 @@ export const loops: Record<"cloudpunk" | "kororo" | "vrtrakill" | "rtht", Loop> 
     alt: "RTHT-3D demo: two hands in front of a webcam move objects in Blender",
     loop: { webm: "/evidence/rtht-3d-demo.webm", mp4: "/evidence/rtht-3d-demo.mp4" },
     poster: { image: images.caseRthtPoster, sizes: PLATE_SIZES },
+  },
+  // SULFUR VR: the repository's GIFs (docs/media/dual-pistols.gif, 3 s; docs/media/rosary.gif, 3.5 s), 540 × 304
+  // at 12 frames a second, silent. Each loop starts a few frames in (8 and 12), where the hands are in view;
+  // the frames before are moved to the end, so the loop is the GIF's own. VP9 CRF 36, H.264 veryslow CRF 24.
+  sulfur: {
+    image: "/evidence/sulfur-vr-pistols-poster-540.jpg",
+    width: 540,
+    height: 304,
+    alt: "SULFUR in VR: a pistol in each hand, aimed at a skeleton in a cave",
+    loop: { webm: "/evidence/sulfur-vr-pistols-loop.webm", mp4: "/evidence/sulfur-vr-pistols-loop.mp4" },
+    poster: { image: images.caseSulfurPistolsPoster, sizes: LEAD_SIZES },
+  },
+  sulfurRosary: {
+    image: "/evidence/sulfur-vr-rosary-poster-540.jpg",
+    width: 540,
+    height: 304,
+    alt: "SULFUR in VR: the weapon rosary open above the hand, five medallions in an arc, the one in hand haloed",
+    loop: { webm: "/evidence/sulfur-vr-rosary-loop.webm", mp4: "/evidence/sulfur-vr-rosary-loop.mp4" },
+    poster: { image: images.caseSulfurRosaryPoster, sizes: PLATE_SIZES },
+  },
+  // psvr2-handtrack: the repository's docs/demo.gif as it is, 11.6 s, 640 × 294 at 12.5 frames a second,
+  // silent. VP9 CRF 36, H.264 veryslow CRF 24.
+  handtrack: {
+    image: "/evidence/psvr2-handtrack-demo-poster-640.jpg",
+    width: 640,
+    height: 294,
+    alt: "The two bottom cameras of a PS VR2, side by side in grey, with both tracked hands drawn over them",
+    loop: { webm: "/evidence/psvr2-handtrack-demo-loop.webm", mp4: "/evidence/psvr2-handtrack-demo-loop.mp4" },
+    poster: { image: images.caseHandtrackPoster, sizes: LEAD_SIZES },
   },
 }
