@@ -27,7 +27,6 @@ const jobs = [
   // Case studies: the lead images that were over budget as they were (149, 255 and 198 KB).
   { id: "caseDuskonvitaOrdon", source: "static/evidence/duskonvita-ordon.jpg", out: "evidence/duskonvita-ordon", widths: [480, 960, 1440] },
   // A screenshot of an interface: full colour resolution, so thin coloured text stays sharp.
-  { id: "caseNarrativeEditor", source: "static/evidence/narrative-forge-editor.png", out: "evidence/narrative-forge-editor", widths: [480, 960, 1440], avif: { quality: 60, chromaSubsampling: "4:4:4" } },
   { id: "caseCourseTeaching", source: "static/evidence/conversational-agents-teaching.jpg", out: "evidence/conversational-agents-teaching", widths: [480, 960, 1440] },
   // Case study pages (work package 3). Lead image of VRTRAKILL, then the pictures beside the figures.
   { id: "caseVrtrakillShotgun", source: "static/evidence/vrtrakill-shotgun.jpg", out: "evidence/vrtrakill-shotgun", widths: [480, 960] },

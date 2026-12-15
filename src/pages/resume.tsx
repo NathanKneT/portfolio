@@ -11,7 +11,7 @@ import {
   spokenLanguages,
   teaching,
 } from "../data/experience"
-import { engineeringPath, getProject, projectPath, statusLabel } from "../data/projects"
+import { engineeringPath, getProject, hasCaseStudy, projectPath, statusLabel } from "../data/projects"
 import { resumeHeadline, resumeParts, resumeProfile, selectedProjects } from "../data/resume"
 import * as page from "../components/page/page.module.css"
 import * as styles from "../components/resume/resume.module.css"
@@ -154,9 +154,10 @@ const ResumePage = () => (
               place={role.location}
             />
             <Bullets items={role.highlights.map((highlight) => highlight.text)} />
-            {role.projects && (
+            {/* Its case studies; a project without one (DocsRetriever, archived) has no link. */}
+            {role.projects?.some((slug) => hasCaseStudy(getProject(slug))) && (
               <div className={styles.links}>
-                {role.projects.map((slug) => {
+                {role.projects.filter((slug) => hasCaseStudy(getProject(slug))).map((slug) => {
                   const project = getProject(slug)
                   return (
                     <InLink href={projectPath(project)} key={slug}>

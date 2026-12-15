@@ -1,4 +1,4 @@
-/* Figures of VRTRAKILL, Kororo, RTHT-3D, the course, DocsRetriever and NarrativeForge (boards
+/* Figures of VRTRAKILL, Kororo, RTHT-3D and the course (boards
    Case-*.dc.html). They sit in the WP1 chart shell: `chart` is the container they answer to.
    Every `code` here resets the theme's `li > code` and `p > code` style (light background, padding). */
 
@@ -10,8 +10,7 @@
 .hookList code,
 .action code,
 .thread code,
-.files code,
-.messageList code {
+.files code {
   padding: 0;
   background: none;
   font-family: var(--case-mono);
@@ -509,62 +508,5 @@
   .files li {
     grid-template-columns: minmax(0, 1fr);
     gap: 2px;
-  }
-}
-
-/* ---- NarrativeForge: the optional draft, the checks ---- */
-
-.draft {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 12px;
-  margin: 0 0 12px;
-  color: var(--muted);
-  font-size: var(--fs-caption);
-  line-height: var(--lh-caption);
-}
-
-.draftChip {
-  padding: 6px 12px;
-  color: var(--text-2);
-  border: 1px dashed var(--line-strong);
-}
-
-.checkLists {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 32px;
-  margin-top: 24px;
-}
-
-.messageList {
-  min-width: 0;
-  flex: 1 1 300px;
-}
-
-.messageList ul {
-  margin: 0;
-  padding: 0;
-  border-bottom: 1px solid var(--line);
-  list-style: none;
-}
-
-.messageList li {
-  padding: 7px 0;
-  border-top: 1px solid var(--line);
-}
-
-.messageList code {
-  color: var(--text-2);
-  font-size: 13px;
-  line-height: 19px;
-  overflow-wrap: anywhere;
-}
-
-@container chart (max-width: 640px) {
-  .checkLists {
-    gap: 16px;
-    margin-top: 18px;
   }
 }

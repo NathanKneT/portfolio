@@ -11,14 +11,13 @@ export type ResponsiveImage = {
   fallback: string
 }
 
-export type ImageId = "previewNight" | "previewPortrait" | "previewUrban" | "caseDuskonvitaOrdon" | "caseNarrativeEditor" | "caseCourseTeaching" | "caseVrtrakillShotgun" | "caseKororoDoorway" | "caseKororoIce" | "caseKororoCave" | "caseCloudpunkWheelGrab" | "caseCloudpunkPoster" | "caseKororoPoster" | "caseRthtPoster" | "caseVrtrakillLoopPoster" | "caseSulfurPistolsPoster" | "caseSulfurRosaryPoster" | "caseHandtrackPoster" | "aboutPortrait"
+export type ImageId = "previewNight" | "previewPortrait" | "previewUrban" | "caseDuskonvitaOrdon" | "caseCourseTeaching" | "caseVrtrakillShotgun" | "caseKororoDoorway" | "caseKororoIce" | "caseKororoCave" | "caseCloudpunkWheelGrab" | "caseCloudpunkPoster" | "caseKororoPoster" | "caseRthtPoster" | "caseVrtrakillLoopPoster" | "caseSulfurPistolsPoster" | "caseSulfurRosaryPoster" | "caseHandtrackPoster" | "aboutPortrait"
 
 export const images: Record<ImageId, ResponsiveImage> = {
   previewNight: { base: "/previews/night", width: 1440, height: 1080, widths: [480, 960, 1440], fallback: "/previews/night-960.jpg" },
   previewPortrait: { base: "/previews/portrait", width: 960, height: 1440, widths: [320, 640, 960], fallback: "/previews/portrait-640.jpg" },
   previewUrban: { base: "/previews/urban", width: 1440, height: 961, widths: [480, 960, 1440], fallback: "/previews/urban-960.jpg" },
   caseDuskonvitaOrdon: { base: "/evidence/duskonvita-ordon", width: 1200, height: 766, widths: [480, 960, 1200], fallback: "/evidence/duskonvita-ordon-960.jpg" },
-  caseNarrativeEditor: { base: "/evidence/narrative-forge-editor", width: 1440, height: 709, widths: [480, 960, 1440], fallback: "/evidence/narrative-forge-editor-960.jpg" },
   caseCourseTeaching: { base: "/evidence/conversational-agents-teaching", width: 1280, height: 1280, widths: [480, 960, 1280], fallback: "/evidence/conversational-agents-teaching-960.jpg" },
   caseVrtrakillShotgun: { base: "/evidence/vrtrakill-shotgun", width: 800, height: 790, widths: [480, 800], fallback: "/evidence/vrtrakill-shotgun-800.jpg" },
   caseKororoDoorway: { base: "/evidence/kororo-doorway", width: 1280, height: 720, widths: [480, 960, 1280], fallback: "/evidence/kororo-doorway-960.jpg" },

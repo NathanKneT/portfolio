@@ -50,7 +50,7 @@ export type Role = {
   focus?: string[]
   // Technologies named for this role, in the order they are shown.
   stack: string[]
-  // Case studies that belong to this role.
+  // Projects that belong to this role; their case studies are linked where there is one.
   projects?: ProjectSlug[]
 }
 

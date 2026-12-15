@@ -530,6 +530,36 @@
   margin-top: 24px;
 }
 
+/* ---- Archive: retired work, one line each, no link and no picture ---- */
+
+.archive {
+  max-width: 720px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.archiveItem {
+  padding: 18px 0 20px;
+  border-top: 1px solid var(--line);
+}
+
+.archiveTitle {
+  margin: 0;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: var(--weight-heading);
+  line-height: 1.5rem;
+}
+
+.archiveText {
+  margin: 4px 0 0;
+  color: var(--text-2);
+  font-size: 0.9375rem;
+  line-height: 1.5rem;
+  text-wrap: pretty;
+}
+
 /* ---- Filtered by a technology: the head of the results ---- */
 
 .filterBar {

@@ -120,6 +120,10 @@ export type Project = {
   demoUrl?: string
   demoLabel?: string
   year?: string
+  // Retired work: one line in the archive at the bottom of the engineering page, with no case study,
+  // no row, no picture and no link. The line is the title and the year, then `text` and `stack` as one
+  // sentence. `stack` above keeps every technology, for the filter and the skills list.
+  archive?: { text: string; stack: string[] }
 }
 
 export const projects: Project[] = [
@@ -129,22 +133,7 @@ export const projects: Project[] = [
     track: "work",
     summary:
       "An authenticated document workspace with vector retrieval and streamed answers.",
-    // Offline, and the source is not public: nothing here can be checked from outside, and the page says so.
-    caseStudy: {
-      kind: "Freelance",
-      links: [],
-      problem:
-        "Teams needed to organise internal documents and find the right passages before an answer is written.",
-      role: "I designed, built and ran the service alone until August 2025. It is now offline.",
-      points: [
-        {
-          figure: "sequence",
-          title: "From question to streamed answer in five steps.",
-          body: "NestJS embeds the question through a FastAPI service, then asks MongoDB for the 10 closest passages out of 100 candidates. FastAPI keeps them in a short session and streams the answer back over SSE. Sign-in lives outside the application: Keycloak handles accounts through OpenID Connect, and the API only checks the signature of each access token.",
-        },
-      ],
-      actions: [],
-    },
+    // Offline, and the source is not public: an archive line only (the freelance role names it too).
     role: "Owned product design, application architecture, full-stack development and deployment",
     stack: ["Next.js", "NestJS", "FastAPI", "LangChain", "MongoDB", "Keycloak", "SSE", "OpenAI"],
     status: "archived",
@@ -152,6 +141,10 @@ export const projects: Project[] = [
       "The completed application combined authenticated workspaces, top-10 vector retrieval and SSE answer streaming. The service is now offline.",
     visual: "retrieval",
     year: "2024–2025",
+    archive: {
+      text: "Document-search SaaS I built and ran on my own for clients until August 2025.",
+      stack: ["Next.js", "NestJS", "FastAPI", "MongoDB"],
+    },
   },
   {
     slug: "conversational-agents-course",
@@ -831,35 +824,18 @@ export const projects: Project[] = [
     track: "side",
     summary:
       "A node-based editor for writing, checking and testing branching interactive stories.",
-    // Read in the source (dba5fac): src/lib/graphToStoryConverter.ts, storyExporter.ts and the
-    // generate-story route. A node with no way out is a warning there, not an error. The repository is
-    // private since December 2026: no link to it.
-    caseStudy: {
-      kind: "Side project",
-      links: [],
-      role: "I designed the application, the visual editor, the graph validation and the way projects are saved.",
-      points: [
-        {
-          figure: "checks",
-          title: "The graph is checked before it becomes a story.",
-          body: "Writers build a story as a graph of nodes and choices. To test or export it, the editor converts the graph and checks it on the way. A story with no start, two starts or a choice that leads nowhere stops there. A dead end or an unreachable node comes back as a warning.",
-        },
-      ],
-      actions: [],
-    },
+    // The repository is private since December 2026: an archive line only, no link to it.
     role: "Designed the application architecture, visual editor, graph validation and persistence model",
     stack: ["TypeScript", "Next.js", "React Flow", "OpenAI"],
     status: "prototype",
     result:
       "The prototype saves projects locally, validates graph connections, runs stories in a reader and exports JSON or Twine files.",
     visual: "narrative",
-    cover: {
-      image: "/evidence/narrative-forge-editor.png",
-      width: 2552,
-      height: 1256,
-      alt: "NarrativeForge React Flow editor showing a branching story graph",
-    },
     year: "2023–2025",
+    archive: {
+      text: "A node-based editor for branching stories. It checks the story graph and exports JSON or Twine.",
+      stack: ["TypeScript", "Next.js", "React Flow"],
+    },
   },
 ]
 
@@ -902,7 +878,10 @@ export const projectPath = (project: Project) =>
 
 export const hasCaseStudy = (project: Project) => Boolean(project.caseStudy)
 
-// "Next case study" goes round this loop: the strongest work first, Kororo and the archives last.
+// In the archive of the engineering page only (Project.archive): never a case study, a row or a card.
+export const isArchived = (project: Project) => Boolean(project.archive)
+
+// "Next case study" goes round this loop: the strongest work first, Kororo last.
 export const caseStudyOrder: ProjectSlug[] = [
   "duskonvita",
   "cloudpunk-vrevival",
@@ -912,8 +891,6 @@ export const caseStudyOrder: ProjectSlug[] = [
   "rtht-3d",
   "conversational-agents-course",
   "kororo",
-  "docs-retriever",
-  "narrative-forge",
 ]
 
 export const nextCaseStudy = (project: Project) => {

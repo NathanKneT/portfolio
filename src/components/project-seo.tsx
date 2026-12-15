@@ -18,7 +18,7 @@ type ProjectSEOProps = {
 /**
  * Title, description, canonical URL, Open Graph image and JSON-LD of a case study. The page's
  * entity is the project: SoftwareSourceCode when its code is public, CreativeWork otherwise (the
- * course, Kororo, DocsRetriever); same creator, keywords and dates on every case.
+ * course, Kororo); same creator, keywords and dates on every case.
  */
 const ProjectSEO = ({ project, description, image, imageAlt, imageWidth, imageHeight }: ProjectSEOProps) => {
   const site = useSiteMetadata()
@@ -51,7 +51,7 @@ const ProjectSEO = ({ project, description, image, imageAlt, imageWidth, imageHe
         temporalCoverage: project.year?.replace("–", "/"),
         ...(image ? { image: new URL(image, `${siteUrl}/`).toString() } : {}),
         ...(isCode ? { codeRepository: project.sourceUrl } : {}),
-        // Left out when there is nothing public to point to (DocsRetriever), rather than an empty list.
+        // Left out when there is nothing public to point to, rather than an empty list.
         ...(sameAs.length > 0 ? { sameAs } : {}),
       }}
     />

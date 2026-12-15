@@ -21,6 +21,7 @@ import {
   engineeringPath,
   getProject,
   hasCaseStudy,
+  isArchived,
   isOfflineProject,
   projectLink,
   projectPath,
@@ -45,7 +46,7 @@ import * as styles from "../components/engineering/engineering.module.css"
 // Before paint in the browser; on the server, where a layout effect only warns, the plain one.
 const useBeforePaint = typeof window === "undefined" ? useEffect : useLayoutEffect
 
-const { experience, latest, side } = engineeringSections()
+const { experience, latest, side, archive } = engineeringSections()
 
 // Widths of the pictures in the layout, for <img sizes>. Content: 1 120 px at most; the viewport less
 // the 220 px sidebar and 2 × 24 px from 1 024 px, less 2 × 24 px from 801 px, less 2 × 16 px below.
@@ -105,7 +106,9 @@ const label = (project: Project) => [statusLabel[project.status], project.year].
 const rowLabelParts = (project: Project) => [project.year, statusLabel[project.status]].filter(Boolean) as string[]
 const rowLabel = (project: Project) => rowLabelParts(project).join(" · ")
 
-// The links of a role: its case studies, named as on the resume.
+// The links of a role: its case studies, named as on the resume. A project without one (DocsRetriever,
+// in the archive) has no link.
+const caseStudies = (entry: ExperienceEntry) => entry.projects.filter((slug) => hasCaseStudy(getProject(slug)))
 const caseStudyName = (slug: ProjectSlug) =>
   slug === teaching.project ? "Course case study" : `${getProject(slug).title} case study`
 
@@ -171,9 +174,9 @@ const Role = ({ entry }: { entry: ExperienceEntry }) => (
         ))}
       </ul>
       <Stack id={entry.id} names={entry.stack} className={styles.roleStack} />
-      {entry.projects.length > 0 && (
+      {caseStudies(entry).length > 0 && (
         <div className={styles.links}>
-          {entry.projects.map((slug) => (
+          {caseStudies(entry).map((slug) => (
             <InLink href={projectPath(getProject(slug))} key={slug}>
               {caseStudyName(slug)}
             </InLink>
@@ -267,6 +270,27 @@ const Rows = ({ projects: list }: { projects: Project[] }) => {
   )
 }
 
+// Retired work, one line each: the title and the years, then what it was and its stack, as one sentence.
+// No link and no picture. A technology the line does not print is added to its stack when filtered.
+const ArchiveLine = ({ project }: { project: Project }) => {
+  const stack = useStack(project.slug, project.archive?.stack ?? [])
+  return (
+    <li className={styles.archiveItem} id={project.slug}>
+      <h3 className={styles.archiveTitle}>{[project.title, project.year].filter(Boolean).join(" · ")}</h3>
+      <p className={styles.archiveText}>
+        {project.archive?.text}{" "}
+        {stack.map((name, index) => (
+          <span key={name}>
+            {index > 0 && ", "}
+            <Hit name={name} />
+          </span>
+        ))}
+        .
+      </p>
+    </li>
+  )
+}
+
 // The address's fragment, as typed: null without a "#" ("?tech=C#" has one, empty).
 const fragmentOf = (href: string) => {
   const at = href.indexOf("#")
@@ -324,6 +348,7 @@ const EngineeringPage = ({ location }: PageProps) => {
   const shownExperience = experience.filter((entry) => shows(entry.id))
   const showLatest = shows(latest.slug)
   const shownSide = side.filter((project) => shows(project.slug))
+  const shownArchive = archive.filter((project) => shows(project.slug))
 
   return (
     <Layout>
@@ -398,6 +423,17 @@ const EngineeringPage = ({ location }: PageProps) => {
                 <Rows projects={shownSide} />
               </section>
             )}
+
+            {shownArchive.length > 0 && (
+              <section className={page.section} aria-labelledby="archive-heading">
+                <SectionHead id="archive-heading" title="Archive" />
+                <ul className={styles.archive}>
+                  {shownArchive.map((project) => (
+                    <ArchiveLine project={project} key={project.slug} />
+                  ))}
+                </ul>
+              </section>
+            )}
           </div>
         </HighlightProvider>
 
@@ -435,7 +471,7 @@ export const Head = () => (
     entity={{
       "@type": "ItemList",
       name: "Selected engineering projects by Nathan Rihet",
-      itemListElement: projects.map((project, index) => ({
+      itemListElement: projects.filter((project) => !isArchived(project)).map((project, index) => ({
         "@type": "ListItem",
         position: index + 1,
         name: project.title,

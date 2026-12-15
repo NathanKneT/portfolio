@@ -160,7 +160,7 @@ const ProjectCaseStudy = ({ project, lead, figures, resultFigure }: ProjectCaseS
             {actions(study, false)}
           </section>
         ) : (
-          // No result to state (the course, NarrativeForge): the buttons alone.
+          // No result to state (the course): the buttons alone.
           study.actions.length > 0 && <div className={styles.section}>{actions(study, true)}</div>
         )}
 

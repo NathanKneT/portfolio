@@ -15,3 +15,10 @@
 /theatre/       /stage/     301
 /collaboration  /portrait   301
 /collaboration/ /portrait/  301
+
+# DocsRetriever and NarrativeForge left the case studies for the archive at the bottom of the
+# engineering list (December 2026).
+/engineering/docs-retriever    /engineering/   301
+/engineering/docs-retriever/   /engineering/   301
+/engineering/narrative-forge   /engineering/   301
+/engineering/narrative-forge/  /engineering/   301
