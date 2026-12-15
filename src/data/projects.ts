@@ -362,7 +362,7 @@ export const projects: Project[] = [
     title: "DuskOnVita",
     track: "side",
     summary:
-      "An unofficial PS Vita port of Twilight Princess that runs the game’s decompiled code natively on the console, without emulation.",
+      "Decompiled GameCube code running natively on the PS Vita: I wrote the GX-to-GXM renderer and profiled the port against a frame budget on real hardware.",
     // Figures from src/data/duskonvita-perf.ts. The 154 ms frame is Link's house (v61, 22 Oct) and is never
     // set against another place; the 18.3 → 29.1 FPS result is the Hyrule Field bridge.
     caseStudy: {
