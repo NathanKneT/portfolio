@@ -141,7 +141,7 @@ export const buildResume = (data) => {
     name: "NATHAN RIHET",
     tagline: plain(resumeHeadline),
     contact: [
-      reg("nathan.rihet06@gmail.com | "),
+      reg("nathan@nathanglhf.com | "),
       link("https://www.linkedin.com/in/nathan-rihet/"),
       reg(" | "),
       link("https://github.com/NathanKneT"),
