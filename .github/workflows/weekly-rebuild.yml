@@ -1,0 +1,30 @@
+# Rebuilds the live site once a week, so the numbers read at build time (src/data/stats.ts) and
+# the timeline's "now" date stay current without a commit. It only calls a Netlify build hook:
+# Netlify builds main as it does for a push.
+# Setup: Netlify > Site configuration > Build & deploy > Build hooks, branch main; then the hook's
+# URL goes into this repository's secret NETLIFY_BUILD_HOOK.
+name: Weekly rebuild
+
+on:
+  schedule:
+    # Mondays 03:00 UTC (12:00 in Osaka). GitHub may start a scheduled run late.
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Trigger the Netlify build hook
+        env:
+          NETLIFY_BUILD_HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+        run: |
+          if [ -z "$NETLIFY_BUILD_HOOK" ]; then
+            echo "::notice::NETLIFY_BUILD_HOOK is not set: no rebuild triggered."
+            exit 0
+          fi
+          curl --fail --silent --show-error --max-time 30 -X POST -d '{}' "$NETLIFY_BUILD_HOOK"
+          echo "Netlify build requested."
