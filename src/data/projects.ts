@@ -222,7 +222,7 @@ export const projects: Project[] = [
       ],
       problem:
         "Cloudpunk never shipped with VR, and there is no source to read. Could a mod turn VR on in the shipped game and make the cockpit, the menus and the controls work from a headset?",
-      role: "I designed and built the mod, and I test each build in the headset.",
+      role: "I designed and built the mod, and I test each build in the headset. Astienth made Cloudpunk-VR, the first VR mod for the game.",
       points: [
         {
           figure: "bytes",
@@ -321,7 +321,7 @@ export const projects: Project[] = [
       ],
       problem:
         "ULTRAKILL’s community VR mod was built on older versions of the game, and players kept reporting the same problems. I started from the most recent community port and fixed the ones reported most.",
-      role: "I built version 2.0 and still maintain it. Each release is signed and ships with a one-click installer.",
+      role: "whateverusername0 made the original mod, and version 2.0 builds on Squaresweets’ fork. Guillaume-Lechevallier did the groundwork for the game’s current build, and Motaweh updated the mod for it. I built version 2.0 and still maintain it. Each release is signed and ships with a one-click installer.",
       points: [
         {
           figure: "streamer",
@@ -429,8 +429,8 @@ export const projects: Project[] = [
         },
         {
           figure: "runs",
-          title: "Every console run is in the log.",
-          body: "I measure speed only on a real PS Vita 1000 and log each run with what changed. The log holds 52 runs. Two were faster and I rejected them because they dropped draws. Ordon village still runs at 9.9 FPS in its widest view.",
+          title: "52 console runs are in the log, up to 13 November.",
+          body: "I measure speed only on a real PS Vita 1000 and log the runs with what changed. Two were faster and I rejected them because they dropped draws. Ordon village still runs at 9.9 FPS in its widest view.",
         },
       ],
       result: {

@@ -34,7 +34,7 @@ export const selectedProjects: Array<{
     subtitle: "Native PS Vita port of a decompiled GameCube game",
     bullets: [
       "Wrote the Vita side of a native port of the decompiled game: a renderer that turns GameCube GX commands into GXM draws, plus audio, input and memory.",
-      "Raised an open-field scene from 18.3 to 29.1 FPS on the console. Fast paths are checked against the original code in a verify mode, and every run is logged in a public file.",
+      "Raised an open-field scene from 18.3 to 29.1 FPS on the console. Fast paths are checked against the original code in a verify mode, and the measured runs are logged in a public file.",
     ],
   },
   {

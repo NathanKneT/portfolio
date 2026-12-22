@@ -341,6 +341,17 @@ const useTechFilter = (search: string) => {
 // The projects are a choice: said where they start.
 const SELECTED = "A selection of my side projects, not the full list."
 
+// Fixes merged in other people's projects, each linked to its pull request. Checked on 2026-12-22:
+// colinhacks/zod#5094, merged on 2025-11-18. Shown on the whole page only, not under a technology filter.
+const OPEN_SOURCE = [
+  {
+    title: "Zod · 2025",
+    text: "Recursive tuples that worked in Zod 3 crashed in Zod 4. I fixed the lazy and readonly schemas in Zod’s core package and added a regression test. The maintainers merged it on 18 November 2025.",
+    href: "https://github.com/colinhacks/zod/pull/5094",
+    label: "Read the pull request",
+  },
+]
+
 const EngineeringPage = ({ location }: PageProps) => {
   const { filter, announcement } = useTechFilter(location?.search ?? "")
   const shows = (id: string) => !filter || filter.matches.has(id)
@@ -420,6 +431,25 @@ const EngineeringPage = ({ location }: PageProps) => {
                   <p>{SELECTED}</p>
                 </SectionHead>
                 <Rows projects={shownSide} />
+              </section>
+            )}
+
+            {!filter && (
+              <section className={page.section} aria-labelledby="open-source-heading">
+                <SectionHead id="open-source-heading" title="Open source" />
+                <ul className={styles.archive}>
+                  {OPEN_SOURCE.map((item) => (
+                    <li className={styles.archiveItem} key={item.href}>
+                      <h3 className={styles.archiveTitle}>{item.title}</h3>
+                      <p className={styles.archiveText}>{item.text}</p>
+                      <p className={styles.archiveLink}>
+                        <ExtLink href={item.href} small>
+                          {item.label}
+                        </ExtLink>
+                      </p>
+                    </li>
+                  ))}
+                </ul>
               </section>
             )}
 
