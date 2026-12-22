@@ -325,7 +325,7 @@ const ComponentReview = () => (
       <section aria-labelledby="review-scatter">
         <SectionHead id="review-scatter" title="Every measurement, by date" />
         <RunScatter
-          title="Every console run is in the log."
+          title="52 console runs are in the log, up to 13 November."
           sub={`${benchmarkRuns.length} runs on a PS Vita 1000, from 22 October to 13 November 2026. ${rejectedCount} were rejected.`}
           points={runPoints}
           unit="FPS"

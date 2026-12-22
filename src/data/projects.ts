@@ -222,7 +222,7 @@ export const projects: Project[] = [
       ],
       problem:
         "Cloudpunk never shipped with VR, and there is no source to read. Could a mod turn VR on in the shipped game and make the cockpit, the menus and the controls work from a headset?",
-      role: "I designed and built the mod, and I test each build in the headset.",
+      role: "I designed and built the mod, and I test each build in the headset. Astienth made Cloudpunk-VR, the first VR mod for the game.",
       points: [
         {
           figure: "bytes",
@@ -321,7 +321,7 @@ export const projects: Project[] = [
       ],
       problem:
         "ULTRAKILL’s community VR mod was built on older versions of the game, and players kept reporting the same problems. I started from the most recent community port and fixed the ones reported most.",
-      role: "I built version 2.0 and still maintain it. Each release is signed and ships with a one-click installer.",
+      role: "whateverusername0 made the original mod, and version 2.0 builds on Squaresweets’ fork. Guillaume-Lechevallier did the groundwork for the game’s current build, and Motaweh updated the mod for it. I built version 2.0 and still maintain it. Each release is signed and ships with a one-click installer.",
       points: [
         {
           figure: "streamer",
@@ -390,7 +390,7 @@ export const projects: Project[] = [
     title: "DuskOnVita",
     track: "side",
     summary:
-      "Decompiled GameCube code running natively on the PS Vita: I wrote the GX-to-GXM renderer and profiled the port against a frame budget on real hardware.",
+      "Decompiled GameCube code running natively on the PS Vita: I built the GX-to-GXM renderer and profiled the port against a frame budget on real hardware.",
     // Figures from src/data/duskonvita-perf.ts. The 154 ms frame is Link's house (v61, 22 Oct) and is never
     // set against another place; the 18.3 → 29.1 FPS result is the Hyrule Field bridge.
     caseStudy: {
@@ -401,7 +401,7 @@ export const projects: Project[] = [
       ],
       problem:
         "Could the PS Vita run Twilight Princess natively, at the original 30 FPS, with the game behaving exactly as it was made?",
-      role: "I wrote the Vita side. That covers the GX-to-GXM renderer, audio, input, memory, the settings page and the measurement tools.",
+      role: "I built the Vita side and maintain it. It includes the GX-to-GXM renderer, audio and input, the settings page and the measurement tools.",
       constraints: [
         {
           title: "The game speaks GameCube",
@@ -429,8 +429,8 @@ export const projects: Project[] = [
         },
         {
           figure: "runs",
-          title: "Every console run is in the log.",
-          body: "I measure speed only on a real PS Vita 1000 and log each run with what changed. The log holds 52 runs. Two were faster and I rejected them because they dropped draws. Ordon village still runs at 9.9 FPS in its widest view.",
+          title: "52 console runs are in the log, up to 13 November.",
+          body: "I measure speed only on a real PS Vita 1000 and log the runs with what changed. Two were faster and I rejected them because they dropped draws. Ordon village still runs at 9.9 FPS in its widest view.",
         },
       ],
       result: {
@@ -446,7 +446,7 @@ export const projects: Project[] = [
         href: "https://github.com/NathanKneT/DuskOnVita/blob/main/docs/ARCHITECTURE.md",
       },
     },
-    role: "Wrote the Vita side: the GX-to-GXM renderer, audio, input, memory, the settings page and the measurement tools",
+    role: "Built the Vita side: the GX-to-GXM renderer, audio, input, memory, the settings page and the measurement tools",
     stack: ["C++", "GXM", "VitaSDK", "CMake", "Docker", "Python"],
     status: "active",
     // Sources in the DuskOnVita repository: README.md ("Numbers"), docs/PERFORMANCE.md, docs/benchmarks.csv.
@@ -522,7 +522,7 @@ export const projects: Project[] = [
       ],
       problem:
         "SULFUR is played with a mouse or a gamepad, and the camera does the aiming. Could every weapon work from a tracked hand in a headset, without changing the game’s own rules?",
-      role: "I wrote the mod and test each change on a PS VR2. Every headset session is recorded frame by frame, so a bug can be played back on SteamVR’s null headset.",
+      role: "I built the mod and test it on a PS VR2. Headset sessions are recorded frame by frame, so a bug can be replayed on SteamVR’s null headset.",
       points: [
         {
           figure: "rosary",
@@ -607,7 +607,7 @@ export const projects: Project[] = [
       ],
       problem:
         "Can the PS VR2’s own cameras track hands on PC well enough for OpenXR apps, without changing the apps or PSVR2Toolkit?",
-      role: "I wrote the tracker in Python, and the OpenXR API layer and the SteamVR driver in C++. So far it has only been tested on my own setup.",
+      role: "I built the tracker in Python, and the OpenXR API layer and the SteamVR driver in C++. So far it has only been tested on my own setup.",
       points: [
         {
           figure: "joints",

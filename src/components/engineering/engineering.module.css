@@ -567,6 +567,10 @@
   text-wrap: pretty;
 }
 
+.archiveLink {
+  margin: 8px 0 0;
+}
+
 /* ---- Filtered by a technology: the head of the results ---- */
 
 .filterBar {

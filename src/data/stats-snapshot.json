@@ -1,19 +1,19 @@
 {
-  "fetchedAt": "2026-12-15T06:23:49.435Z",
+  "fetchedAt": "2026-12-22T05:53:58.304Z",
   "github": {
     "DuskOnVita": {
-      "stars": 34,
-      "downloads": 756,
+      "stars": 36,
+      "downloads": 1206,
       "latestRelease": {
-        "tag": "v0.9.1",
-        "version": "0.9.1",
-        "publishedAt": "2026-11-28T02:15:09Z",
-        "url": "https://github.com/NathanKneT/DuskOnVita/releases/tag/v0.9.1"
+        "tag": "v0.9.2",
+        "version": "0.9.2",
+        "publishedAt": "2026-12-15T10:18:09Z",
+        "url": "https://github.com/NathanKneT/DuskOnVita/releases/tag/v0.9.2"
       }
     },
     "CloudpunkVRevival": {
       "stars": 29,
-      "downloads": 163,
+      "downloads": 214,
       "latestRelease": {
         "tag": "v0.4.0",
         "version": "0.4.0",
@@ -22,28 +22,28 @@
       }
     },
     "VRTRAKILL": {
-      "stars": 4,
-      "downloads": 490,
+      "stars": 5,
+      "downloads": 685,
       "latestRelease": {
-        "tag": "v2.0.4",
-        "version": "2.0.4",
-        "publishedAt": "2026-11-26T09:42:20Z",
-        "url": "https://github.com/NathanKneT/VRTRAKILL/releases/tag/v2.0.4"
+        "tag": "v2.0.5",
+        "version": "2.0.5",
+        "publishedAt": "2026-12-15T08:15:48Z",
+        "url": "https://github.com/NathanKneT/VRTRAKILL/releases/tag/v2.0.5"
       }
     },
     "SulfurSanctumVR": {
-      "stars": 1,
-      "downloads": 108,
+      "stars": 2,
+      "downloads": 144,
       "latestRelease": {
-        "tag": "v0.5.0",
-        "version": "0.5.0",
-        "publishedAt": "2026-12-08T02:21:49Z",
-        "url": "https://github.com/NathanKneT/SulfurSanctumVR/releases/tag/v0.5.0"
+        "tag": "v0.6.0",
+        "version": "0.6.0",
+        "publishedAt": "2026-12-15T08:57:30Z",
+        "url": "https://github.com/NathanKneT/SulfurSanctumVR/releases/tag/v0.6.0"
       }
     },
     "psvr2-handtrack": {
       "stars": 2,
-      "downloads": 23,
+      "downloads": 39,
       "latestRelease": {
         "tag": "v0.1.1",
         "version": "0.1.1",
@@ -64,12 +64,12 @@
   },
   "thunderstore": {
     "VRTRAKILL": {
-      "downloads": 1909,
-      "latestVersion": "2.0.4",
+      "downloads": 2582,
+      "latestVersion": "2.0.5",
       "url": "https://thunderstore.io/c/ultrakill/p/NathanKneT/VRTRAKILL/"
     },
     "SULFUR_Sanctum_VR": {
-      "downloads": 76,
+      "downloads": 95,
       "latestVersion": "0.4.1",
       "url": "https://thunderstore.io/c/sulfur/p/NathanKneT/SULFUR_Sanctum_VR/"
     }
