@@ -20,7 +20,7 @@ export const resumeParts = {
 }
 
 export const resumeProfile =
-  "Full Stack Engineer at Rokken in Osaka. I build client web applications in TypeScript, Next.js, Python and FastAPI on PostgreSQL and AWS. Before that I built enterprise generative AI applications at Capgemini. On my own time I write rendering code in C++ and VR mods in C#."
+  "Full Stack Engineer at Rokken in Osaka. I build client web applications in TypeScript, Next.js, Python and FastAPI on PostgreSQL and AWS. Before that I built enterprise generative AI applications at Capgemini. On my own time I work on rendering code in C++ and VR mods in C#."
 
 // Side projects on the resume: the three on the home page, in its order, then Kororo last for the web stack.
 // VRTRAKILL's bullets: its case study in projects.ts (problem, streamer view, the 18 test hooks).
@@ -33,7 +33,7 @@ export const selectedProjects: Array<{
     slug: "duskonvita",
     subtitle: "Native PS Vita port of a decompiled GameCube game",
     bullets: [
-      "Wrote the Vita side of a native port of the decompiled game: a renderer that turns GameCube GX commands into GXM draws, plus audio, input and memory.",
+      "Built the Vita side of a native port of the decompiled game: a renderer that turns GameCube GX commands into GXM draws, plus audio, input and memory.",
       "Raised an open-field scene from 18.3 to 29.1 FPS on the console. Fast paths are checked against the original code in a verify mode, and the measured runs are logged in a public file.",
     ],
   },
@@ -50,7 +50,7 @@ export const selectedProjects: Array<{
     subtitle: "VR mod for ULTRAKILL",
     bullets: [
       "Updated the community VR mod for the game’s current Steam version and fixed the issues players reported most. Releases are signed and ship with a one-click installer.",
-      "Added a steady streamer camera that renders at 60 fps into its own texture while the headset keeps 90 or 120 Hz. Wrote 18 test hooks that run checks inside a real level.",
+      "Added a steady streamer camera that renders at 60 fps into its own texture while the headset keeps 90 or 120 Hz. Built 18 test hooks that run checks inside a real level.",
     ],
   },
   {
