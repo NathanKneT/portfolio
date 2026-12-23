@@ -54,7 +54,7 @@ type HomeCase = { line?: string; figure?: Figure; more?: string }
 
 const homeCase: Partial<Record<ProjectSlug, (project: Project) => HomeCase>> = {
   duskonvita: (project) => ({
-    figure: { value: resultValue(project), label: "Open-field bridge scene on the console, 5 to 11 Nov 2026" },
+    figure: { value: resultValue(project, "Hyrule Field bridge"), label: "Open-field bridge scene on the console, 5 to 11 Nov 2026" },
     more: "Read how the renderer was profiled on the console",
   }),
   "cloudpunk-vrevival": (project) => ({

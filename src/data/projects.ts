@@ -392,7 +392,8 @@ export const projects: Project[] = [
     summary:
       "Decompiled GameCube code running natively on the PS Vita: I built the GX-to-GXM renderer and profiled the port against a frame budget on real hardware.",
     // Figures from src/data/duskonvita-perf.ts. The 154 ms frame is Link's house (v61, 22 Oct) and is never
-    // set against another place; the 18.3 → 29.1 FPS result is the Hyrule Field bridge.
+    // set against another place; 18.3 → 29.1 FPS is the Hyrule Field bridge in November (home page and resume too),
+    // and the result is the eleven places of 23 December.
     caseStudy: {
       kind: "Side project",
       links: [
@@ -430,12 +431,12 @@ export const projects: Project[] = [
         {
           figure: "runs",
           title: "52 console runs are in the log, up to 13 November.",
-          body: "I measure speed only on a real PS Vita 1000 and log the runs with what changed. Two were faster and I rejected them because they dropped draws. Ordon village still runs at 9.9 FPS in its widest view.",
+          body: "I measure speed only on a real PS Vita 1000 and log the runs with what changed. Two were faster and I rejected them because they dropped draws. In the session of 13 November, Ordon village ran at 9.9 FPS in its widest view.",
         },
       ],
       result: {
-        title: "On the Hyrule Field bridge, 18.3 FPS became 29.1.",
-        body: `The same six places, measured on 5 November and again on 10 and 11 November. Version ${latestVersion("DuskOnVita")} boots from the player’s own disc image, plays the opening in Ordon and saves on a real PS Vita 1000.`,
+        title: "29 to 30 FPS in the eleven heavy places I measured.",
+        body: `I measured them on 23 December, against the same version with its new speed-ups off. In the Palace of Twilight the dark mist now takes 2 draws instead of 550. The GPU also computes the texture coordinates of every material, a job the CPU did for 13,000 vertices a frame in the Temple of Time. I haven’t measured the rest of the game. Version ${latestVersion("DuskOnVita")} boots from the player’s own disc image, plays the opening in Ordon and saves on a real PS Vita 1000.`,
       },
       actions: [
         { label: "View source", href: "https://github.com/NathanKneT/DuskOnVita" },
@@ -452,6 +453,12 @@ export const projects: Project[] = [
     // Sources in the DuskOnVita repository: README.md ("Numbers"), docs/PERFORMANCE.md, docs/benchmarks.csv.
     results: [
       {
+        value: "29 to 30 FPS",
+        label: "in the eleven heavy places I measured on the console, 23 Dec",
+        sourceUrl:
+          "https://github.com/NathanKneT/DuskOnVita#numbers-on-a-real-ps-vita-1000",
+      },
+      {
         value: "18.3 → 29.1 FPS",
         label: "Hyrule Field bridge on the console, 5 to 11 Nov",
         sourceUrl:
@@ -463,15 +470,9 @@ export const projects: Project[] = [
         sourceUrl:
           "https://github.com/NathanKneT/DuskOnVita/blob/main/docs/PERFORMANCE.md",
       },
-      {
-        value: "52",
-        label: "dated console runs in the public log, 2 rejected ones included",
-        sourceUrl:
-          "https://github.com/NathanKneT/DuskOnVita/blob/main/docs/benchmarks.csv",
-      },
     ],
     result:
-      `Version ${latestVersion("DuskOnVita")} boots from the player’s own disc image, plays the opening in Ordon and saves on a real PS Vita 1000. On the console, the Hyrule Field bridge went from 18.3 to 29.1 FPS; the busiest places still run at 10 to 19 FPS against the original 30.`,
+      `Version ${latestVersion("DuskOnVita")} boots from the player’s own disc image, plays the opening in Ordon and saves on a real PS Vita 1000. On the console, the eleven heavy places I measured on 23 December run at 29 to 30 FPS, against the original 30.`,
     visual: "port",
     cover: {
       image: "/evidence/duskonvita-livearea.png",

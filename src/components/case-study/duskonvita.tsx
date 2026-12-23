@@ -5,7 +5,7 @@ import type { ScatterPoint } from "../charts/run-scatter"
 import StackedBar from "../charts/stacked-bar"
 import {
   benchmarkRuns,
-  benchPlaces,
+  decemberPlaces,
   duskonvitaSources,
   frameBudget,
   frameV61,
@@ -257,28 +257,9 @@ export const RunsFigure = ({ title }: { title: string }) => (
   />
 )
 
-// ---- Result: the six bench places, each against itself, 5 → 11 Nov ----
+// ---- Result: the eleven heavy places of 23 Dec, each against itself, the slowest one first ----
 
-// The order of the approved board: the bridge first, as in the title.
-const placeOrder = [
-  "Hyrule Field bridge",
-  "Castle Town, twilight",
-  "Ordon, outside Link's house",
-  "Kakariko, twilight",
-  "Faron fight",
-  "Ordon village centre",
-]
-
-const placeRows = placeOrder.map((scene) => {
-  const place = benchPlaces.find((candidate) => candidate.scene === scene)
-  if (!place) throw new Error(`No bench place named ${scene}`)
-  return {
-    label: place.scene.replace("'", "’"),
-    before: place.before,
-    after: place.after,
-    note: place.note ? "run averages" : place.afterLabel === "11 Nov" ? undefined : `to ${place.afterLabel.replace(", evening", "")}`,
-  }
-})
+const placeRows = decemberPlaces.map(({ scene, before, after }) => ({ label: scene, before, after }))
 
 export const PlacesFigure = ({ title }: { title: string }) => (
   <Dumbbell
@@ -290,12 +271,12 @@ export const PlacesFigure = ({ title }: { title: string }) => (
     unit="FPS"
     max={frameBudget.targetFps}
     ticks={[frameBudget.fullSpeedDownToFps]}
-    beforeLabel="before"
-    afterLabel="after"
+    beforeLabel="new speed-ups off"
+    afterLabel="as released"
     target={{ value: frameBudget.targetFps, label: `${frameBudget.targetFps} FPS, the original game` }}
     caption={
       <CaptionRow
-        text="Link standing still, drawn at 75 % with the play profile."
+        text="Link walking a set route, drawn at 75 %. The minimap is hidden in the runs with the speed-ups off."
         source={{ label: "README, “Numbers”", href: `${duskonvitaSources.readme.replace("/blob/main/README.md", "")}#numbers-on-a-real-ps-vita-1000` }}
       />
     }
