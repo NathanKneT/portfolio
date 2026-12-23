@@ -4,6 +4,8 @@ import type { HeadFC, PageProps } from "gatsby"
 import { GatsbyImage, type IGatsbyImageData } from "gatsby-plugin-image"
 import Layout from "@lekoarts/gatsby-theme-jodie/src/components/layout"
 import Seo from "./seo"
+// The case study primitives before the page header, the order every page agrees on (see src/pages/engineering.tsx).
+import { ExtLink } from "../../../components/case-study/primitives"
 import PageHeader from "../../../components/page/page-header"
 import { SERIES_LIST_SIZES, withSizes } from "../../../components/photography/gallery"
 import * as page from "../../../components/page/page.module.css"
@@ -42,6 +44,9 @@ const Projects: React.FC<PageProps<PhotographyProjectsProps>> = ({
       <PageHeader title="Photography">
         <p className={page.lede}>
           My photography covers portraits, cities and live events across France, Canada and Japan.
+        </p>
+        <p className={styles.instagram}>
+          <ExtLink href="https://www.instagram.com/nathanglhf/">@nathanglhf on Instagram</ExtLink>
         </p>
       </PageHeader>
       <ul className={styles.list} aria-label="Photography series">

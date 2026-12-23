@@ -1,6 +1,11 @@
 /* Photography: the list of series (/photography/) and a series (/night/ …). The photographs are
    never cropped: each keeps its own ratio, at every width. */
 
+/* The Instagram account, under the lede. */
+.instagram {
+  margin: 16px 0 0;
+}
+
 /* ---- The list: one tile per series, the system grid (three columns of 357 px at 1 440) ---- */
 
 .list {
@@ -126,6 +131,9 @@
 /* The way back to the list, at the foot of the band: the page then ends on the band, and the site
    footer is the only thing under it. */
 .allSeries {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 32px;
   margin: 40px 0 0;
 }
 
