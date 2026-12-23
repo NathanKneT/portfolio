@@ -7,7 +7,7 @@ import Seo from "./seo"
 import PhotoLightbox from "../../../components/photo-lightbox"
 // The case study primitives before the page header: the order of the CSS modules every page agrees
 // on (see src/pages/engineering.tsx).
-import { InLink } from "../../../components/case-study/primitives"
+import { ExtLink, InLink } from "../../../components/case-study/primitives"
 import PageHeader from "../../../components/page/page-header"
 import {
   SERIES_PHOTO_SIZES,
@@ -114,6 +114,7 @@ const Project: React.FC<React.PropsWithChildren<PageProps<ProjectData>>> = ({
               and the site footer, this link read as a second footer. */}
           <p className={styles.allSeries}>
             <InLink href="/photography/">View all photography series</InLink>
+            <ExtLink href="https://www.instagram.com/nathanglhf/">@nathanglhf on Instagram</ExtLink>
           </p>
         </div>
       </section>
