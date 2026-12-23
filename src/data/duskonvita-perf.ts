@@ -101,6 +101,23 @@ export const benchPlaces: BeforeAfter[] = [
   { scene: "Ordon village centre", before: 11.9, after: 13.6, unit: "FPS", beforeLabel: "5 Nov", afterLabel: "10 Nov, evening", source: duskonvitaSources.readme },
 ]
 
+// README.md at tag v0.9.5, "Numbers": the eleven heavy places of 23 Dec 2026, FPS with Link walking (Ordon
+// was measured walking only). "before" is the same build with what is new turned off and the minimap
+// hidden, never the release before it; "after" is the build as released, minimap shown.
+export const decemberPlaces: { scene: string; before: number; after: number }[] = [
+  { scene: "Palace of Twilight, entrance", before: 12.5, after: 29.0 },
+  { scene: "Lakebed Temple, room 8", before: 12.9, after: 29.5 },
+  { scene: "Temple of Time, room 5", before: 13.8, after: 30.0 },
+  { scene: "Faron Woods, with enemies", before: 15.4, after: 30.0 },
+  { scene: "Ordon village centre", before: 18.7, after: 30.0 },
+  { scene: "Snowpeak Ruins, room 9", before: 22.7, after: 30.0 },
+  { scene: "Hyrule Field, with enemies", before: 24.9, after: 29.9 },
+  { scene: "Arbiter’s Grounds, room 6", before: 25.8, after: 29.8 },
+  { scene: "Hyrule Field, full of grass", before: 26.7, after: 29.8 },
+  { scene: "Castle Town", before: 26.8, after: 30.0 },
+  { scene: "Kakariko", before: 27.8, after: 30.0 },
+]
+
 // Gains the repository ties to one change.
 export const namedGains: BeforeAfter[] = [
   // README.md:27-28 (13 Nov). The starting values (7 and 9) are in the README's prose only;
